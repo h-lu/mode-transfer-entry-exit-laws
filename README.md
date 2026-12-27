@@ -3,7 +3,7 @@
 **Haibo Lu · Shanghai Institute of Technology**
 27 December 2026
 
-[**Read the article (77 pages)**](reproduction/paper/first-return.pdf) · [Complete scientific reproducibility archive](artifacts/first-return.zip) · [Expanded LaTeX](reading/reading-copy.tex) · [Reading package](artifacts/reading.zip) · [Release checksums](RELEASE.sha256)
+[**Read the article (77 pages)**](reproduction/paper/first-return.pdf) · [Complete scientific reproducibility archive](artifacts/first-return.zip) · [Expanded LaTeX](reading/reading-copy.tex) · [Reading package](artifacts/reading.zip) · [Release checksums](RELEASE.sha256) · [Zenodo (DOI)](https://doi.org/10.5281/zenodo.25675370)
 
 ## Research problem
 
