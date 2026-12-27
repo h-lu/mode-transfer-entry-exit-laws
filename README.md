@@ -118,7 +118,7 @@ $$
 \boxed{x_{\mathrm{ex}}=b_\xi+\frac{\alpha^2}{\lambda_\xi(b_\xi)}\big(\mathfrak d_\varepsilon-\mathcal J_{\varepsilon,\xi}\big)+o(\alpha^2).}
 $$
 
-The action correction $\mathcal J_{\varepsilon,\xi}$ competes with the logarithmic loss on the same scale. Diverging loss excludes return through $b_\xi+C\alpha^2$ for each fixed $C$. Further results identify oscillatory interference for specified complex oscillator systems (Theorem 5.2) and signed graded chains (Theorem 7.4 and following corollaries), not arbitrary interacting complex blocks.
+The action correction $\mathcal J_{\varepsilon,\xi}$ competes with the logarithmic loss on the same scale. Diverging loss excludes return through $b_\xi+C\alpha^2$ for each fixed $C$. Further results identify oscillatory interference for specified complex oscillator systems (Theorem 5.2) and signed graded chains (Theorem 7.3 and following corollaries), not arbitrary interacting complex blocks.
 
 ### 4. Multiple zeros and nonlinear late-contact thresholds (Theorems 8.2, 9.4)
 
