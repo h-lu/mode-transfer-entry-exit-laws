@@ -1,0 +1,597 @@
+\section{Proof of the first-return law}\label{sec:proof}
+
+Lemmas~\ref{lem:entrance} and~\ref{lem:entrycut} determine $w_*$
+and exclude a hit during entry. On closed subintervals of $(a,u]$,
+the strict negativity of $S$ offsets the possible subexponential
+growth in \eqref{eq:subexpo}. This allows us to control the
+nonlinear error after normalization (Lemma~\ref{lem:middle}).
+For $E_a\ne0$ we obtain the signed product by retaining one
+dominant singular direction on each fixed regular end piece
+of $I_j$ and all modes in between (Lemma~\ref{lem:ends}).
+
+When $\e\log|K_\e(b)|=o(1)$ we can absorb the absolute remainder
+in \eqref{eq:matchflat} into the relative error. To test for
+cancellation we solve for $y^\circ/\Omega$. By \eqref{eq:budget}
+only $\lambda-\nu$ has positive real part among the fast rates
+at order zero. We therefore integrate the leading equation back
+from $v$ in Figure~\ref{fig:matching}(a).
+
+Since $\Pi(u)y^\circ(u)=\Pi(u)y(u)$ in \eqref{eq:mixed},
+$y(u)-y^\circ(u)$ is parallel to $r(u)$. If $\mathcal A_\e=0$,
+uniqueness gives $y=y^\circ$ through $v$. Otherwise we divide
+$y-y^\circ$ by $\ce^{S^*/\e}|\mathcal A_\e|\mathcal C$.
+This factor increases since $\lambda+\e c>0$. For
+$\mathcal D_\e>S^*(h_0)$ it stays exponentially small through
+every fixed $h_1\in[u,h_0)$. For $\mathcal D_\e\le S^*(h_0)$ it
+reaches one at the root $p$ of \eqref{eq:joinroot} in panel (b).
+In panel (c) the frozen orbit with sign $\sgn\mathcal A_\e$
+first reaches radius $\delta$ at $\tau_p<0$. Comparison with
+this orbit gives $x_\ext-p=\e\tau_p+O(\e^2)$ in \eqref{eq:return}.
+By $\e T'=k$ the position error contributes $O(\e)$ to the
+clock \eqref{eq:clock}. The two end passages give $J_a+J_p$.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/matching.pdf}
+\caption{Schematic for $0<\mathcal D_\e\le S^*(h_0)$ in
+Theorem~\ref{thm:return}\textup{(2)}. Arrows give the integration
+directions in Lemma~\ref{lem:reference}. Circles mark the matching
+point $p$ and the frozen hit at $\tau_p$.}
+\label{fig:matching}
+\end{figure}
+
+\subsection{Propagation between regular sections}\label{sec:elim}
+To separate spectral groups, let $B$ be smooth on a compact
+interval with $\max\Re\spec B\le-\eta<0$. For
+$\e Y'=(B+O(\e))Y$ the propagator is bounded by
+$C\ce^{-\eta_1(x-t)/\e}$ for some $\eta_1>0$. Indeed,
+\begin{equation}\label{eq:metric}
+ Q_B=\int_0^\infty \ce^{s B\T}\ce^{s B}\dd s,\qquad
+ B\T Q_B+Q_B B=-\Id
+\end{equation}
+defines a positive definite matrix by Jordan form. The Lyapunov
+operator is invertible by triangularization, so $Q_B,Q_B^{-1},Q_B'$
+are bounded and $\e(Y\T Q_B Y)'=(-1+O(\e))\norm Y^2$.
+Continuous, piecewise smooth $B$ with bounded one-sided derivatives
+suffices. For complex matrices use adjoints.
+
+Without spectral separation, \eqref{eq:effective} still gives
+\begin{equation}\label{eq:subexpo}
+ \sup_{a\le t\le x\le v}\norm{V^*(x,t)}
+       \le \exp(o(1)/\e).
+\end{equation}
+For $\eta>0$ approximate $\lambda$ from above by a smooth
+$\lambda_\eta$ with $\eta\le\lambda_\eta-\lambda\le3\eta$.
+Applying \eqref{eq:metric} to $A_0-\lambda_\eta\Id$ gives
+\[
+ \e\log\norm{V^*(x,t)}
+ \le\e\log C_\eta+3\eta(v-a)+\int_a^v|\lambda_\e^*-\lambda|.
+\]
+Take $\limsup_{\e\to0}$ and then let $\eta\downarrow0$.
+For compact families a finite cover with a common majorant on
+each set suffices, increasing $3$ if necessary.
+
+For some calculations we have the stronger bound
+\begin{equation}\label{eq:poly}
+ \norm{V^*(x,t)}\le C\e^{-M}\quad(t\le x)
+\end{equation}
+on a given interval, for a fixed $M\ge0$. A perturbation
+$O(\e^{N+1})$ of the coefficient in \eqref{eq:linear}, at
+unchanged normalization, then changes the propagator by
+\begin{equation}\label{eq:duhamel}
+ O(\e^{N-2M})\qquad(N>M).
+\end{equation}
+In fact variation of constants and Gronwall's inequality first
+bound the perturbed propagator by
+$C\e^{-M}\exp(C(v-a)\e^{N-M})$. Substitution in the difference
+integral proves \eqref{eq:duhamel}.
+
+We apply this estimate to eliminate separated modes. Locally
+a fixed contour encloses a separated group, giving a smooth
+projection $P$ by integration of $(z\Id-A_0)^{-1}/(2\pi i)$
+as seen in Jordan form. We project a basis at one point and
+continue the resulting columns $R$ in the range of $P$ using
+$PP'P=0$. We take real frames for conjugation-invariant groups.
+The continuation equation and the transformed coefficient
+in the combined frame $y=\mathcal R Y$ are
+\begin{equation}\label{eq:frame}
+ R'=[P',P]R,\qquad
+ \mathcal R^{-1}A\mathcal R-\e\mathcal R^{-1}\mathcal R'.
+\end{equation}
+The latter has block diagonal leading term $H=\diag(H_1,H_2)$. If orders below
+$j$ are block diagonal, the additional change $Y=(\Id+\e^j X)Z$
+adds $[H,X]$ to the current coefficient $J_j$ of order $j$.
+We take $X_{aa}=0$ and solve
+\begin{equation}\label{eq:sylvester}
+ H_a X_{ab}-X_{ab} H_b=-(J_j)_{ab},\qquad a\ne b .
+\end{equation}
+Triangularization over $\mathbb C$ gives nonzero diagonal
+entries, the differences of eigenvalues of the two blocks.
+Hence $X$ is uniquely determined, smooth and real in a real
+frame. The first corrections are the diagonal blocks of
+$\mathcal R^{-1}A_1\mathcal R-\mathcal R^{-1}\mathcal R'$.
+Write $R,L$ for the leading columns of $\mathcal R$ and
+corresponding rows of $\mathcal R^{-1}$. Subsequent changes
+are $\Id+O(\e)$. If \eqref{eq:poly} holds for the block diagonal
+equation with $M$ independent of reduction order, we can control
+the residual to any algebraic order by \eqref{eq:duhamel}.
+This need not suffice for an exponentially small matrix element.
+
+We obtain a relative estimate with an exponentially small
+remainder by using only regular intervals at the ends.
+\begin{lemma}\label{lem:ends}
+On a compact regular interval, uniformly for $t\le x$,
+\begin{equation}\label{eq:gapped}
+ \begin{aligned}
+ V_\e(x,t)&=\cT(x,t)+O(\e+\ce^{-\eta_1(x-t)/\e}),\\
+ V_\e(x,t)r(t)&=\cT(x,t)r(t)+O(\e)
+ \end{aligned}
+\end{equation}
+for some $\eta_1>0$. If $s<t$ have disjoint fixed regular
+neighborhoods inside $[s,t]$, set $D=\ell(t)V^*(t,s)r(s)$.
+Then for some $\xi>0$,
+\begin{equation}\label{eq:endfilter}
+ V^*(t,s)=D\big(r(t)\ell(s)+O(\e)\big)+O(\ce^{-\xi/\e}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On a regular interval, separation through order one gives the
+scalar $\lambda+\e c+O(\e^2)$ and, after subtracting $\lambda$,
+a stable complement. Apply \eqref{eq:metric} to this complement
+and \eqref{eq:duhamel} with $M=0,N=1$ to the residual. This gives
+\eqref{eq:gapped} since $r(t)$ has complementary component $O(\e)$
+in the reduced frame.
+
+On a fixed regular piece of positive length the first singular
+value of $V_\e$ is bounded above and below by positive constants.
+For $n\ge2$ consider its exterior square. The generator at
+order zero acts by
+\[
+ z\wedge w\longmapsto A_0z\wedge w+z\wedge A_0w-2\lambda z\wedge w .
+\]
+Its eigenvalues are sums of two differently indexed eigenvalues
+of $A_0$ minus $2\lambda$, by triangularization. Hence the exterior
+square has exponentially small norm by \eqref{eq:metric}. This
+norm is the product of the first two singular values by singular
+value decomposition, so the second one is exponentially small.
+For $n=1$ the matrix already has rank one.
+
+Apply this argument to fixed pieces at $s,t$. By
+\eqref{eq:gapped} the right singular row at the input and the
+left singular column at the output are parallel, to error $O(\e)$,
+to $\ell(s)$ and $r(t)$ respectively. Normalize their pairings with
+$r(s)$ and $\ell(t)$ to one. The product of the two rank-one
+terms with the intervening matrix has these outer factors.
+By \eqref{eq:subexpo}, all terms containing a discarded singular
+value are still exponentially small. Changing to $V^*$ on the end
+pieces costs at most $\exp(o(1)/\e)$. Pairing the product with
+$\ell(t)$ and $r(s)$ identifies the multiplier up to an exponentially
+small error and proves \eqref{eq:endfilter}.
+\end{proof}
+
+In particular the directional errors in \eqref{eq:endfilter} are
+relative to $D$ even when two internal contributions nearly cancel.
+The same proof works for a family of intervals if their end pieces
+have lengths bounded below, uniform gaps and uniformly bounded
+smooth data, and \eqref{eq:subexpo} is uniform.
+
+\subsection{The incident solution at a fixed section}
+At entry, exponential convergence in Construction~\ref{con:entry}
+will allow projection at a fixed section without a logarithmic loss.
+
+\begin{lemma}\label{lem:entrance}
+For all sufficiently small fixed $\delta>0$, the solution $Y_a$
+stays strictly inside the tube for $s>0$ and
+\begin{equation}\label{eq:frozenin}
+ Y_a(s)=\ce^{\lambda(a) s}
+ \big(E_a r(a)+O(\ce^{-\omega_0 s})\big),\qquad
+ E_a=\delta\ell(a)\theta+O(\delta^2)
+\end{equation}
+for some $\omega_0>0$. Construction~\ref{con:entry} defines a smooth vector $w_*(\e)$ with
+$w_*(0)=w_0$ and $w_*'(0)=w_1$ such that on a fixed short attracting
+interval
+\begin{equation}\label{eq:tracking}
+ \norm{w(a+\e s)-w_*(\e)}\le C\e\ce^{-\omega_0 s}.
+\end{equation}
+Its Taylor series is independent of how the equations are continued
+past this interval.
+\end{lemma}
+\begin{proof}
+We estimate the frozen orbit, construct the displaced slow coordinate,
+and justify its expansion at $\e=0$.
+
+\step{Step 1. The frozen orbit}
+The simple leading eigenvalue gives
+$\norm{\ce^{s A_0(a)}}\le C\ce^{\lambda(a) s}$ for $s\ge0$ and an extra
+factor $\ce^{-2\omega_0 s}$ on the complementary subspace for small $\omega_0>0$.
+The integral equation with quadratic remainder gives
+$\norm{Y_a(s)}\le C\delta\ce^{\lambda(a) s}$ by a bootstrap, since
+$\int_0^\infty\ce^{\lambda(a) s}\dd s<\infty$. With
+$N_a(Y)=F(a,w_0,Y,0)-A_0(a)Y$, projection onto $\ell(a)$ gives
+\[
+ E_a=\delta\ell(a)\theta+
+ \int_0^\infty\ce^{-\lambda(a) s}\ell(a) N_a(Y_a(s))\dd s .
+\]
+The integrand is $O(\delta^2\ce^{\lambda(a) s})$.
+The complementary convolution gives
+\eqref{eq:frozenin} upon decreasing $\omega_0$. The norm decreases initially by
+\eqref{eq:theta}, uniformly for $Y_a/\delta$ at small $\delta$.
+On a compact interval away from zero use
+$Y_a(s)/\delta=\ce^{sA_0(a)}\theta+O(\delta)$ and \eqref{eq:theta}.
+The exponential bound covers the tail.
+
+\step{Step 2. The slow displacement}
+Consider $W,Y$ from Construction~\ref{con:entry}.
+In a fixed Lyapunov metric for $A_0(a)$, the matrix $D_yF$ is strictly
+dissipative throughout a small neighborhood. Hence
+$\norm{Y}\le C\delta\ce^{-2\omega_0 s}$ and
+$\norm{W-w_0}\le C\e\delta$ by $G=O(\norm Y)$, with $\omega_0$ decreased
+if necessary. These bounds ensure continuation. Set
+\begin{equation}\label{eq:wstar}
+ w_*(\e)=w_0+\e\int_0^\infty G(X(\e s),W(s),Y(s),\e)\dd s .
+\end{equation}
+If $X(u)=a+u$ on $[0,d_0]$, the tail bound proves
+\eqref{eq:tracking} for $0\le s\le d_0/\e$.
+
+\step{Step 3. Differentiation in the small parameter}
+At each order $j\ge1$ the derivatives
+$(U,V)=\partial_\e^j(W,Y)$ have zero initial data and satisfy
+\[
+ U_s=\e G_w U+\e G_y V+R_1,\qquad
+ V_s=F_w U+F_y V+R_2 .
+\]
+Here $G_w,F_w=O(\delta\ce^{-2\omega_0 s})$. Inductively
+$R_i=O(P_j(s)\ce^{-\omega_0 s})$ for a polynomial $P_j$, since
+all derivatives without $y$ differentiation vanish at $y=0$
+and differentiating $X(\e s)$ costs only powers of $s$.
+With $U^*=\sup_{[0,s]}\norm U$, stability of $F_y$ gives
+$\norm{V(s)}\le C(P_j(s)+\delta U^*)\ce^{-\omega_0 s}$
+after increasing $P_j$. Thus $U^*\le C_j+C\e\delta U^*$ by
+integration. This closes the induction and permits differentiation
+of \eqref{eq:wstar}, giving $w_*'(0)=w_1$. Two continuations agree
+up to some $d_0/\e$, so their limits differ exponentially little.
+\end{proof}
+
+If $E_a=0$, higher orders can still excite the leading line.
+We determine them with a corrected left eigenvector.
+
+\begin{construction}\label{con:weak}
+In a small attracting interval at $a$ solve formally for the row
+$\widehat\ell=\ell+\sum_{i\ge1}\e^i\ell_i$ and scalar
+$\alpha=\lambda+\sum_{i\ge1}\e^i\alpha_i$ in
+\begin{equation}\label{eq:dualrow}
+ \e\widehat\ell'+\widehat\ell A=\alpha\widehat\ell,\qquad \widehat\ell r=1 .
+\end{equation}
+At order $i$ the new terms are $\ell_i(A_0-\lambda\Id)-\alpha_i\ell$.
+Evaluation on $r$ determines $\alpha_i$, then $\ell_i r=0$ and
+the spectral gap determine $\ell_i$. In particular $\alpha_1=c$.
+With $x_s=X(\e s)$ and
+$N(s)=F(x_s,W(s),Y(s),\e)-A(x_s,\e)Y(s)$, let $E_i$ be the
+coefficient of $\e^i$ in the Taylor expansion of
+\begin{equation}\label{eq:entercoeff}
+ \widehat\ell(a,\e)\delta\theta+
+ \int_0^\infty\exp\left(-\int_0^s\alpha(x_t,\e)\dd t\right)
+                    \widehat\ell(x_s,\e)N(s)\dd s .
+\end{equation}
+Truncate $\widehat\ell,\alpha$ at any fixed order at least $i$. Thus
+$E_0=E_a$ by projection of the frozen equation.
+\end{construction}
+
+Fix $a_0>a$ before all $I_j$, close enough that $[a,a_0]$ is
+regular and attracting and $X(t)=a+t$ for $0\le t\le a_0-a$.
+
+\begin{lemma}\label{lem:entrycut}
+For sufficiently small fixed $\delta$ and then small $\e$ the
+coefficients in Construction~\ref{con:weak} are well defined and
+independent of $X$. There is no hit on $(a,a_0]$. If $E_m$ is
+the first nonzero coefficient then
+\begin{equation}\label{eq:entrycut}
+ \ce^{-S(a_0)/\e}y(a_0)
+     =\e^m\big(E_m\cT(a_0,a)r(a)+O(\e)\big).
+\end{equation}
+If all $E_i$ vanish, the left side is $O(\e^N)$ for every fixed $N$.
+In either case
+\begin{equation}\label{eq:entrytime}
+ \frac1\e\int_a^{a_0}
+  \big(k(x,w(x),y(x),\e)-k(x,w_*(\e),0,\e)\big)\dd x
+     =J_a+O(\e).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We bound the tails, integrate the row equation and estimate the
+complement.
+
+\step{Step 1. Decay of the integrands}
+Let $d_a=-\lambda(a)$ and $0<\omega<d_a/4$. Near entry the
+fixed metric \eqref{eq:metric} for $A_0(a)+(d_a-\omega/2)\Id$
+gives decay at rate $d_a-3\omega/4$ for $F_y$ and for $Y$.
+Using the tail of \eqref{eq:wstar} and the induction in
+Lemma~\ref{lem:entrance}, for each fixed $j\ge0$ we get
+\[
+ \partial_\e^j(Y,W-w_*)=O_j(\ce^{-(d_a-\omega)s}),\qquad
+ \partial_\e^j N=O_j(\ce^{-2(d_a-\omega)s}).
+\]
+The spare $\omega/4$ absorbs polynomial factors, and $N$
+factors smoothly into terms $Y_iY_l$ and $(W-w_*)_iY_l$.
+The exponential in \eqref{eq:entercoeff} and each fixed
+derivative are $O_j(\ce^{(d_a+\omega)s})$ on shrinking the
+neighborhood. Thus \eqref{eq:entercoeff} is differentiable to
+all orders, with derivatives at zero independent of $X$ since
+this holds for each fixed $s$. The clock integrand in $s$ and
+its first derivative decay exponentially as well. Extension
+to infinity and expansion at zero give \eqref{eq:entrytime}.
+The tail bound and $C^1$ convergence on compact $s$ intervals to
+$Y_a$ with its strict initial decrease exclude earlier hits.
+
+\step{Step 2. The scalar projection}
+Put $v_\e=\ce^{-S/\e}y$ on $[a,a_0]$. Its forcing in $s$ is
+$\ce^{-S(x_s)/\e}N(s)=O(\ce^{-(d_a-3\omega)s})$, so $v_\e$
+is bounded by \eqref{eq:gapped}. Denote the integrating factor
+in \eqref{eq:entercoeff} by $B(s)$ and truncate \eqref{eq:dualrow}
+at $j\ge1$. Since $\alpha-\lambda=O(\e)$,
+$B(s)\norm{Y(s)}=O(1)$ up to $s=(a_0-a)/\e$. Thus
+$(B\widehat\ell Y)_s=B\widehat\ell N+O(\e^{j+1})$ there.
+Integration costs $O(\e^j)$ in the residual. On the last half
+of $[a,a_0]$ the omitted tail in \eqref{eq:entercoeff} is
+exponentially small, giving
+\[
+ \widehat\ell(x,\e)v_\e(x)=\exp\left(\int_a^x c(t)\dd t+O(\e)\right)
+       \left(\sum_{i=0}^{j-1}E_i\e^i+O(\e^j)\right).
+\]
+
+\step{Step 3. The complementary modes}
+On the range of $\Id-r\widehat\ell$, smooth coordinates give
+$(A_0-\lambda\Id)|_{\ker\ell}$ at order zero, with frame and
+coupling terms $O(\e)$ in $s$ time. On the last half of $[a,a_0]$
+the nonlinear forcing is exponentially small. By \eqref{eq:metric}
+the complementary part at $a_0$ is at most
+$C\ce^{-\xi/\e}+C\e\sup|\widehat\ell v_\e|$ for some $\xi>0$,
+taking the supremum over this half. Use $j=m+1$ for
+\eqref{eq:entrycut}, or arbitrary $j$ if all coefficients vanish.
+\end{proof}
+
+\subsection{The small solution in the interior and at exit}
+On $[a_0,u]$ the strict negativity of $S$ compensates for the
+possible growth in \eqref{eq:subexpo}.
+
+\begin{lemma}\label{lem:middle}
+Put $v_\e^*(x)=\ce^{-S^*(x)/\e}y(x)$. For some $\xi>0$,
+uniformly on $[a_0,u]$,
+\begin{equation}\label{eq:mid}
+ v_\e^*(x)=V^*(x,a_0)v_\e^*(a_0)+O(\ce^{-\xi/\e}),\qquad
+ \norm{w(x)-w_*}+\norm{y(x)}=O(\ce^{-\xi/\e}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For some $d_0>0$, $S^*\le-4d_0$ there by \eqref{eq:delay} and
+$\norm{S^*-S}_\infty=o(1)$. Decrease $d_0$ so that
+$\norm{w(a_0)-w_*}\le\ce^{-4d_0/\e}$ by \eqref{eq:tracking}.
+As long as $\norm{v_\e^*}\le\ce^{d_0/\e}$, integration of
+$G=O(\norm y)$ gives $\norm{w-w_*}+\norm y=O(\ce^{-3d_0/\e})$.
+The error in $\e(v_\e^*)'-(A-\lambda_\e^*\Id)v_\e^*$ is at most
+$C(\norm{w-w_*}+\norm y)\norm{v_\e^*}$ almost everywhere.
+By \eqref{eq:subexpo} its contribution to the solution is
+$O(\ce^{-d_0/\e})$. Lemma~\ref{lem:entrycut} and \eqref{eq:subexpo}
+bound the linear term by $\exp(o(1)/\e)$. Continuity closes the
+estimate.
+\end{proof}
+
+By \eqref{eq:mid}, \eqref{eq:subexpo} and \eqref{eq:weight},
+$\norm{y(u)}/\Omega(u)\le\ce^{-\chi/(2\e)}$. This is the
+smallness needed for the boundary data in \eqref{eq:mixed}.
+
+\begin{lemma}\label{lem:reference}
+For small $\e$, system \eqref{eq:straight} in $(w,y)$ has a unique
+solution $(w^\circ,y^\circ)$ on $[u,v]$ with $\norm{y^\circ}\le\Omega$
+satisfying \eqref{eq:mixed}. Moreover,
+$\norm{y^\circ(u)}\le C\norm{\Pi(u)y(u)}$
+and $\sup_{[u,v]}\norm{w^\circ-w_*}=O(\e^N)$ for every $N$.
+\end{lemma}
+\begin{proof}
+Set $y^\circ=\Omega Y$. For continuous $Y$ with
+$\norm Y_\infty\le1$ solve for
+$w^\circ$ forward. By Gronwall's inequality, $w^\circ-w(u)$
+has norm and Lipschitz constant in $Y$ of order $O(\ce^{-c_0/\e})$.
+In a smooth frame for $r$ and $\ker\ell$, the leading blocks for
+$\e Y'$ are $\lambda-\nu$ and $(A_0-\nu\Id)|_{\ker\ell}$.
+All remaining terms together vanish at $Y=0$ and have Lipschitz
+constant $O(\e)$ on the ball by Lemma~\ref{lem:middle} and
+smoothness, including the change of frame.
+
+Integrate from $v$ in the first block and from $u$ in the second.
+Both kernels are bounded by $C\ce^{-\eta_1|x-t|/\e}/\e$
+for some $\eta_1>0$ by \eqref{eq:budget} and \eqref{eq:metric}.
+The resulting map has Lipschitz constant $O(\e)$. Its value at
+zero has norm at most $C\norm{\Pi(u)y(u)}/\Omega(u)$,
+which is $O(\ce^{-\chi/(2\e)})$.
+Hence it contracts the unit ball into itself, and the fixed point
+has norm at most twice this bound. To change weight, factor
+the fast equation along this exponentially small solution as
+$\e (y^\circ)'=(A_0+O(\e))y^\circ$. With any other admissible
+weight the same integral estimates apply with a linear remainder
+of norm $O(\e)$. Absorbing it gives weighted norm less than one,
+so uniqueness applies.
+\end{proof}
+
+\subsection{Comparison with the outgoing orbit}
+For $\mathcal A_\e\ne0$ we divide $y-y^\circ$ by
+$\ce^{S^*(x)/\e}|\mathcal A_\e|\mathcal C(x)=\ce^\zeta$.
+This keeps the estimates uniform for order-one delays.
+
+\begin{proof}[Proof of Theorem~\ref{thm:return}]
+\textbf{(1)} Lemmas~\ref{lem:entrycut} and~\ref{lem:middle} exclude
+return through $u$. For $E_a\ne0$, insert \eqref{eq:entrycut} with
+$m=0$ into \eqref{eq:mid}. Use \eqref{eq:endfilter} on each $I_j$
+and \eqref{eq:gapped} elsewhere. Exponential remainders stay
+exponentially small by \eqref{eq:subexpo}. All other terms contain
+$\prod_j D_j$. Adjacent leading rows and columns pair to one,
+and the regular transports have norms bounded above and away
+from zero. This gives the first line of \eqref{eq:matchflat}.
+The second follows by $\Pi(u)r(u)=0$ and Lemma~\ref{lem:reference}.
+The expansion of $E_a$ is \eqref{eq:frozenin}.
+
+\textbf{(2)} When $\mathcal A_\e=0$ the solution agrees with the
+small solution through $v$. Otherwise Lemmas~\ref{lem:middle}
+and~\ref{lem:reference} give $|\mathcal A_\e|\le\exp(o(1)/\e)$.
+We estimate the difference from the small solution, locate the
+first hit, and recover the slow variables and the clock.
+
+\step{Step 1. Relative error}
+Set $\sigma=\sgn\mathcal A_\e$ and
+\[
+ \zeta=\frac{S^*(x)-\mathcal D_\e}{\e}+\log\mathcal C(x),\qquad
+ y=y^\circ+\ce^\zeta Z_\e,\qquad Z_\e(u)=\sigma r(u).
+\]
+Then $\e\zeta'=\lambda+\e c$ is bounded below by a positive constant,
+$\zeta_u=\zeta(u)\le-c_1/\e$ for some $c_1>0$, and
+$\zeta(v)-\zeta_u=O(1/\e)$. When $\mathcal D_\e\le S^*(h_0)$,
+$\zeta(v)>0$ and $p$ in \eqref{eq:joinroot} is the unique zero of
+$\zeta$. It stays a fixed distance from the two endpoints.
+
+As long as $\norm{Z_\e}\le K_0$ for a fixed large $K_0$ and
+$\zeta$ is sufficiently negative, Gronwall's inequality gives
+$\norm{w-w^\circ}\le C_{K_0}\e\ce^\zeta$. With
+$N_x(Y)=F(x,w_0,Y,0)-A_0(x)Y$ we obtain
+\begin{equation}\label{eq:outerw}
+ \frac{\mathrm d Z_\e}{\mathrm d\zeta}
+  =\left(\frac{A(x,\e)}{\lambda(x)+\e c(x)}-\Id\right)Z_\e
+  +\frac{\ce^{-\zeta}N_x(\ce^\zeta Z_\e)}{\lambda(x)}
+  +O_{K_0}(\e\ce^\zeta+\e^2).
+\end{equation}
+Indeed, at fixed $w^\circ$ the linearization at $y^\circ$ differs
+from $A$ by $O(\e^2)$ by Lemma~\ref{lem:reference}. The quadratic
+remainder changes by $O_{K_0}(\e\ce^{2\zeta})$ on freezing $w,\e$.
+The additional change from $w^\circ$ to $w$ costs
+$O_{K_0}(\e\ce^\zeta(\norm{y^\circ}+\ce^\zeta))$
+before division by $\ce^\zeta$, since $D_w F=O(\norm y)$.
+
+By \eqref{eq:gapped} the linear propagator
+$W_\e(x,t)=V_\e(x,t)\mathcal C(t)/\mathcal C(x)$ is bounded.
+The nonlinear term and error contribute $O_{K_0}(\ce^\zeta+\e)$
+after integration. Taking $K_0$ larger than twice the bound on
+the linear solution and then $\zeta_0<0$ sufficiently negative
+closes the estimate up to $\zeta_0$ or $v$, whichever comes first.
+If $\mathcal D_\e>S^*(h_0)$, $y$ stays exponentially small
+through every fixed $h_1\in[u,h_0)$.
+
+\step{Step 2. First hit}
+Assume $\mathcal D_\e\le S^*(h_0)$. Compare $Z_\e$ with
+$Z_p^0(\zeta)=\ce^{-\zeta}Y_p(\zeta/\lambda(p))$ for
+$\zeta\le\zeta_0$. Its limit at $-\infty$ is $\sigma r(p)$.
+Its linear propagator
+$W_p^0(t)=\exp(t(A_0(p)/\lambda(p)-\Id))$ is uniformly bounded
+for $t\ge0$. Writing $x(\zeta)$ for the inverse coordinate, we have
+\begin{align}
+ W_\e(x,u)r(u)&=r(x)+O(\e),\notag\\
+ \norm{W_\e(x(\zeta),x(\xi))-W_p^0(\zeta-\xi)}
+       &\le C\e(\zeta-\xi)(1+|\xi|)
+          \quad(\zeta_u\le\xi\le\zeta\le\zeta_0).
+ \label{eq:kernelcomp}
+\end{align}
+The first assertion follows from \eqref{eq:gapped}. For the second
+apply Duhamel's formula using $|x(\xi)-p|\le C\e|\xi|$.
+
+We integrate \eqref{eq:outerw} from $\zeta_u$ and subtract
+\eqref{eq:frozenout} multiplied by $\ce^{-\zeta}$ at
+$s=\zeta/\lambda(p)$. Then $d(\zeta)=\norm{Z_\e-Z_p^0}$ satisfies
+\begin{equation}\label{eq:outdiff}
+ d(\zeta)\le C\e(1+|\zeta|)
+        +C\int_{\zeta_u}^\zeta\ce^\xi d(\xi)\dd\xi .
+\end{equation}
+Indeed the linear terms differ by $O(\e(1+|\zeta|))$.
+The frozen integral below $\zeta_u$ costs $O(\ce^{\zeta_u})$.
+The kernel error in \eqref{eq:kernelcomp} and the variation of
+$N_x/\lambda(x)$ cost at most
+$C\e\int_{-\infty}^0(1+|\xi|)^2\ce^\xi\dd\xi$. The remaining
+Lipschitz constant is $O(\ce^\xi)$. Applying Gronwall's inequality
+to the integral in \eqref{eq:outdiff} gives
+$d(\zeta)\le C\e(1+|\zeta|)$. On compact $\zeta$ intervals
+\eqref{eq:outerw} gives $C^1$ error $O(\e)$. Both $y^\circ$ and its
+$\zeta$ derivative are exponentially small.
+
+For sufficiently small fixed $\delta$ the frozen hit occurs at
+$\zeta_*=\lambda(p)\tau_p<\zeta_0$ uniformly in $p$ and sign.
+For very negative $\zeta$ the bound $\norm{y^\circ}+K_0\ce^\zeta$
+is less than $\delta$. On the remaining compact interval the
+frozen norm has strictly positive derivative by \eqref{eq:end},
+decreasing $\zeta_0$ if needed. Hence the actual first hit
+is transverse and occurs at $\zeta_*+O(\e)$. Expansion at $p$
+proves \eqref{eq:return}.
+
+\step{Step 3. Slow motion}
+Use $\dd x=\e\dd\zeta/(\lambda+\e c)$ in the integral of $G$.
+Replacing the integrand $G/(\lambda+\e c)$ by
+$G(p,w_0,\ce^\zeta Z_p^0,0)/\lambda(p)$ costs $O(\e)$ after
+integration in $\zeta$. Indeed $G(x,w,0,\e)=0$ and the pointwise
+error is at most $C(\e(1+|\zeta|)\ce^\zeta+\ce^{-c_0/\e})$
+by \eqref{eq:outdiff}. The endpoint error in $\zeta$ is $O(\e)$.
+Integration gives $w_p+O(\e)$ after extending the lower limit
+to $-\infty$. This proves \eqref{eq:slowreturn} by \eqref{eq:mid}.
+The same calculation for $k(x,w,y,\e)-k(x,w_*,0,\e)$ gives
+$J_p+O(\e)$ in physical time. The extra term at $y=0$ costs
+$O(\e\ce^\zeta+\e^2)$ pointwise by the bound on $w-w^\circ$.
+On $[a_0,u]$ the clock difference is exponentially small by
+\eqref{eq:mid}. Using \eqref{eq:entrytime} and integrating
+$k(x,w_*,0,\e)=k_0+\e k_1+O(\e^2)$ through the displaced endpoint
+gives \eqref{eq:clock}.
+
+\textbf{(3)} Since $K_\e(x)=\mathcal C(x)K_\e(u)$, the logarithmic
+assumption allows the last error in \eqref{eq:matchflat} to be
+absorbed in a relative $O(\e)$ error. Then $\mathcal D_\e=o(1)$,
+$p\to b$, and the sign is unchanged. The derivative of
+$S^*+\e\log|L_\e|$ on $[u,v]$ is $\lambda+\e c$, bounded away from
+zero. Thus the root changes by $O(\e^2)$, or by
+$O(\e^2+\e d_\e)$ with the indicated relative errors.
+The layer data depend smoothly on $p$. Only the leading integral
+of the clock loses one power of $\e$.
+\end{proof}
+
+When $E_a=0$, \eqref{eq:entrycut} still distinguishes weak
+excitation of finite order from a flat coefficient.
+
+\begin{corollary}\label{cor:weak}
+For fixed data with first nonzero coefficient $E_m$ in
+Construction~\ref{con:weak}, \eqref{eq:matchflat} and
+Theorem~\ref{thm:return}\textup{(3)} hold using $\e^m E_m$
+in \eqref{eq:K} in place of $E_a$, without requiring $E_a\ne0$.
+If \eqref{eq:poly} holds for $a\le t\le x\le v$ and either
+all $E_i$ vanish or some $D_j$ is $O(\e^N)$ for every $N$, then
+$\mathcal A_\e=O(\e^N)$ for every $N$. In this case let $b_\e^*$
+be the unique zero of $S^*$ near $b$. For each fixed $C>0$
+there is no hit through $b_\e^*+C\e\mathcal L$ for small $\e$.
+\end{corollary}
+\begin{proof}
+Insert \eqref{eq:entrycut} in the proof of
+Theorem~\ref{thm:return}\textup{(1)}. For the second assertion use
+\eqref{eq:mid}, \eqref{eq:endfilter} and Lemma~\ref{lem:reference}.
+The polynomial bound is needed only up to $u$, since on $[u,v]$
+it follows from \eqref{eq:gapped} and \eqref{eq:phase}.
+Arbitrary powers absorb fixed polynomial losses. Finally
+$b_\e^*\to b$ since $\sup|S^*-S|=o(1)$ and $(S^*)'=\lambda>0$
+on $[u,v]$. By Theorem~\ref{thm:return}\textup{(2)} either return is
+excluded through a fixed $h_1>b$, or the root satisfies
+$\int_{b_\e^*}^p\lambda=\mathcal D_\e+O(\e)$.
+In the latter case $\mathcal D_\e/(\e\mathcal L)\to+\infty$,
+so $p-b_\e^*\gg\e\mathcal L$ and $x_\ext=p+O(\e)$.
+\end{proof}
+
+To combine local expansions in Theorem~\ref{thm:return}\textup{(3)},
+take finite entrance order $m$ as in Corollary~\ref{cor:weak}
+and suppose each scalar in \eqref{eq:factor} has the form
+\[
+ D_j=\e^{\beta_j}a_{j,\e}
+      \big(1+h\kappa_j+\e\mathcal L\gamma_j+O(\e)\big),
+ \qquad |a_{j,\e}|\asymp 1
+\]
+with fixed real exponents and bounded corrections.
+Thus $\e\log|K_\e(b)|=o(1)$. Write $K^0_\e$ for \eqref{eq:K}
+with $E_m$ and $a_{j,\e}$ in place of $E_a$ and $D_j$.
+Products of two corrections are $O(\e)$, so $\beta=m+\sum_j\beta_j$ gives
+\begin{equation}\label{eq:combined}
+ S^*(p)=\e\left(\beta\mathcal L-\log|K^0_\e(p)|
+                 -h\sum_j\kappa_j-\e\mathcal L\sum_j\gamma_j\right)
+\end{equation}
+as an alternative root equation, with unchanged errors in
+\eqref{eq:return}--\eqref{eq:clock}. Indeed the change on the
+right of \eqref{eq:joinroot} is $O(\e^2)$, and
+$\partial_p\log|K^0_\e(p)|=c(p)$ is bounded. Omitting a nonzero
+$h$ correction alone can cost order $\e^{3/2}$ in position.

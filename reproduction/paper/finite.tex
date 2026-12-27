@@ -1,0 +1,353 @@
+\section{Finite enclosures for first hits and cancellations}\label{app:checks}
+
+For fixed parameters, integer comparisons enclose linear first
+hits and a transfer zero, a nonlinear return with its clock,
+a scalar contact and a frequency interval of nonreturn.
+All decimal inputs and bounds in this appendix are exact rationals.
+
+\subsection{Linear systems with a change of leading mode}
+We enclose seven first hits and a parameter at which the outgoing
+coordinate of \eqref{eq:triple} vanishes. At this parameter we
+use both end conditions to exclude an earlier hit.
+
+\begin{proposition}\label{prop:signcert}
+Let $m=1/\e$. In the first four rows below take
+\[
+ A=-\Id+(x+1)\diag\left(2(i-1)/(k-1)\right)_{i=1}^k
+                   +N-\e e_k e_1\T,\qquad y(-2)=e_1 ,
+\]
+with the upper shift $N$. In rows five and six use \eqref{eq:complexpair}
+with $B=C=1$. In the last row take \eqref{eq:rot} with
+$n=18$ and $\delta=1$ in the coordinates $Y=R\T y$.
+The strict bounds below enclose first return to the unit sphere.
+The sign is that of $y_k$ in the chains and of $Y_{18}$ in the
+rotation example. Step counts include the final step across
+each bracket.
+\[
+\begin{array}{crrrcr}
+ \text{case}&m&\text{lower bound}&\text{upper bound}&\text{sign}&\text{steps}\\
+ k=3&80&0.6519440312&0.6519440313&-&341\\
+ k=4&80&0.6358731511&0.6358731512&-&339\\
+ k=5&80&0.5988402016&0.5988402017&-&334\\
+ k=5&64&0.5988904605&0.5988904606&+&334\\
+ \nu=3/2&64&2.6986730540&2.6986730541&&731\\
+ \nu=9/4&64&3.0272413391&3.0272413392&&773\\
+ n=18&40&-0.4253197182&-0.4253197181&+&206
+\end{array}
+\]
+In \eqref{eq:triple} set $m=128$, $v=0.64$, $\delta=1$ and
+$B_{21}=B_{32}=B_{13}=1$, $B_{31}=B_{23}=-1$, $B_{12}=-2$.
+There is exactly one $d$ with
+\[
+ d_l=0.0932737814<d<0.0932737815=d_r,\qquad D=0.
+\]
+There is no return through $v$ for this $d$.
+\end{proposition}
+\begin{proof}
+We bound the error of a polynomial on each step and give the
+integer comparisons at the cuts. For the triple we also
+control variation in the merger parameter and estimate the
+solution subject to a vanishing terminal projection.
+
+\step{Step 1. A residual bound}
+Write $y'=M(x)y$, with constant off-diagonal entries and affine
+diagonal. For the complex rows remove the common rotation
+$\exp(i(x+3)/\e)$ and split into real and imaginary parts.
+For \eqref{eq:triple} divide by $\exp(mS_d)$ before integration.
+Each new diagonal entry is $m$ times the difference between
+the original rate and the maximum. Split steps at their meetings.
+
+On a step $[x,x+h]$ write $H(t)=h M(x+ht)=H_0+H_1t+H_2t^2$,
+$H_2=0$. At scale $D_0=10^a$ approximate $D_0 y(x+ht)$
+by the integer polynomial $P(t)=\sum_{j=0}^N C_jt^j$.
+Starting with the current center $C_0$ compute componentwise
+$C_{j+1}=\lfloor [t^j](HP)/(j+1)\rfloor$. For dimension $n$,
+\[
+ \norm{P'-HP}\le E=\lceil\sqrt n\rceil
+ \left(\frac{N(N+1)}2+
+       \left\lceil\sum_{j=N}^{N+2}\norm{[t^j](HP)}_\infty\right\rceil\right)
+\]
+on $[0,1]$, by bounding rounding and the remaining coefficients
+separately. Bound the largest eigenvalue of the symmetric part by
+\[
+ \mu=\max_i\left(
+ (H_0)_{ii}+\sum_{j=1}^2\max(0,(H_j)_{ii})+
+                 \tfrac12\sum_{l\ne i}|(H_0)_{il}+(H_0)_{li}|
+ \right).
+\]
+Use $B_0=(1-\mu/32)^{-32}$, $Q=\max(1,B_0)$, checking $\mu<32$.
+If $\norm{D_0 y(x)-C_0}\le e$, the error from $P$ on the whole
+step is at most $e_*=\lceil Q(e+E)\rceil$, and at the endpoint
+it is at most $\lceil B_0 e+Q E\rceil$. Indeed the homogeneous
+growth over length $s$ is bounded by $\exp(s\mu)$ in step time.
+Apply variation of constants and $\exp(\mu)\le B_0$. Update the
+center to $P(1)$, starting from the exact input.
+
+\step{Step 2. Integer tests}
+Take $(a,N,h_{\max}^{-1})=(220,175,128)$.
+Use maximal steps shortened to reach the indicated cuts.
+For the seven first hits use $-1$ and the bracket endpoints as cuts.
+Up to $-1$ the symmetric part is strictly negative. For the
+complex pair the upper bound is $-m+1$, and for the rotating
+system it is $-m$ by skew-symmetry of $B$. For the real chain, $x\le-1$ gives
+\begin{equation}\label{eq:chaincontract}
+\begin{aligned}
+ -2y\T A y
+ &\ge 2\sum_{j=1}^k y_j^2-2\sum_{j<k}y_jy_{j+1}+2y_ky_1/m\\
+ &=\sum_{j<k}(y_j-y_{j+1})^2
+   +(1-1/m)(y_1^2+y_k^2)+(y_1+y_k)^2/m .
+\end{aligned}
+\end{equation}
+Equivalently the two endpoint terms sum to
+$(1+1/m)(y_1^2+y_k^2)-(y_1-y_k)^2/m$.
+The sum of squares in \eqref{eq:chaincontract} is positive
+for $m>1$ and $y\ne0$.
+From $-1$ to the lower endpoint we halve a proposed step until
+\[
+ \sum_i\left(\sum_{j=0}^N |(C_j)_i|+e_*\right)^2<D_0^2 .
+\]
+Restart each step with the maximal allowed length.
+On the last step $e_*<10^{-32}D_0$,
+the endpoint center $c=P(1)$ and radius $e'$ satisfy
+$\sum_i (|c_i|-e')_+^2>D_0^2$,
+and for the reported signs $\sigma$,
+$\sigma(C_0)_n>\sum_{j=1}^N|(C_j)_n|+e_*$,
+where $n$ is the dimension of the system being tested.
+This proves the first seven assertions.
+
+For \eqref{eq:triple} use the cuts $-1-d,-1+d,v$ and the
+normalization at the current $d$. At each of $d_l,d_r$ there are
+$339$ steps. For $10^{15}D$, the terminal center and radius give
+the bounds $[-63690,-63689]$ at $d_l$ and $[55416,55417]$ at $d_r$.
+
+\step{Step 3. Uniqueness and exclusion of an earlier hit}
+Divide by $\exp(mS_{d_l})$ throughout the parameter bracket and
+write $F(d)$ for the resulting final projection. Then
+$F(d)=D\exp(m(S_d(v)-S_{d_l}(v)))$. The multiplier is between
+$1/2$ and $2$ because the change of rate is at most $|d-d_l|$.
+With this fixed normalization the symmetric part is bounded above by
+$1/2+m|d-d_l|$, since the largest eigenvalue of $(B+B\T)/2$
+is $1/2$. The derivative of the generator in $d$ has norm $m$
+and the second derivative vanishes. Two applications of variation
+of constants therefore give
+\[
+ |F''|\le\exp(1.33)(2.64m)^2<5\cdot10^5 .
+\]
+A stationary point would imply
+$|F(d_r)-F(d_l)|\le5\cdot10^5(d_r-d_l)^2$,
+contrary to the endpoint bounds. Thus the sign change is unique.
+
+At the zero use the original unnormalized solution. Up to $-1$
+it contracts since all diagonal rates are at most $-1+d$.
+For $-1\le x\le u=0.55$ we have $S_d(x)<-0.13$ by integration,
+so $\norm y\le\exp(1.33-0.13m)$. On $[u,v]$ divide by
+$\exp(0.9m(x-u))$. Denote the supremum norms of the remaining
+third component and its complement by $Z$ and $W$. After division,
+the third diagonal is at least $m$ and the complementary symmetric
+part is bounded above by $-0.15m+1/2$. Both couplings have norm
+$\sqrt2$. Integration backwards from zero for the third component
+and forwards for the complement gives
+\[
+ Z\le\sqrt2 W/m,\qquad
+ W\le\norm{y(u)}+\sqrt2 Z/(0.15m-1/2).
+\]
+It follows that $Z+W\le 2\norm{y(u)}$. The norm is still below
+one upon restoring the exponential, since $0.9(v-u)=0.081$.
+\end{proof}
+
+\subsection{Slow displacement and elapsed time}
+In \eqref{eq:nonex} the elapsed time depends on the trajectory
+inside the tube. We enclose this integral together with the slow
+displacement.
+
+\begin{proposition}\label{prop:clockcert}
+In \eqref{eq:nonex} with $\e=1/40$, $a=-2$ and $\delta=1/4$,
+the first return satisfies
+\begin{equation}\label{eq:clockcert}
+ \begin{aligned}
+ 0.64703097837&<x_\ext<0.64703097838,\\
+ 108.652428711&<T_\ext<108.652428713,\\
+ 0.04419578951&<z_\ext/\e<0.04419578958.
+ \end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $m=40$, $Y=R\T y$, $W=mz$, $J=T-(m+1)(x-a)$,
+and $V=(Y,W,J)$. We first bound the defect and its growth
+on a step, then enclose the first hit by a cone estimate.
+The equation $V'=\mathcal F(x,V)$ reads
+\[
+ Y'=(m\Lambda+B)Y+(W-m\norm Y^2)Y,\qquad
+ W'=m\norm Y^2,\qquad J'=W+m\norm Y^2 ,
+\]
+with $\Lambda=\diag(-1,x,2x+1)$ and $B$ as in \eqref{eq:rot}
+at $n=3$. Initially $V=(1/4,0,0,0,0)\T$.
+
+\step{Step 1. A polynomial on a step}
+Take $D=10^{90}$ and degree $N=100$. With $x$ the left endpoint
+of a step of length $h$, approximate $V(x+ht)$ by
+$P(t)=D^{-1}\sum_{j=0}^N C_j t^j$ on $0\le t\le1$. Begin with
+an integer $C_0$ and integer $e\ge0$ satisfying
+$\norm{D V(x)-C_0}_\infty\le e$, initially with $e=0$. Compute
+\[
+ C_{j+1}=\left\lfloor\frac{Dh}{j+1}
+     [t^j]\mathcal F(x+ht,P(t))\right\rfloor,\qquad 0\le j<N ,
+\]
+where only coefficients through $j$ enter the right side.
+For $r\ge1$ set
+\[
+ U_i(r)=D^{-1}\sum_{j=0}^N |(C_j)_i|r^j,\qquad
+ U(r)=\max_{1\le i\le3} U_i(r),\qquad Z(r)=U_4(r).
+\]
+Use $r=5$, $u=U(r)$, $w=Z(r)$ and
+$d=\max(1,|x|,|2x+1|)+2hr$. Put
+\begin{align*}
+ H&=\max\{(md+2+w+3mu^2)u,w+3mu^2\},\\
+ E&=N(N+1)/2+\lceil DhH/r^N\rceil .
+\end{align*}
+Then $\norm{P'-h\mathcal F(x+ht,P)}_\infty\le E/D$.
+The rounding error at degree $j<N$ is at most $(j+1)/D$.
+The sum of absolute coefficients weighted by $r^j$ is submultiplicative
+and bounded by $H$ for each component of $\mathcal F(x+ht,P)$.
+Terms of degree at least $N$ therefore contribute at most $hH/r^N$.
+
+\step{Step 2. Propagation of the error}
+Let $u_0=U(1)+10^{-8}$, $w_0=Z(1)+10^{-8}$ and put
+\[
+ L=\left\lceil\max\left\{m\max(-1,2(x+h)+1)+2+w_0+4mu_0^2+u_0,
+                                      1+6mu_0\right\}\right\rceil.
+\]
+Within infinity distance $10^{-8}$ of $P(t)$ the Jacobian
+$\mathsf A=\mathcal F_V(x+ht,V)$ satisfies
+$\max_i(\mathsf A_{ii}+\sum_{j\ne i}|\mathsf A_{ij}|)\le L$.
+Indeed the derivative of the cubic term is
+$-m\norm Y^2\Id-2mYY\T$ and in a fast row there are only two
+other fast coordinates. For
+$f(t)=\norm{V(x+ht)-P(t)}_\infty$, taking a component attaining the
+maximum and integrating the derivative along the segment between
+the two states gives the upper right derivative bound
+$D^+ f\le hLf+E/D$.
+Hence the updated center and error are
+\[
+ \sum_{j=0}^N C_j,\qquad
+ e_{\rm new}=\left\lceil(e+E)(1-hL/8)^{-8}\right\rceil .
+\]
+Indeed for $hL<8$ the last factor bounds $\exp(hL)$. Whenever
+$e_{\rm new}<10^{-8}D$, continuation gives
+$f(t)\le e_{\rm new}/D$ on the whole step.
+
+\step{Step 3. First hit and time}
+Take steps of $1/200$, shortened to reach $-1$, $x_0=0.55$
+and the two $x$ bounds in \eqref{eq:clockcert} in order.
+The 531 steps satisfy $hL<8$, $e_{\rm new}<10^{-8}D$, with
+final $e_{\rm new}<10^{-18}D$. Up to $-1$ and before a first
+return we have $W\le m/16$ and $\Lambda\le-\Id$, so the radius
+decreases. From $-1$ to $x_0$ the integer comparisons give
+$\sum_{i=1}^3(U_i(1)+e_{\rm new}/D)^2<1/16$ on every step.
+At $x_0$ they give $Y_3>0$, $\norm{(Y_1,Y_2)}<Y_3$.
+Write $(x_l,x_r),(T_l,T_r),(W_l,W_r)$ for the three brackets
+in \eqref{eq:clockcert}. Using each updated center divided by
+$D$ with componentwise error $e_{\rm new}/D$ gives
+\[
+ \begin{array}{lll}
+ \norm{Y(x_l)}<1/4, & T(x_l)>T_l, & W(x_l)>W_l,\\
+ \norm{Y(x_r)}>1/4, & T(x_r)<T_r, & W(x_r)<W_r .
+ \end{array}
+\]
+
+The ratio $r_*=\norm{(Y_1,Y_2)}/Y_3$ at $r_*=1$ satisfies
+$\e r_*'\le-(x+1)+2\e<0$ for $x\ge x_0$, since the common
+scalar terms cancel. Thus $r_*<1$ persists and $Y_3$ stays positive
+by uniqueness. At every hit after $x_0$,
+\[
+ \tfrac12\e(\norm Y^2)'\ge (x-\delta^2)\delta^2>0
+\]
+by $\Lambda$ and $W\ge0$. Hence the bracket contains the first hit.
+Both $T$ and $W$ increase, which proves the other two bounds.
+\end{proof}
+
+\subsection{A nonlinear contact}
+To illustrate the threshold in Theorem~\ref{thm:nmass}, take
+$\e y'=-2xy+y^2$, $\e=10^{-4}$,
+$y(-0.1)=\delta d\ce^{-100}$ with $\delta=1/5$.
+The solution does not reach $\delta$ through $0.04$ at
+$d=0.0282094791$. At $d=0.0282094800$ the first hit satisfies
+\[
+ 0.03772392214<x_\ext<0.03772392215 .
+\]
+Indeed for $s=100x$, solving for $1/y$ gives the test
+\[
+ d\left(\ce^{-s^2}+20\int_{-10}^s \ce^{-r^2}\dd r\right)=1 .
+\]
+The left side increases strictly through $s=4$. For $u\ge0$ the
+Taylor polynomials for $\ce^{-u}$ of degrees $400$ and $401$
+give upper and lower bounds by the sign of the remainder.
+The rational upper bound is below one at $s=4$ for the smaller
+$d$ and at the lower bracket endpoint for the larger $d$.
+At the upper endpoint the lower bound exceeds one.
+
+\subsection{A frequency interval of width below \texorpdfstring{$10^{-36}$}{10 to the power minus 36}}\label{app:frequencyinterval}
+We give a rational check inside the cancellation region of
+Corollary~\ref{cor:complexzeros}. The parameter interval is so
+small that rounding either parameter to machine precision can
+remove the phenomenon.
+
+\begin{proposition}\label{prop:tinyinterval}
+In \eqref{eq:complexpair} put $B=C=1$ and use the exact decimals
+\[
+ \begin{aligned}
+ \e&=0.0416416249505671324657747277204661272480,\\
+ \nu&=2.0778239982616605442733281086936524655384+10^{-36}t .
+ \end{aligned}
+\]
+For $-1\le t\le1$ there is no return through $4$ exactly on an
+open interval $(t_-,t_+)$ with
+\[
+ \begin{aligned}
+ -0.3060526353&<t_-<-0.3060526352,\\
+  0.3062431213&<t_+<0.3062431214 .
+ \end{aligned}
+\]
+At $t=1$ the first return satisfies $3.9876602074<x_\ext<3.9876602075$.
+\end{proposition}
+\begin{proof}
+Write $m=1/\e\in(24,25)$ and $Y(t)=(u,v)(4)$ after removal of
+the common rotation as in Step~1 of the proof of
+Proposition~\ref{prop:signcert}.
+For any $t$ in the stated range the propagator from $s$ to $x$ has norm at most
+$\exp(m(S(x)-S(s))+x-s)$ with $S$ as in \eqref{eq:pairphase}.
+This excludes a return through $2$, since $S=-(x+3)$ up to
+$-1$ and $S\le-1/2$ from there to $2$. At a first hit
+$|u|\le\exp(-5m)+1/m<1/20$ by integration of the first equation.
+Subsequently $|u/v|<1/10$, since at this boundary the derivative
+of the ratio in modulus is at most $1+1/100-m(1+x)/10<0$.
+In the cone the norm increases strictly. Thus return through
+$4$ is equivalent to $\norm{Y(t)}\ge1$.
+
+For the six terminal samples we use the integer polynomial and
+error propagation of Step~1 of the proof of
+Proposition~\ref{prop:signcert}, with the settings
+$(a,N,h_{\max}^{-1})=(220,175,128)$ of Step~2. Each sample takes
+$896$ steps from $-3$ to $4$. At the four bracket endpoints
+for $t_-,t_+$ in increasing order $t_1,\ldots,t_4$ we obtain
+\[
+ \big(\sgn(\norm{Y(t_i)}-1)\big)_{i=1}^4=(+,-,-,+).
+\]
+Also $\norm{Y(0)}<10^{-3}$ and $3<\norm{Y(1)}<4$.
+For the separate first-hit enclosure at $t=1$ we use the cuts
+and whole-step exclusion of Step~2 of the proof of
+Proposition~\ref{prop:signcert}. Its $896$ steps include the
+last one across the bracket for $x_\ext$.
+
+To pass from the six samples to an interval, the generator has
+$t$ derivative of norm $10^{-36}m$ and zero second derivative.
+Two applications of variation of constants give
+\[
+ \sup_{[-1,1]}\norm{Y''}
+ \le (7m)^2 10^{-72}\exp(11m/2+7)<10^{-3},
+\]
+using $\ce^{145}<(11/4)^{145}<10^{64}$.
+Hence $Y'(t)$ differs from $Y(1)-Y(0)$ by at most $2\cdot10^{-3}$
+throughout. Thus $2<\norm{Y'}<5$ and $\norm Y<6$. It follows
+that $(\norm Y^2)''>0$. Strict convexity proves the assertion.
+\end{proof}

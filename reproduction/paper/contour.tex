@@ -1,0 +1,332 @@
+\section{Oscillator transfer and its zeros}\label{sec:contour}
+We estimate the amplitude in \eqref{eq:complexamp} on a common
+complex domain, locate its cancellations and then examine smooth
+perturbations.
+
+\subsection{Controlling the two terms on complex arcs}\label{app:arcs}
+For $z=s-i\nu$, $s=x+1$, $z_0=-2-i\nu$, $f=z^2/2$ we estimate
+$\ce^{-f/\e}(U,V)$ at $3\le s\le5$ on the absolute scale
+$N_0=|P_1|+|P_2|$ of \eqref{eq:twofreq}. The paths stay in a
+common compact set for $0\le\nu\le5/2$. Arcs of constant
+$\Re f$ connect decreasing and increasing real phase without
+exponential loss.
+
+\begin{proof}[Proof of \eqref{eq:complexamp} in Theorem~\ref{thm:frequency}]
+Successive integrals on disks give analytic continuation of
+\eqref{eq:shiftedpair} on the indicated simply connected domain.
+We combine solutions starting on the real axis and at $z_0$.
+
+\step{Step 1. An estimate on curves of constant real phase}
+On each such arc the variables $(U,\exp(-(f-f_{\rm in})/\e)V)$,
+with initial phase $f_{\rm in}$, solve an off-diagonal system
+with bounded coefficients. The arcs have bounded length,
+uniformly $O(r)$ in $|z|\le r$. Thus the variables and their
+arclength derivatives stay bounded for bounded input.
+We claim the off-diagonal propagator entries are $O(h)$
+and the diagonal ones $1+O(\e\mathcal L)$.
+Inside $|z|\le h$ use length. Outside integrate by parts with
+$\dd\exp(\pm f/\e)=\pm(z/\e)\exp(\pm f/\e)\dd z$.
+The boundary terms are $O(\e/h)$, and the integral costs at most
+\[
+ C\e\int_{|z|\ge h}(|z|^{-2}+|z|^{-1})\,|\dd z|
+       =O(h).
+\]
+This uses dyadic summation over a bounded number of curve
+pieces. For a coordinate input the other component is thus
+$O(h)$ on every subarc. Repeating for the initial component
+costs $O(h^2)$ inside and $O(\e\mathcal L)$ outside, since the
+$|z|^{-2}$ term gains a factor $h$. Away from zero all changes
+are $O(\e)$.
+
+\step{Step 2. The solution from the real axis}
+Take $(U_1,V_1)=(1,0)$ at $z=-4$. To reach $z_0$ let $z^2$
+follow the segment from $16$ to $z_0^2$, starting on the negative
+square root. The segments stay uniformly away from zero and $\Re z^2$
+decreases at a rate bounded below in linear parametrization.
+The kernel for $V_1$ then has modulus at most
+$\exp(-c(t-r)/\e)$, $r\le t$, giving $V_1=O(\e)$ and
+$U_1=1+O(\e)$. Integration by parts using $f'=z$ leaves a
+bounded differentiated coefficient, hence
+\[
+ V_1(z_0)=-\e C(-2) U_1(z_0)/z_0+O(\e^2).
+\]
+
+To evaluate this same solution at the output, follow the real
+axis to $z_1=\sqrt{s^2-\nu^2}>1$ and then take the arc
+$\Re z^2=z_1^2$ to $s-i\nu$. On the negative real interval
+variation of constants gives
+\[
+ |V_1(t)|\le \frac{C_0\e}{|t|+h}\sup_{[-4,t]}|U_1|,
+ \qquad U_1=1+O(\e\mathcal L).
+\]
+The estimate follows by integrating
+$\exp(-(r^2-t^2)/(2\e))$ for $r\le t\le0$ and absorbing
+$O(\e\mathcal L)\sup|U_1|$. On the positive real interval put
+$(\widetilde U,\widetilde V)=\exp(-f/\e)(U,V)$. For either solution,
+\begin{align}
+ \widetilde U(t)&=\ce^{-f(t)/\e}U(0)
+ +\int_0^t\ce^{(f(r)-f(t))/\e}B(r+i\nu)\widetilde V(r)\dd r,\notag\\
+ \widetilde V(t)&=V(0)+\int_0^t C(r+i\nu)\widetilde U(r)\dd r .
+ \label{eq:rightgauss}
+\end{align}
+The integral for $\widetilde U$ is bounded by
+$C_0\e(t+h)^{-1}\sup|\widetilde V|$, by $t^2-r^2\ge t(t-r)$
+and the length bound. Thus $\sup|\widetilde V_1|=O(h)$ and
+\[
+ \widetilde V_1(z_1)=
+ \int_{-4}^{z_1}\ce^{-r^2/(2\e)} C(r+i\nu)\dd r
+          +O(h\e\mathcal L)=P_1+O(h\e\mathcal L).
+\]
+The linear Taylor term integrates to an exponentially small
+quantity, and the quadratic remainder costs $O(h^3)$.
+We have $\widetilde U_1(z_1)=O(h\e)$. The arc to the output
+stays away from zero, so Step~1 preserves both estimates.
+
+\step{Step 3. The solution from the second direction}
+Start $(U_2,V_2)=(0,1)$ at $z_0$. If $\nu\ge2$, take
+$z=t-i\sqrt{t^2+\nu^2-4}$ for $-2\le t\le2$, followed by the
+horizontal segment to $s-i\nu$. The first arc has constant
+$\Re f$, speed at most $\sqrt2$ on both pieces, and satisfies the
+length bound of Step~1. On the horizontal segment $\Re f$ increases
+at rate at least two. With the normalization
+$\exp(-(f-f(z_0))/\e)$ on both components the first therefore
+decays from $O(h)$ to $O(\e)$, and the second changes by $O(\e)$,
+by the same integral equations as \eqref{eq:rightgauss} with
+kernel modulus at most $\exp(-2(t-r)/\e)$. We get
+\[
+ (\widetilde U_2,\widetilde V_2)(z)=
+ \ce^{-f(z_0)/\e}\big(O(\e),1+O(\e\mathcal L)\big).
+\]
+
+If $\nu<2$, put $d_0=\sqrt{4-\nu^2}$ and start with
+$z=-\sqrt{d_0^2+t^2}-it$, $\nu\ge t\ge0$. This arc has the
+same length bound. At $-d_0$ the first component is $O(h)$,
+and the second is $\exp((f(-d_0)-f(z_0))/\e)(1+O(\e\mathcal L))$.
+The homogeneous contribution to $V_2$ on $[-d_0,0]$ has integral
+in modulus $O(h)$, since
+$\int_{-d_0}^0\exp((t^2-d_0^2)/(2\e))\dd t\le C h$.
+The negative-axis estimate of Step~2 for the forced part gives
+$U_2=O(h)$ there and
+$V_2(0)=\exp(-f(z_0)/\e)+O(\e\mathcal L)$.
+Now \eqref{eq:rightgauss} gives $\sup|\widetilde V_2|=O(1)$,
+$\widetilde U_2(z_1)=O(\e)$ and
+$\widetilde V_2(z_1)=\exp(-f(z_0)/\e)+O(\e\mathcal L)$.
+Step~1 preserves these absolute errors on the last arc.
+
+\step{Step 4. Initial condition}
+At $z_0$ the coefficients of the two solutions for input $(1,0)$
+are $1/U_1(z_0)=1+O(\e)$ and
+$-V_1(z_0)/U_1(z_0)=\e C(-2)/z_0+O(\e^2)$.
+Combining the bounds proves \eqref{eq:complexamp}.
+\end{proof}
+
+
+\subsection{Zeros and level curves in the parameter plane}\label{app:disks}
+The norm criterion of Lemma~\ref{lem:freqtest} reduces the
+nonreturn problem to the size of the vector in \eqref{eq:freqrescale}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:complexzeros}]
+We obtain derivative bounds by complex continuation in $r,\phi$.
+We then locate the zeros and the curves of unit norm separately.
+
+\step{Step 1. Derivative bounds}
+With $A=\pi j+\phi/2$, the equations for the parameters are
+\[
+ \nu=A/p,\qquad 4p^2+(\log p+2r)p-A^2=0 .
+\]
+On each fixed bounded set of complex $r,\phi$ and for large $j$
+they give a holomorphic solution
+\[
+ p=A/2-(\log(A/2)+2r)/8+O(j^{-1}\log^2 j).
+\]
+Indeed iterate $p=A/2-p(\log p+2r)/(4p+2A)$ on a disk of radius
+$C\log j$ about $A/2$. With the principal logarithm and large
+fixed $C$ this is a contraction into the disk with derivative
+$O(j^{-1}\log j)$. For real bounded parameters the derivative
+of $4p^2+(\log p+2r)p-A^2$ in $p$ is $8p+\log p+2r+1>0$ for
+large $p$. Hence the large positive root is unique and
+$p\sim\pi j/2$.
+
+On bounded real rectangles we claim in each fixed $C^m$ norm
+that the quantities in \eqref{eq:freqrescale} satisfy
+\begin{equation}\label{eq:freqC1}
+ H_j=O(j^{-1}),\qquad
+ F_j=a_*+b_*\ce^{r-i\phi}+O(j^{-1}\log j).
+\end{equation}
+By Cauchy's estimates it suffices to bound values on larger
+bounded complex sets. Relative to $p^0,\nu^0$ at $\xi_*$ we have
+$p-p^0=O(1)$, $\nu-\nu^0=O(1/j)$. In the complex variable
+$Z=s-i\nu^0$ put
+\[
+ q(Z)=p f(Z-i(\nu-\nu^0))-p^0 f(Z).
+\]
+The polynomial $q$ has bounded coefficients and $q(0)=O(1/j)$.
+Writing $V=\ce^q V^0$ leaves the initial data unchanged and gives
+\eqref{eq:shiftedpair} for $(U,V^0)$ with the real reference
+parameters and coefficients
+\[
+ B^0(s)=B(s)\ce^{q(s-i\nu^0)},\qquad
+ C^0(s)=C(s)\ce^{-q(s-i\nu^0)} .
+\]
+For real $\nu^0$ the arcs of Section~\ref{app:arcs}, Steps~1--3,
+lie in a common compact subset of the domain of $B,C$ in $s$.
+The coefficient bounds for $q$ give uniform $C^2$ bounds on
+$B^0,C^0$ in a fixed neighborhood and, by the hypotheses on $C$,
+uniform positive lower bounds on $|C^0(i\nu^0)|$ and $|C^0(-2)|$.
+Thus Steps~2 and~4 there apply uniformly. Moreover $\widetilde V=\exp(-p^0 f(Z))V^0$,
+and the corresponding first component has just the extra factor
+$\exp(-q)$. After multiplication by $\sqrt p$ the first term
+of \eqref{eq:twofreq} is $a_*+O(j^{-1}\log j)$.
+In the second term the two exponentials combine to
+\[
+ \exp(-p f(-2-i\nu))=\sqrt p\,\ce^{r-i\phi}.
+\]
+Thus the term is $b_*\exp(r-i\phi)+O(j^{-1}\log j)$ and the
+rescaled sum of moduli is bounded. Holomorphic dependence of the
+solution follows by iterated integration on the fixed $s$ interval.
+This proves \eqref{eq:freqC1}.
+
+\step{Step 2. The zeros and their neighborhoods}
+If $v(4)=0$ or there is no return through $4$, then $|v(4)|\le1$
+by Lemma~\ref{lem:freqtest}. Thus $\widetilde V(5-i\nu)$ is
+exponentially small since $11-\nu^2$ is uniformly positive.
+By \eqref{eq:complexamp}, $|P|/N_0=O(\e\mathcal L)$ since
+$N_0\ge |P_1|\ge c h$.
+The ratio $|P_2/P_1|$ in \eqref{eq:twofreq} is a bounded
+positive multiple of $\exp r$, with multiplier bounded away from
+zero. Thus $r$ stays bounded, $\nu\to2$ and $j\to\infty$. By \eqref{eq:freqC1} all such points are
+near $\xi_*$. The derivative of the limiting map there is
+$(s,t)\mapsto-a_*(s-it)$, invertible over $\R$. In local
+coordinates given by this map of values
+$a_*+b_*\exp(r-i\phi)$, the equation $F_j=0$ is the identity
+plus a $C^1$ error of order $j^{-1}\log j$. A contraction on a
+small fixed disk proves existence, uniqueness and the stated
+estimate for the simple zero.
+
+On the real parameter plane the exact norm at $4$ is
+\begin{equation}\label{eq:freqlevel}
+ \norm{(u,v)(4)}=\frac{\ce^{7p/2-r}}p\norm{(H_j,F_j)}.
+\end{equation}
+At $\xi_j$, the mixed solution in Lemma~\ref{lem:freqtest}
+gives $H_j(\xi_j)=O(R_j\ce^{-cp_j})$.
+Along a unit ray $\xi=\xi_j+\Delta(s,t)$ we have
+\[
+ \partial_\Delta(H_j,F_j)
+   =(0,-a_*(s-it))+O(\Delta+j^{-1}\log j)
+\]
+near the zero. The logarithmic derivative of the prefactor in
+\eqref{eq:freqlevel} is bounded by the parameter estimates.
+Thus for $R_j/2\le\Delta\le2R_j$ the norm is
+$(\Delta/R_j)(1+O(j^{-1}\log j))$ and its derivative is
+$R_j^{-1}(1+O(j^{-1}\log j))$, by differentiation of the
+Euclidean norm. For smaller $\Delta$ it is below one by the
+same vector bounds. For $2R_j\le\Delta$ in a sufficiently small
+fixed neighborhood, integration of the derivative of $F_j$
+alone gives norm greater than one, since the relative errors
+are $O(\Delta+j^{-1}\log j)$. Outside this neighborhood,
+$\norm{(u,v)(4)}\le1$ would again imply $|P|/N_0=O(\e\mathcal L)$
+and hence $\xi\to\xi_*$ by the argument at the start of Step~2.
+The boundary assertion follows by the implicit function theorem.
+
+For bounded $r$, \eqref{eq:freqC1} and \eqref{eq:actualfreq}
+give $\liminf x_\ext\ge3$ whenever a return occurs.
+Each fixed $(r,\phi)\ne\xi_*$ in the chosen strip gives limit $3$.
+For $0<D<7/2$ take $\Delta=\exp(-D p_j)$ on any such ray.
+Then $|F_j|\sim |a_*|\Delta$ and $\Delta/R_j\to\infty$, so
+\eqref{eq:actualfreq} gives limit $\sqrt{9+2D}$. The boundary
+itself gives $4$.
+\end{proof}
+
+\subsection{Prescribing a transfer by a smooth perturbation}\label{app:prescribe}
+At fixed frequency difference the oscillatory coefficient
+below cancels the phase of one jump. Its size can be smaller
+than every power of $\e$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:flatfreq}]
+We prescribe the transfer by inverting a map of one complex
+variable and then use the actual norm at the terminal section.
+
+\step{Step 1. Prescribing the transfer}
+Take $\Psi(-3)=0$, $\Psi'=-1+2i$ on the left of $-1$ and
+$\Psi'=x+i$ on the right, with $\Psi$ continuous. Then
+$\Re\Psi=S$ in \eqref{eq:pairphase}. Put
+\[
+ C(s,\e)=1+q\ce^{-is/\e},\qquad
+ F_\e(q)=\frac{\ce^{-\Psi(4)/\e}v(4)}{\sqrt{2\pi\e}} .
+\]
+For fixed $\e$ the function of $q$ is entire. Uniformly on $|q|\le2$,
+\begin{equation}\label{eq:freqinvert}
+ F_\e(q)=q+O(\e\mathcal L).
+\end{equation}
+Indeed $M_2$ has zero $(2,1)$ block, so
+\eqref{eq:orderederror} with $N=2$ bounds the error after $M_1$
+by $O(h^3\mathcal L)$ before division, using only bounded coupling. In that term the integrand
+before division by $\sqrt{2\pi\e}$ is
+$\exp(-s^2/(2\e))(\exp(is/\e)+q)$ on $[-2,5]$.
+The Gaussian Fourier transform and the exponentially small tails
+prove \eqref{eq:freqinvert}. At $q=0$ we have $\nu=1$ and
+$B=C=1$, so \eqref{eq:complexamp} gives
+$|F_\e(0)|=O(\ce^{-1/(2\e)})$.
+
+Let $T_\e$ be smooth and flat at $\e=0$. Since
+$\partial_q F_\e=1+O(\e\mathcal L)$ on the unit disk by Cauchy's
+estimate, contraction gives a unique small solution of
+$F_\e(q)=T_\e$, smooth for $\e>0$ with
+$|q|\le2(|T_\e|+|F_\e(0)|)$. After removal of $\exp(\Psi/\e)$
+the Hermitian part of the generator is bounded above by
+$C_0\Id$ by \eqref{eq:pairphase} and bounded coupling. Hence
+the normalized propagator is uniformly bounded on every
+subinterval. Variation of constants bounds all fixed $\e,q$
+derivatives of $F_\e$ by powers of $\e^{-1}$, since differentiating
+the coefficients costs only such powers.
+Differentiate the identity $F_\e(q(\e))=T_\e$ to obtain
+\[
+ q'(\e)=\frac{T_\e'-\partial_\e F_\e(q(\e))}
+                 {\partial_q F_\e(q(\e))}.
+\]
+The denominator is bounded away from zero by the Cauchy
+estimate. Further differentiation gives the polynomial bounds
+inductively. To see flatness, for every $M>1$ use
+\[
+ |q'(\e)|\le \e^{-M}|q(\e+\e^M)-q(\e)|
+      +\tfrac12\e^M\sup_{[\e,\e+\e^M]}|q''|.
+\]
+For a prescribed power first choose $M$ large using the polynomial
+bound on $q''$, then use flatness of $q$. Repeating this argument
+gives flatness of each derivative. Thus $1+q(\e)\ce^{-is/\e}$
+extends smoothly with the stated Taylor series.
+
+\step{Step 2. The return}
+For $S$ in \eqref{eq:pairphase} we have
+$\norm{(u,v)(x)}\le C_0\exp(S(x)/\e)$. Together with strict
+decrease near $-3$ this excludes a return through $2$.
+Since both couplings are bounded, the proof of
+Lemma~\ref{lem:freqtest} applies on $[2,4]$. At $T_\e=0$ it
+excludes return through $4$. For a flat target $T_\e=\exp(-D_\e/\e)$,
+$0<D_\e<11/2$, with $(11/2-D_\e)/(\e\mathcal L)\to\infty$,
+the norm near the hit is
+\[
+ \sqrt{2\pi\e}\exp\left(\frac{x^2-5-2D_\e}{2\e}\right)
+ (1+O(\e))+O(\ce^{-c/\e}).
+\]
+The same expression with additive error bounds the norm before
+the hit on $[2,4]$. Thus $x_\ext^2=5+2D_\e-\e\log(2\pi\e)+O(\e^2)$.
+Take constant $D_\e$ in the open range, $\sqrt\e$ and
+$11/2-\sqrt\e$ for the endpoints. For any allowed $C$ the estimate
+$\norm{(u,v)(x)}\le C_0\exp(S(x)/\e)$ excludes a first hit in
+any compact subinterval of $(-3,\sqrt5)$, while the norm
+decreases near $-3$. This excludes all smaller limiting exits.
+
+Finally any nonzero common real invariant space contains a vector
+$(0,v_0)$ with $v_0\ne0$. Indeed differences of the matrices have
+only a second row, and if $q\ne0$ no nonzero vector is annihilated
+by all these differences since $C$ is not affine in $s$. For
+$q=0$ differences at distinct points are nonzero multiples
+of the projection onto the second plane. Since $C=1$, no nonzero
+invariant space is contained in the first plane.
+Apply the matrix at one point to $(0,v_0)$ and then a difference
+at two fixed distinct points. The new second coordinate divided
+by $v_0$ has imaginary part equal to the difference of the two
+$x$ values up to $O(\e^2)$. This gives the whole second plane,
+and the upper coupling gives the first.
+\end{proof}

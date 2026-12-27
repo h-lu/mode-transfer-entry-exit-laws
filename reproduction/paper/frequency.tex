@@ -1,0 +1,291 @@
+\section{Complex modes and the cost of a frequency mismatch}\label{sec:frequency}
+
+Oscillators with the same loss \eqref{eq:onejump} can transmit
+very different amplitudes. We compute the one-jump integral
+for nearly equal frequencies. At fixed separation we compare
+the contributions from a complex saddle and the initial section.
+Here a plane leads at each end, so we prove a separate norm test.
+
+\subsection{Frequency differences on the scale of the crossing}
+Near a simple crossing of real parts, a frequency difference
+of order $h$ affects the leading term of $M_1$. On $[-u,v]$,
+$u,v>0$, identify two real planes with $\mathbb C$ each.
+Suppose the diagonal blocks of order zero in \eqref{eq:finiteframe}
+act by $\mu_j=\lambda_j+i\omega_j$ with $\omega_j\ge c>0$,
+and $B_{jk}z=b_{jk}z+c_{jk}\bar z$. Set $g=\mu_2-\mu_1$.
+Assume uniform $C^4$ bounds and
+\[
+ g(0)=-i\nu,\qquad x\Re g(x)\ge c x^2 .
+\]
+Put $H(x)=b_{21}(x)\exp\int_0^x(b_{11}-b_{22})$.
+To remove the phase and diagonal corrections on the leading
+path put
+\[
+ Z=\exp\left(\int_{-u}^0(i\omega_1/\e+b_{11})
+                 +\int_0^v(i\omega_2/\e+b_{22})\right).
+\]
+The conjugate couplings involve sums of frequencies, so their
+phases are nonstationary even at $\nu=0$.
+
+\begin{proposition}\label{prop:nearfrequency}
+Let $h=\sqrt\e$, $\xi=\nu/h$ and
+\[
+ I_j=\int_\R z^j\ce^{i\xi z-g'(0)z^2/2}\dd z,\qquad
+ I_0=\sqrt{2\pi/g'(0)}\exp(-\xi^2/(2g'(0)))
+\]
+using the square root with positive real part. For the normalized
+propagator from $-u$ to $v$, uniformly on unit complex inputs $y$,
+\begin{equation}\label{eq:nearfrequency}
+ Z^{-1}V_{21} y =
+ h\left[H(0) I_0+h\left(H'(0) I_1-
+                    \frac{H(0)g''(0)}6 I_3\right)\right]y
+ +O(h^3\mathcal L).
+\end{equation}
+For $|\xi|\le C$ and $|b_{21}(0)|\ge c_0>0$ the modulus is
+uniformly comparable to $h$.
+\end{proposition}
+\begin{proof}
+Since $(\Re g)'(0)\ge c$ and $|\Re g|\ge c|x|$, \eqref{eq:type}
+holds for $r=1$. Only odd numbers of jumps occur in $V_{21}$,
+so \eqref{eq:orderederror} leaves $O(h^3\mathcal L)$ after $M_1$.
+On any subinterval $P_j$ differs from multiplication by
+$\exp\int(i\omega_j/\e+b_{jj})$ by $O(\e)$. Indeed after division
+by this factor the unknown and its derivative are bounded
+by Gronwall's inequality and the equation. Integrate the
+conjugate term by parts using phase derivative $-2\omega_j/\e$.
+The resulting error in $M_1$ is $O(\e h)$ by the Gaussian bound
+$\exp(-c x^2/(2\e))$.
+
+Two integrations by parts with phase derivative
+$-(\omega_1+\omega_2)/\e$ give $O(h^3)$ for the $c_{21}$ term.
+Boundary terms are exponentially small and amplitude derivatives
+of order $j\le2$ have $L^1$ norm $O(h^{1-j})$ by the Gaussian
+bound and $\Re g=O(|x|)$. The $b_{21}$ term divided by $Zy$ is
+\[
+ \int_{-u}^v H(x)\exp\left(-\e^{-1}\int_0^x g\right)\dd x .
+\]
+Set $x=hz$. After separating $\exp(i\xi z)$, the exponent is
+$-z^2\int_0^1(1-s)g'(shz)\dd s$. Taylor expand in the spatial
+scale $h$ with the data held fixed. The second derivatives of
+the resulting integrand are bounded by a polynomial in $|z|$
+times $\exp(-c z^2/2)$, including all intermediate scales.
+Extension of the Taylor terms to $\R$ gives \eqref{eq:nearfrequency}.
+The Gaussian formula follows from the real Fourier integral by
+continuation in $g'(0)$ through the right half-plane.
+\end{proof}
+
+\subsection{Separation in the complex plane}
+For the smooth equation \eqref{eq:linear} on a fixed $[u,v]$,
+suppose the eigenvalues $\mu_i(x)$ of $A_0$ are simple and
+separated in $\mathbb C$. For $J\subset[u,v]$ put
+$L(J)=\{i:\Re\mu_i(x)=\lambda(x)\text{ for some }x\in J\}$.
+If $L([u,u+\rho])\cap L([v-\rho,v])=\varnothing$ for some
+fixed $\rho>0$, then $V_\e(v,u)=O(\e^N)$ for every $N$. Indeed
+\eqref{eq:frame}--\eqref{eq:sylvester} separate the complex
+lines to arbitrary order. Real rates at most $\lambda+O(\e)$
+give bounded normalized diagonal propagation on all subintervals.
+Each branch loses a fixed positive integral at one end, so the
+full diagonal propagation is exponentially small. Apply
+\eqref{eq:duhamel} with $M=0$. This gives no positive exponential
+lower bound.
+
+\subsection{Two contributions to the outgoing amplitude}
+We calculate the exponentially small quantities for two coupled
+oscillators. In the rest of this section $u,v$ denote the two
+complex components, with the Euclidean norm on $\mathbb C^2=\R^4$.
+By linearity the radius can be taken to be one.
+With $s=x+1$ and $\dot x=\e$ consider
+\begin{equation}\label{eq:complexpair}
+ \e\binom{u}{v}'=
+ \begin{pmatrix}-1+i(1+\nu)&\e B(s)\\
+                 \e C(s)&x+i\end{pmatrix}\binom{u}{v},
+ \qquad (u,v)(-3)=(1,0).
+\end{equation}
+Take $0\le\nu\le5/2$ and entire $B,C$ with $C(-2)\ne0$ and
+$C(i\nu)\ne0$ throughout this range. Holomorphy on a simply connected
+neighborhood containing the original interval and all contours
+in the proof suffices. For $B=C=1$ there is no
+common proper nonzero real invariant subspace at fixed $\e>0$.
+Differences of the matrices give the projection on the second
+plane. Invariance under the two rotations and the two off-diagonal
+maps then gives the assertion.
+
+Let $z=s-i\nu$, $z_0=-2-i\nu$, and factor
+$(u,v)=\exp((-1+i(1+\nu))(x+3)/\e)(U,V)$. The equation becomes
+\begin{equation}\label{eq:shiftedpair}
+ U_z=B(z+i\nu)V,\qquad V_z=zV/\e+C(z+i\nu)U .
+\end{equation}
+Define $f(z)=z^2/2$ and the two complex numbers
+\begin{equation}\label{eq:twofreq}
+ P_1=\sqrt{2\pi\e}\, C(i\nu),\qquad
+ P_2=\frac{\e C(-2)}{z_0}\ce^{-f(z_0)/\e}.
+\end{equation}
+Write $P=P_1+P_2$, $N_0=|P_1|+|P_2|$ and
+$(\widetilde U,\widetilde V)=\exp(-f/\e)(U,V)$.
+The first term comes from a Gaussian integral after moving the
+contour. The other records the initial condition at the finite
+entrance section.
+
+\begin{theorem}\label{thm:frequency}
+For \eqref{eq:complexpair}, uniformly in the stated range of
+$\nu$, including $\nu$ depending
+on $\e$, and for $2\le x\le4$,
+\begin{equation}\label{eq:complexamp}
+ \ce^{-f(z)/\e}(U,V)
+   =\big(O(\e N_0),\ P+O(\e\mathcal L N_0)\big).
+\end{equation}
+Put $d=|P|/N_0$. Whenever $\e\mathcal L/d\to0$ the first return
+is transverse and
+\begin{equation}\label{eq:complexroot}
+ x_\ext=\sqrt{5+\nu^2-2\e\log|P|}
+          +O(\e^2\mathcal L/d),\qquad T_\ext=(x_\ext+3)/\e .
+\end{equation}
+For fixed $\nu$ its limit in position is $\min(\sqrt{5+\nu^2},3)$.
+\end{theorem}
+
+Appendix~\ref{sec:contour} proves \eqref{eq:complexamp}. Near
+$P=0$ the absolute error may hide $v(4)$ after normalization.
+To decide return even there, we use the exact terminal norm
+and a complex version of \eqref{eq:mixed}.
+
+\begin{lemma}\label{lem:freqtest}
+For all sufficiently small $\e$ in \eqref{eq:complexpair}, there is
+a return through $4$ exactly when $\norm{(u,v)(4)}\ge1$.
+At such a return the first hit is transverse and, uniformly,
+\begin{equation}\label{eq:actualfreq}
+ x_\ext^2=5+\nu^2-2\e\log|\widetilde V(5-i\nu)|+O(\e^2).
+\end{equation}
+For this test $B,C$ may be continuous functions of $s$ on the
+real interval, uniformly bounded as $\e$ varies.
+\end{lemma}
+\begin{proof}
+The Hermitian part bounds the norm by $C_0\exp(S(x)/\e)$, with
+\begin{equation}\label{eq:pairphase}
+ S(x)=
+ \begin{cases}
+ -(x+3),& -3\le x\le-1,\\
+ (x^2-5)/2,&x\ge-1 .
+ \end{cases}
+\end{equation}
+Together with strict dissipation near $-3$, this excludes a return
+through $2$.
+On $[2,4]$ solve the mixed problem with the actual $u(2)$
+and second component zero at $4$. The diagonal propagators,
+forward for $u$ and backward for $v$, have integral norm $O(\e)$.
+The coupling after division by $\e$ is bounded, so the integral
+equations give a contraction. Since $u(2)$ is exponentially small,
+this solution is $O(\exp(-c/\e))$ throughout for some $c>0$.
+Subtract it from the original solution. The difference starts
+along $(0,1)$ times a scalar. Upon removing the complex exponential
+of the second diagonal rate from $2$, its propagating column is
+$(O(\e),1+O(\e))$ by the forward gap. In fact
+the first diagonal real part after subtraction is $-1-x\le-3$,
+so the first entry is at most $C\e$ times the supremum of
+the second. Its integral effect on the second is then $O(\e)$. Hence
+\[
+ \norm{(u,v)(x)}
+ = |v(4)|\ce^{(x^2-16)/(2\e)}(1+O(\e))+O(\ce^{-c/\e})
+                              \qquad (2\le x\le4).
+\]
+Wherever the norm is at least one the first component is at most
+$C\e$ times the second in modulus. The radial derivative is
+therefore strictly positive. Together with the exclusion through
+$2$ this proves the exact test. Taking logarithms at the hit
+proves \eqref{eq:actualfreq}.
+\end{proof}
+
+\begin{proof}[Proof of the exit assertion in Theorem~\ref{thm:frequency}]
+The original norm is the norm in \eqref{eq:complexamp} multiplied
+by $\exp((x^2-5-\nu^2)/(2\e))$. For $\e\mathcal L/d\to0$ we can apply
+Lemma~\ref{lem:freqtest}. The proposed root stays in a compact subset of
+$(2,4)$ since
+\[
+ \e\log N_0=\max(0,(\nu^2-4)/2)+O(\e\mathcal L),
+ \qquad \e\log d=O(\e\mathcal L).
+\]
+In particular the norm at $4$ grows exponentially by
+\eqref{eq:complexamp}. Thus a hit exists, and taking logarithms
+at the hit gives \eqref{eq:complexroot}.
+For each fixed $\nu$, one term in \eqref{eq:twofreq} dominates,
+including $\nu=2$ where $|P_2/P_1|=O(h)$.
+\end{proof}
+
+\subsection{The cancellation region}
+
+Since $\big||P_1|-|P_2|\big|\le |P|$, cancellation in
+\eqref{eq:twofreq} requires nearly equal moduli.
+Derivative estimates in two parameters
+locate the exact zeros of $v(4)$ and the surrounding regions
+where $\norm{(u,v)(4)}<1$.
+
+Put $p=1/\e$ and use two real coordinates $r,\phi$ and an integer
+$j$ defined by
+\begin{equation}\label{eq:complexscale}
+ r=\tfrac12\big((\nu^2-4)p-\log p\big),\qquad
+ 2\nu p=2\pi j+\phi .
+\end{equation}
+Set
+\[
+ a_*=\sqrt{2\pi}\,C(2i),\qquad b_*=\frac{C(-2)}{-2-2i}.
+\]
+Choose a solution $\xi_*=(r_*,\phi_*)$ of
+$a_*+b_*\exp(r_*-i\phi_*)=0$ and use
+$\phi_*-\pi\le\phi<\phi_*+\pi$. Thus $\xi=(r,\phi)$ close to
+$\xi_*$ parametrizes a neighborhood of cancellation for each
+large positive $j$. For $p,\nu$ given by \eqref{eq:complexscale}
+define
+\begin{equation}\label{eq:freqrescale}
+ (H_j,F_j)=\sqrt p\,(\widetilde U,\widetilde V)(5-i\nu).
+\end{equation}
+
+\begin{corollary}\label{cor:complexzeros}
+For \eqref{eq:complexpair}, for each sufficiently large $j$ there is precisely one zero
+$\xi_j=\xi_*+O(j^{-1}\log j)$ of $v(4)$ in the parameter range
+\eqref{eq:complexscale} with $\e$ small. It is a simple zero
+as a map of two real variables. There are no other zeros for
+small $\e$. Write $p_j,r_j$ for the values at the zero and set
+\begin{equation}\label{eq:disk}
+ R_j=\frac{p_j}{|a_*|}\exp(r_j-7p_j/2).
+\end{equation}
+The set with no return through $4$ consists, locally for small
+$\e$, of the interiors of smooth curves about those zeros.
+In the $(r,\phi)$ plane each curve has exactly one point on
+every ray from $\xi_j$, at distance
+$R_j(1+O(j^{-1}\log j))$ uniformly in the angle.
+On the boundary the first return is at $4$.
+The possible limits of first returns through $4$ with
+$\nu^2-4=\e\mathcal L+O(\e)$ form the full interval $[3,4]$.
+\end{corollary}
+The proof in Section~\ref{app:disks} uses a common set of
+integration paths for complex perturbations of $r,\phi$.
+Cauchy estimates then give
+$F_j=a_*+b_*\ce^{r-i\phi}+O(j^{-1}\log j)$ in $C^1$.
+At the simple zero $\xi_j$ of $F_j$ we have $v(4)=0$.
+To find the much smaller scale $R_j$ for the level
+$\norm{(u,v)(4)}=1$ in \eqref{eq:freqlevel}, we also bound
+$H_j(\xi_j)$ using the mixed solution in the proof of
+Lemma~\ref{lem:freqtest}.
+For $B=C=1$ and one fixed $\e$, Proposition~\ref{prop:tinyinterval}
+(Section~\ref{app:frequencyinterval}) encloses the endpoints of
+an open interval of frequencies with no return through $4$.
+
+\subsection{What smooth data can determine}
+At fixed $\nu\ne0$ the error in \eqref{eq:nearfrequency} can
+exceed the retained terms. Without analytic control on a common
+domain even the full Taylor series in $\e$ can fail to determine
+the exit.
+
+\begin{proposition}\label{prop:flatfreq}
+In \eqref{eq:complexpair} set $\nu=1$, $B=1$. Among smooth
+$C(s,\e)$ with Taylor series identically one at $\e=0$, the
+possible limits of first returns through $4$ fill
+$[\sqrt5,4]$. There is also such a coefficient giving no return
+through $4$ for all small $\e$. These examples have no common
+nonzero proper real invariant subspace at any fixed small $\e$.
+\end{proposition}
+In Section~\ref{app:prescribe} we use a perturbation
+$q(\e)\ce^{-is/\e}$ of $C=1$. The factor $\ce^{-is/\e}$
+cancels the phase of the one-jump integral. We invert the
+normalized map $q\mapsto F_\e(q)$ of \eqref{eq:freqinvert}
+near zero to obtain a flat $q(\e)$.
+

@@ -1,0 +1,98 @@
+\subsection{Matching the nonlinear passage to an earlier section}
+After a coupled crossing we know the data at $u$. Their linear
+continuation sets the height but may differ from the nonlinear
+solution everywhere after $u$.
+
+\begin{corollary}\label{cor:actualinput}
+Take the regular interval $[u,v]$ of Lemma~\ref{lem:height}
+and an actual value $y(u)$ with no earlier return.
+Let $Y$ be its \emph{linear} continuation satisfying
+\eqref{eq:contactin}. Use the nonlinear equation
+\eqref{eq:ncontact} on $[u,v]$, with $N=O(\norm y^2)$ required
+away from $b$ and the degree and sign conditions
+\eqref{eq:ncontact}--\eqref{eq:feedbacksign} near $b$.
+Vary the data at $u$ to $(d/d_\e)y(u)$, with
+$d_\e=\norm{Y(b)}/\delta$, under \eqref{eq:heights} and its
+enlargement for thresholds. Consider first hits after $u$.
+
+If $c<0$, Lemma~\ref{lem:ncone} and the radial estimate
+\eqref{eq:nradial} exclude a hit through $X(T_0)$.
+For $c>0$ the tests and estimates of Theorems~\ref{thm:nmass}
+and~\ref{thm:late} and Corollary~\ref{cor:nclock} hold under their
+respective hypotheses. Define each exact $d_t$ by shooting from
+$u$ on this ray. The clock integrals may also start at $u$.
+
+For the actual input take $d=d_\e$ and
+$\omega_\e\ge|\e\log d_\e|$, possible by Lemma~\ref{lem:height}.
+Under \eqref{eq:incomingheight} the relative $O(\e)$ error in \eqref{eq:joinedheight} may exceed
+$|d_\e/d_t-1|$.
+\end{corollary}
+\begin{proof}
+Use the complementary decay rate $g>0$ from Step~1 of the proof
+of Lemma~\ref{lem:ncone}.
+Choose $u<x_0<b$ in the region of \eqref{eq:ncontact}, close enough to $b$ that
+$(p+1)|\lambda_*|<g/2$ on $[x_0,b]$. Then choose $x_-=X(-T_1)$
+between $x_0$ and $b$ so that $g(x_--x_0)>(p+1)|S(x_-)|$.
+Fix $\delta,T_0$ as in Lemma~\ref{lem:ncone}.
+
+On $[u,x_-]$, $\max S<0$. By \eqref{eq:gapped} and \eqref{eq:contactin}
+the linear solution after normalization is subexponential
+uniformly in $d$. The nonlinear term at normalized state $Z$ is
+$O(\ce^{S/\e}\norm Z^2)$ before division by $\e$, with derivative
+$O(\ce^{S/\e}\norm Z)$. By variation of constants, allowing twice
+the linear bound excludes a hit. Applying the same bound to
+the variation gives, for some $a_1>0$,
+\[
+ \ce^{-S/\e}\big(\norm{y-(d/d_\e)Y}+
+           \norm{\partial_{\log d}y-(d/d_\e)Y}\big)
+                      =O(\ce^{-a_1/\e}).
+\]
+At $x_-$ both $m/M$ and $j/M$ are $1+O(\ce^{-a_2/\e})$,
+$a_2>0$, by Lemma~\ref{lem:height}.
+
+On $[x_0,x_-]$ the comparison gives
+$\norm y+\norm{\partial_{\log d}y}\le C M$. Thus the sources for
+$z,z_1$ in \eqref{eq:nproject} and its variation are $O(M^{p+1})$.
+For $x_0\le s\le x\le x_-$ we have
+$M(s)^{p+1}/M(x)^{p+1}\le\exp(g(x-s)/(2\e))$ by the bound on
+$\lambda_*$. Integration against $C\e^{-1}\exp(-g(x-s)/\e)$
+thus gives $O(M(x_-)^{p+1})$ at $x_-$. The initial contribution
+$O(M(x_0)\exp(-g(x_--x_0)/\e))$ satisfies the same bound by
+the choice of $x_-$.
+
+Now the proof of Lemma~\ref{lem:ncone} applies with these initial
+bounds, including \eqref{eq:nradial} for either sign. When $c>0$,
+$W(x_-)=1+O(\ce^{-a_2/\e})$ only adds this error to
+\eqref{eq:nacc}. Since $W$ decreases, $m\ge M/2$. For $d=d_t$
+and $|x-b|\le w$ up to the hit this gives the required
+$m\ge c_2 w^\theta$ in \eqref{eq:lowerstar} by \eqref{eq:ntune}.
+The initial logarithm of $j M^p/m^{p+1}$ is $o(1)$, adding only
+$o(1)$ to $\log j(x_t)$ in \eqref{eq:jmr}. This proves the relative
+derivative estimate for the thresholds on the ray at $u$, even
+when their differences are exponentially small.
+For the clock the added integral of $k(x,y,\e)-k(x,0,\e)$
+divided by $\e$ is exponentially small.
+\end{proof}
+
+\subsection{A fixed entrance with indistinguishable Taylor series}
+We now fix both the entrance and the linear continuation.
+Changing only the quadratic coefficient by an exponentially
+small amount can change whether the trajectory returns.
+The first hits of a single coordinate at $\delta/2$ and $\delta$
+bracket the first hit by the norm in the example below.
+
+\begin{proposition}\label{prop:flatcontact}
+Fix $0<\delta<1/10$ and sufficiently small $v>0$. For each
+$0<\rho<v^2$ there are two smooth systems with two fast coordinates,
+coupling in both directions, the same Taylor series in $\e$, the
+same semisimple crossing and $S(x)=-x^2$ near $b=0$. From the
+same entrance $y(-2)=\delta e_1$ one has no return through $v$ and
+the other has
+\begin{equation}\label{eq:flathit}
+ x_\ext>0,\qquad x_\ext^2=\rho-\tfrac12\e\mathcal L+O(\e).
+\end{equation}
+\end{proposition}
+Section~\ref{app:flatcontact} gives the systems and reduces each
+level test to the first point where the Gaussian integral and
+boundary term in $P_R$ of \eqref{eq:PR} sum to one.
+

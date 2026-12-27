@@ -1,0 +1,210 @@
+\section{Estimates for ordered integrals}\label{app:ordered}
+We prove the bounds on excursions in Section~\ref{sec:merging}
+and evaluate the signed correction in the three-mode example.
+
+\subsection{Excursions with a given gap}\label{app:excursions}
+Each excursion away from the leader costs its integrated loss,
+irrespective of switches among the remaining modes.
+
+\begin{proof}[Proof of Proposition~\ref{prop:width}]
+We bound all excursions and count disjoint ones in dimension two.
+
+\step{Step 1. Bounds on one interval}
+For $l=t-s$, splitting into lengths just above $w_J$ and a
+remainder and passing to the limit gives $A(s,t)/\e\ge l/w_J-1$.
+Thus $b_J\le\ce|J|w_J$, while integration over the triangle in
+a maximizing interval gives $b_J\ge w_J^2/(2\ce)$. Also
+\[
+ \int_{s<t,\ s,t\in J}\ce^{-A(s,t)/(2\e)}\dd s\dd t\le4 b_J .
+\]
+Indeed at least one of $[s,(s+t)/2]$, $[(s+t)/2,t]$ has
+integral at most $A(s,t)/2$. Sum the two upper bounds and
+change variables on each triangle with Jacobian factor two.
+
+In \eqref{eq:ordered}, consider a maximal stretch of length $l$
+away from $j$ on $J$. For $m$ internal changes half the loss
+absorbs the volume $l^m/m!$ at cost $C^{m+1}w^m$, since
+$(l/(2w))^m/m!\le\exp(l/(2w))$. Changes to or from $j$ give
+variable endpoints. The remaining half of the loss costs $Cw$
+for one such endpoint, $4B_*$ for two, and at most one for none.
+Drop the ordering between stretches in this upper bound.
+
+Splitting paths at partition points, pair single factors by
+$w^2\le2\ce B_*$. At most $C^{n+1}$ choices of indices and
+assignments to pieces occur. This proves the bound for $M_n$
+with norms inside.
+Since $a_{n+1}/a_n\le C$ and $a_{n+2}/a_n=B_*$, summing by pairs
+for small $w$ gives the remainder estimate with an enlarged constant.
+
+\step{Step 2. Lower bounds for the same gap}
+Take scalar blocks with rates $0,-g$, both couplings one and
+zero diagonal correction. All terms are nonnegative. Write
+$b=B_*$ on this single interval. For fixed $n$, if $b\le C_n w^2$,
+restrict all changes to an interval of length $w$ with integrated
+gap at most $\e$, taking it as the observation interval. The
+simplex gives at least $w^n/(\ce n!)$ in one entry.
+
+Suppose $b>C_n w^2$ with $C_n$ sufficiently large. Give pairs
+$(s,t)$ the measure $\exp(-A(s,t)/\e)\dd s\dd t$ for $s<t$.
+The mass of intervals containing any fixed point is at most
+$\ce^2w^2$ by integrating on both sides of the point.
+For $n=2p$, choose $p$ intervals independently with this measure.
+The mass of tuples with an overlap is at most
+$p(p-1)\ce^2w^2 b^{p-1}$, since a left endpoint must belong to
+another interval. Thus the integral for $p$ disjoint excursions
+into the second block in increasing order is at least $b^p/(2p!)$.
+
+For $n=2p+1$, pairs meeting the maximizing interval of length
+$w$ have mass at most $(2\ce^2+1)w^2$, by testing both endpoints
+and its interior. One side therefore has mass at least $b/4$,
+enough to apply the same argument for $p$ excursions. If that
+side is the right, start in block two at the left end of the short
+interval and jump to block one within it, gaining at least $w/\ce$.
+For the left side finish with the reversed jump in the interval,
+stopping at its right end. Positivity gives the lower bound
+for the remainder from its first term.
+\end{proof}
+
+\subsection{Finite order and sharpness}\label{app:finiteorder}
+Sublevel sets control both excursion lengths and starting times.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordered}]
+A single block has no jumps. Otherwise we bound \eqref{eq:gapwidth}
+and exhibit paths attaining the resulting orders.
+
+\step{Step 1. Sublevel estimates}
+Each gap $f=\lambda_i-\lambda_j$ has a bounded number of zeros and
+\[
+ |\{x\in I: |f(x)|\le z\}|\le C z^{1/r}\qquad(z>0),
+\]
+where bars on a set denote length. Indeed partition $I$ into
+intervals short enough that on each one some $|f^{(k)}|\ge c/2$
+throughout, by the uniform derivative bounds. For $k>0$ use Rolle's
+theorem, and if the sublevel set has length $m>0$ take $k+1$ of its
+points separated by at least $m/(2k+2)$. Such a choice is possible
+by deleting an interval of radius $m/(2k+2)$ after each selection.
+The divided difference has modulus at least $c/(2k!)$ and at most
+$C z m^{-k}$. The case $k=0$ is immediate.
+
+We can therefore partition $[a_0,a_1]$ into a bounded number of
+intervals on each of which a fixed $j$ attains $\lambda$.
+On such an interval with at least two blocks put
+$g=\min_{i\ne j}(\lambda-\lambda_i)$. The same sublevel bound holds
+for $g$. On every contained $[s,s+l]$ we have
+\begin{equation}\label{eq:run}
+ \int_s^{s+l}g\ge c_1 l^{r+1},\qquad
+ \int\exp\left(-\frac1{2\e}\int_s^{s+l}g\right)\dd s
+       \le C\min\{1,(\e/l)^{1/r}\},\quad l>0 .
+\end{equation}
+In the second integral $s$ ranges over admissible starts. For the
+first bound, $g\ge c_2l^r$ on at least half the interval for small
+fixed $c_2$. For the second, Jensen's inequality bounds the integrand
+by the average of $\exp(-lg/(2\e))$ over $[s,s+l]$. Integrating
+first in $s$ and then using the sublevel bound gives \eqref{eq:run}.
+
+It follows that $w=O(H)$ and, using one half of the loss for
+the length and one half for the start,
+\[
+ B_*\le C\int_0^\infty \ce^{-c_3(l/H)^{r+1}}\min\{1,(\e/l)^{1/r}\}\dd l
+ \le C H^2 L_r .
+\]
+Indeed for $r>1$ the power of $l$ is integrable at zero and
+$\e^{1/r}H^{1-1/r}=H^2$. For $r=1$ split at $\e$ and $H$.
+Proposition~\ref{prop:width} gives the first estimate in
+\eqref{eq:orderederror}. For small $\e$, $C H L_r<1/2$,
+which gives the stated remainder by summation.
+
+\step{Step 2. Sharpness on a fixed interval}
+Take rates $0,-(-x)^r$ on $[-1,0]$, scalar blocks, zero diagonal
+corrections and both off-diagonal entries of $B$ equal to one.
+Start in the first block. All terms are nonnegative. For $r>1$
+restrict all jumps to $[-H,0]$. The deficit divided by $\e$ is at
+most one and the volume is $H^n/n!$. For $r=1$ choose
+$\lfloor n/2\rfloor$ disjoint closed intervals $[a_j,b_j]$ of
+positive length in $(0,1)$ in increasing order. For excursion $j$
+into the second block take the first jump at $s<0$ with
+$H^{b_j}\le |s|\le H^{a_j}$ and the next in
+$[s,s+\e/|s|]$. The intervals of possible excursions are disjoint
+for small $\e$ since $\e/|s|^2=o(1)$. Each costs at most one
+in the exponent and has volume
+$\e(b_j-a_j)\mathcal L/2$. For odd $n$ allow the last jump in
+$[-H,0]$. This gives the claimed lower bounds, also for the
+remainder by positivity of its first term.
+\end{proof}
+
+\subsection{The transfer zero for three modes}\label{app:three}
+The first two Gaussian integrals alone do not locate the zero
+to the precision of \eqref{eq:triplezero}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:triple}]
+We evaluate up to three jumps and bound the derivative of the tail.
+
+\step{Step 1. Up to two jumps}
+For $|d|\le1/4$ the loss in \eqref{eq:ordered} at a single jump
+at $s$ is $s^2+d_+^2$. At two jumps the only path is $1,2,3$
+and the loss is
+\[
+ \tfrac12(s_1+d)^2+\tfrac12(s_2-d)^2-d_-^2.
+\]
+These follow by integrating the piecewise affine gaps. Extending
+the Gaussian integrals to the real line with $s_1<s_2$ costs
+$O(\ce^{-c/\e})$ since at either cutoff the distance to the centers
+is at least $3/4$ and $d_-^2\le1/16$. The probability that two
+independent normals of variance $\e$ and means $-d,d$ occur in
+this order is $\mathcal N(\sqrt2\,d/h)$. Theorem~\ref{thm:ordered}
+with $r=1$, $N=2$ gives the remainder. For the rest of the
+proof take $d>0$ and bounded $q$. Integration by parts gives
+$1-\mathcal N(\sqrt2 z)=\ce^{-z^2}(1+O(z^{-2}))/(2\sqrt\pi z)$,
+where $\ce^{-z^2}=h\ce^{-q}$. This accounts for the last term of
+$G(q)$.
+
+\step{Step 2. Three jumps}
+The path $1,3,1,3$ contributes $O(h^3\mathcal L\ce^{-z^2})$
+by Theorem~\ref{thm:ordered} for the two extreme branches, since
+the bypass costs $d^2$. For $1,2,1,3$ put
+$X=s_1/h+z$, $Y=s_2/h+z$, $Z=s_3/h-z$, $W=2z+Z$.
+After removing the three entries of $B$ and the volume factor
+$h^3$ the integrand and ordering are
+\[
+ \exp\big(-(X^2+Z^2+W^2-Y^2)/2\big),\qquad X<Y<W .
+\]
+The part with $Y<0$ is $O(\mathcal L\ce^{-z^2})$. Indeed
+$\int_{-\infty}^Y\ce^{-X^2/2}\dd X\le C\ce^{-Y^2/2}/(1+|Y|)$,
+the $Y$ range has length $O(1/h)$ and
+$(Z^2+W^2)/2=(Z+z)^2+z^2$.
+For $Y>0$ replace the $X$ integral by $\sqrt{2\pi}$ with the
+same error, using the other Gaussian tail and the exponentially
+small error at the lower cut. The remaining inner integral for
+$W>0$ is
+\[
+ I(W)=\int_0^W \ce^{(Y^2-W^2)/2}\dd Y
+       =W^{-1}+O(W^{-3})\quad(W\to\infty).
+\]
+It is bounded, and the estimate follows by splitting at $W/2$
+and integrating by parts on the upper half. The part $|Z|>z$
+is exponentially small in $z^2$ by boundedness. On $|Z|\le z$
+the integral of $I(2z+Z)$ against $\exp(-Z^2/2)$ is
+$\sqrt{2\pi}/(2z)+O(z^{-3})$ by Taylor expansion and oddness.
+Thus the scaled integral is $\pi/z+O(z^{-3})$. Reflecting the
+ordered variables and exchanging indices $1,3$ gives the same
+estimate for $1,3,2,3$, since both cuts remain a fixed distance
+from zero. The remaining terms cost $O(h^4\mathcal L^2)$ by
+\eqref{eq:orderederror}. This proves \eqref{eq:triplefine}.
+
+\step{Step 3. The zero}
+For a path in block $i(x)$ at $x$, the derivative of its
+unscaled loss with respect to $d$ is
+$2d-\int_a^v\mathbf 1_{\{i(x)=2\}}\dd x$. Since $d'(q)=\e/(2d)$,
+the derivative of the exponent with respect to $q$ has modulus
+at most $C/(hz)$. The integrals of absolute values from three
+jumps onwards are bounded in Step~2 by
+$C(h^3/z+h^4\mathcal L^2)$. The corresponding derivative series
+converges uniformly by \eqref{eq:orderederror} at fixed $\e$,
+and its sum is bounded by
+$C(h^2/z^2+h^3\mathcal L^2/z)=o(h^2)$.
+Differentiation of the first two integrals, with
+exponentially small errors at the cuts, gives
+$\partial_q(D/\e)=-\sqrt\pi B_{31}\ce^{-q}+o(1)$.
+Hence the sign change is unique, and Taylor expansion of
+\eqref{eq:triplefine} at $q_0$ proves \eqref{eq:triplezero}.
+\end{proof}

@@ -1,0 +1,322 @@
+\section{A first-return law in finite dimension}\label{sec:law}
+
+Two short nonlinear passages determine the incident vector and
+the final hit. Between them we measure linear growth per unit
+displacement of the slow coordinate.
+
+\subsection{Entry, exit and the rate per unit slow displacement}
+In physical time consider the smooth real system
+\begin{equation}\label{eq:physical}
+ \dot x=\e g(x,z,y,\e),\qquad \dot z=\e H(x,z,y,\e),\qquad
+ \dot y=Q(x,z,y,\e).
+\end{equation}
+Here $(x,z,y)\in\R\times\R^d\times\R^n$, $d\ge0$, $n\ge1$,
+$g>0$ and $Q(x,z,0,\e)=0$. From $(a,w_0,\delta\theta)$,
+$\norm\theta=1$, we seek the first hit of $\norm y=\delta$ for
+$x>a$ after strict initial decrease. Fix $\delta>0$ small,
+independently of $\e$. The data are defined near the compact
+reduced orbit below for $0\le\e\le\e_0$.
+
+On $y=0$ let $Z_x=(H/g)(x,Z,0,\e)$, $Z(a,w,\e)=w$.
+Suppose $Z(x,w_0,0)$ exists on $[a,v]$. By smooth dependence
+and backward integration, $z=Z(x,w,\e)$ defines local coordinates
+along this orbit. For elapsed physical time $T$ with $T(a)=0$,
+using primes for $x$ derivatives, we have
+\begin{equation}\label{eq:straight}
+ w'=G(x,w,y,\e),\qquad \e y'=F(x,w,y,\e),\qquad
+ \e T'=k(x,w,y,\e),
+\end{equation}
+where $F=Q/g$, $k=1/g$ and $G=(D_w Z)^{-1}(H/g-Z_x)$, evaluated
+at $z=Z(x,w,\e)$. Thus $F=G=0$ on $y=0$. The equations for $z,w$
+are absent when $d=0$.
+
+\begin{definition}\label{def:regular}
+Write
+\[
+ A_0(x)=D_yF(x,w_0,0,0),\quad
+ \lambda(x)=\max_{\mu\in\spec A_0(x)}\Re\mu,\qquad
+ S(x)=\int_a^x\lambda(t)\dd t .
+\]
+A section $x$ is \emph{regular} if $\lambda(x)$ is a simple real
+eigenvalue and all other eigenvalues have strictly smaller real part.
+On each regular interval we use a smooth unit eigenvector $r$
+and the left eigenvector $\ell$ with $\ell r=1$.
+\end{definition}
+
+We assume that $a$ is regular, and that there are $a<u<b<v$
+with $[u,v]$ regular and
+\begin{equation}\label{eq:delay}
+ \lambda(a)<0,\quad S(x)<0\quad(a<x<b),\quad S(b)=0,\quad
+ \lambda(x)>0\quad(u\le x\le v).
+\end{equation}
+To exclude a return due to an initial transient, require
+\begin{equation}\label{eq:theta}
+ \theta\T A_0(a)\theta<0,\qquad
+ \norm{\ce^{s A_0(a)}\theta}<1\quad(s>0).
+\end{equation}
+To exclude hits by the remaining modes alone, assume some
+smooth $\nu$ on $[u,v]$ satisfies
+\begin{equation}\label{eq:budget}
+ \begin{gathered}
+ \max_{\mu\in\spec A_0(x),\ \mu\ne\lambda(x)}\Re\mu
+       <\nu(x)<\lambda(x),\\
+ \max_{u\le x\le v}\left(S(u)+\int_u^x\nu(t)\dd t\right)<0 .
+ \end{gathered}
+\end{equation}
+Set $\max\varnothing=-\infty$. One can take $\nu=\lambda-\eta>0$
+for small constant $\eta$ and $v$ sufficiently close to $b$, or
+$\nu=0$ as long as all other rates are negative. We need no
+gap between the regular end intervals.
+
+\subsection{Data from the two ends}
+During entry, a change of order $\e$ in $w$ can alter the leading
+coupling. We specify the value of $w$ at which to linearize, including
+higher orders that can matter at a cancellation.
+
+\begin{construction}\label{con:entry}
+Let $Y_a'=F(a,w_0,Y_a,0)$ in the variable $s$, with
+$Y_a(0)=\delta\theta$. Put
+\begin{align}
+ E_a&=\lim_{s\to\infty}\ce^{-\lambda(a)s}\ell(a)Y_a(s),\qquad
+ w_1=\int_0^\infty G(a,w_0,Y_a(s),0)\dd s,\notag\\
+ J_a&=\int_0^\infty\big(k(a,w_0,Y_a(s),0)-k(a,w_0,0,0)\big)\dd s .
+ \label{eq:in}
+\end{align}
+Choose a smooth $X$ on $[0,\infty)$ equal to $a+t$ for small
+$t\ge0$, constant for large $t$, with range in a sufficiently small
+attracting interval at $a$. From $(W,Y)(0)=(w_0,\delta\theta)$ solve
+\[
+ W_s=\e G(X(\e s),W,Y,\e),\qquad
+ Y_s=F(X(\e s),W,Y,\e).
+\]
+Use $w_*(\e)=W(+\infty)$ to define
+\begin{equation}\label{eq:effective}
+ A(x,\e)=D_yF(x,w_*(\e),0,\e)
+        = A_0(x)+\e A_1(x)+O(\e^2).
+\end{equation}
+\end{construction}
+
+By Lemma~\ref{lem:entrance} these integrals converge,
+$w_*$ is smooth with $w_*'(0)=w_1$ and its dependence on $X$
+is exponentially small. Thus $A_1$ includes $D_wD_yF\,w_1$.
+For $d=0$ we linearize on the invariant axis.
+
+At the other end, for each $p\in[u,v]$ and sign $\sigma=\pm1$
+we use the orbit
+\begin{equation}\label{eq:end}
+ Y_p'=F(p,w_0,Y_p,0),\qquad
+ Y_p(s)=\sigma r(p)\ce^{\lambda(p)s}
+       +O(\ce^{2\lambda(p)s})\quad (s\to-\infty).
+\end{equation}
+Write $\tau_p$ for its first hit of the radius $\delta$.
+The dependence on $\sigma$ is understood in
+\begin{align}
+ w_p&=\int_{-\infty}^{\tau_p}G(p,w_0,Y_p(s),0)\dd s,\notag\\
+ J_p&=\int_{-\infty}^{\tau_p}
+        \big(k(p,w_0,Y_p(s),0)-k(p,w_0,0,0)\big)\dd s .
+ \label{eq:out}
+\end{align}
+These data are smooth in $p$. Indeed, with
+$N_p(Y)=F(p,w_0,Y,0)-A_0(p)Y$, the required solution is the
+fixed point of
+\begin{equation}\label{eq:frozenout}
+ Y(s)=\sigma r(p)\ce^{\lambda(p)s}
+       +\int_{-\infty}^s\ce^{(s-t)A_0(p)}N_p(Y(t))\dd t.
+\end{equation}
+The gap gives $\norm{\ce^{tA_0(p)}}\le C\ce^{\lambda(p)t}$
+for $t\ge0$. Since $D N_p=O(\norm Y)$, \eqref{eq:frozenout}
+contracts the ball of radius two for
+$\sup_{s\le s_0}\ce^{-\lambda(p)s}\norm{Y(s)}$ if $s_0$
+is sufficiently negative. Conversely, \eqref{eq:end} gives
+\eqref{eq:frozenout} by integration from $-\infty$. In the
+variable $\lambda(p)s$ the weight is fixed. Derivatives of
+the semigroup cost polynomial factors in the time difference,
+integrable against the extra exponential from $N_p$. Thus we
+may differentiate the contraction in $p$. By \eqref{eq:end}
+and the equation the norm increases strictly near $-\infty$,
+so $\tau_p=(\log\delta)/\lambda(p)+O(\delta)$ uniformly. Use
+\[
+ k_0(x)=k(x,w_0,0,0),\qquad
+ k_1(x)=\partial_\e k(x,w_0,0,0)+D_w k(x,w_0,0,0)w_1
+\]
+for the two terms of the clock on the displaced orbit.
+
+\subsection{Two ways to measure the transmitted amplitude}
+To transport the incident vector we use the fundamental matrix
+$U_\e(x,t)$ of
+\begin{equation}\label{eq:linear}
+ \e y'=A(x,\e)y,\qquad U_\e(t,t)=\Id .
+\end{equation}
+Choose finitely many disjoint fixed intervals
+$I_j=[s_j,t_j]\subset(a,u)$ of positive length with regular endpoints
+and regular complement. One interval can contain all crossings.
+To allow for changes in growth there, let $\lambda_\e^*$ be real,
+integrable and equal to $\lambda$ off the $I_j$, with
+$\int_a^v|\lambda_\e^*-\lambda|=o(1)$.
+Write
+\begin{equation}\label{eq:phase}
+ \begin{aligned}
+  S^*(x)&=\int_a^x\lambda_\e^*(z)\dd z,\qquad
+  V^*(x,t)=\ce^{-(S^*(x)-S^*(t))/\e}U_\e(x,t),\\
+  V_\e(x,t)&=\ce^{-(S(x)-S(t))/\e}U_\e(x,t).
+ \end{aligned}
+\end{equation}
+Both normalized matrices compose as propagators.
+
+\begin{construction}\label{con:product}
+On a regular complementary interval from $t$ to $x$ use the map
+\begin{equation}\label{eq:regular}
+ \cT(x,t)=r(x)\exp\left(\int_t^x c(z)\dd z\right)\ell(t),
+ \qquad c=\ell A_1r-\ell r'.
+\end{equation}
+Across $I_j$ use
+\begin{equation}\label{eq:factor}
+ D_j=\ell(t_j)V^*(t_j,s_j)r(s_j),\qquad
+ D_j r(t_j)\ell(s_j).
+\end{equation}
+Let $P_\e(x,a)$ be the ordered product for $u\le x\le v$,
+earliest factor on the right. Define
+\begin{equation}\label{eq:K}
+ K_\e(x)=E_a\ell(x)P_\e(x,a)r(a),\qquad
+ \mathcal C(x)=\exp\left(\int_u^x c(t)\dd t\right).
+\end{equation}
+Equivalently,
+\[
+ K_\e(u)=E_a\exp\left(\int_{[a,u]\setminus\bigcup_j I_j}c\right)
+             \prod_j D_j,\qquad
+ K_\e(x)=\mathcal C(x)K_\e(u).
+\]
+\end{construction}
+
+All eigenvector signs cancel in $K_\e$ except that on $[u,v]$.
+The choice of $\lambda_\e^*$ cancels in $\ce^{S^*(x)/\e}K_\e(x)$.
+For $E_a\ne0$, apply \eqref{eq:matchflat} to two subdivisions
+with the same $S^*(u)$ and terminal orientation. Their products
+at $u$ differ by $O(\e|K_\e(u)|)+O(\ce^{-\xi/\e})$ for some $\xi>0$.
+Each $D_j$ includes all modes on $I_j$. In particular propagation
+between two moving crossings need not be close to rank one.
+
+The leading component can vanish at $u$ and be nonzero at $v$.
+To test cancellations we subtract a small solution with zero
+leading component at $v$.
+
+\begin{construction}\label{con:mixed}
+Use the actual data $(w(u),y(u))$ and put $\Pi=\Id-r\ell$ on $[u,v]$.
+By \eqref{eq:budget}, for some fixed $\chi,c_0>0$ and small $\e$,
+\begin{equation}\label{eq:weight}
+ \Omega(x)=\exp\left(\frac{S^*(u)+\chi+\int_u^x\nu(t)\dd t}{\e}\right)
+             \le\ce^{-c_0/\e}\quad(u\le x\le v).
+\end{equation}
+Use the solution $(w^\circ,y^\circ)$ of \eqref{eq:straight} with
+$\norm{y^\circ}\le\Omega$ and
+\begin{equation}\label{eq:mixed}
+ w^\circ(u)=w(u),\qquad
+ \Pi(u)y^\circ(u)=\Pi(u)y(u),\qquad \ell(v)y^\circ(v)=0 .
+\end{equation}
+The signed amplitude can depend on the observation endpoint $v$.
+With $v$ fixed write $\mathcal A_\e=\mathcal A_{\e,v}$, where
+\begin{equation}\label{eq:amplitude}
+ \mathcal A_{\e,v}=\ce^{-S^*(u)/\e}\ell(u)(y(u)-y^\circ(u)),\qquad
+ \mathcal D_\e=-\e\log|\mathcal A_\e|,
+\end{equation}
+with $\mathcal D_\e=+\infty$ at zero.
+\end{construction}
+
+Lemma~\ref{lem:reference} proves that the small solution exists and
+is independent of the weight. Thus \eqref{eq:amplitude} uses no
+knowledge of the return. For \eqref{eq:linear} it reduces to
+\begin{equation}\label{eq:quotient}
+ \mathcal A_\e=\ce^{-S^*(u)/\e}
+    \frac{\ell(v)V_\e(v,u)y(u)}{\ell(v)V_\e(v,u)r(u)} .
+\end{equation}
+Indeed the difference at $u$ is parallel to $r(u)$ and the
+denominator is $\mathcal C(v)+O(\e)$ by Lemma~\ref{lem:ends}.
+
+\subsection{The first hit and its error}
+We compare the two amplitudes and use each to locate the first
+hit and compute its physical time.
+
+\begin{theorem}\label{thm:return}
+Consider \eqref{eq:physical}--\eqref{eq:straight} with $a$ and
+$[u,v]$ regular, $a<u<b<v$, and assume
+\eqref{eq:delay}--\eqref{eq:budget}. Use
+Constructions~\ref{con:entry}--\ref{con:mixed} with \eqref{eq:phase}.
+Fix $b<h_0<v$. For every sufficiently small fixed $\delta>0$
+the following hold for all sufficiently small $\e>0$.
+
+\textup{(1)} The solution stays inside the tube on $(a,u]$.
+If $E_a\ne0$, then for some $\xi>0$
+\begin{equation}\label{eq:matchflat}
+ \begin{aligned}
+ \ce^{-S^*(u)/\e}y(u)
+    &= K_\e(u)\big(r(u)+O(\e)\big)+O(\ce^{-\xi/\e}),\\
+ \mathcal A_\e&=K_\e(u)(1+O(\e))+O(\ce^{-\xi/\e}).
+ \end{aligned}
+\end{equation}
+In particular, if $\ell(a)\theta\ne0$ then
+$E_a=\delta\ell(a)\theta+O(\delta^2)\ne0$.
+
+\textup{(2)} For any entrance satisfying \eqref{eq:theta}, if
+$\mathcal D_\e\le S^*(h_0)$, set $L_\e(x)=\mathcal A_\e\mathcal C(x)$.
+There is a unique $p\in[u,v]$ satisfying
+\begin{equation}\label{eq:joinroot}
+ S^*(p)=-\e\log|L_\e(p)|.
+\end{equation}
+With $\sigma=\sgn L_\e(p)$ in \eqref{eq:end} the first hit is
+transverse and
+\begin{align}
+ x_\ext&=p+\e\tau_p+O(\e^2),&
+ y_\ext&=Y_p(\tau_p)+O(\e),\label{eq:return}\\
+ w_\ext&=w_0+\e(w_1+w_p)+O(\e^2),&
+ z_\ext&=Z(x_\ext,w_\ext,\e).\label{eq:slowreturn}
+\end{align}
+The elapsed physical time is
+\begin{equation}\label{eq:clock}
+ T_\ext=\frac1\e\int_a^p k_0(x)\dd x+k_0(p)\tau_p
+   +\int_a^p k_1(x)\dd x+J_a+J_p+O(\e).
+\end{equation}
+For each fixed $u\le h_1<h_0$ and all sufficiently small
+$\e$, $\mathcal D_\e>S^*(h_0)$ excludes a return through $h_1$.
+At $\mathcal A_\e=0$ there is no return through $v$.
+
+\textup{(3)} If $E_a\ne0$ and $\e\log|K_\e(b)|=o(1)$, one may
+use $L_\e=K_\e$ throughout \textup{(2)} for the root, sign and
+hit estimates. Then $p\to b$. Relative errors $O(d_\e)$,
+$d_\e=o(1)$, in the finitely many nonzero $D_j$ add
+$O(\e d_\e)$ to the position error and $O(d_\e)$ to the physical
+time error, with the errors in $y,w$ unchanged.
+\end{theorem}
+
+The estimates hold along any sequence satisfying the hypotheses.
+Constants may depend on the fixed radius, entrance and sections.
+For smooth families on compact parameter sets require the same
+hypotheses with fixed cuts, uniform gaps on the regular pieces,
+strict margins in
+\eqref{eq:budget} and uniform $L^1$ convergence in \eqref{eq:phase}.
+For the product estimates require $|E_a|\ge c_0>0$ uniformly and
+in \textup{(3)} uniform logarithmic convergence. Then the constants
+are uniform. The parameter may vary with $\e$, with all data,
+including $b$ and the normalization, taken at its current value.
+
+For instance, for a linear fast equation with $d=0$ and
+$S^*=S$, if $K_\e(b)=\delta\e^\beta(C+o(1))$ with $C\ne0$, then
+$\tau_p=\log\delta/\lambda(p)$ and
+\begin{equation}\label{eq:shift}
+ x_\ext=b+\frac{\e}{\lambda(b)}
+            \big(\beta\log(1/\e)-\log|C|\big)+o(\e).
+\end{equation}
+The exponents in a product of powers add. For $E_a\ne0$,
+\eqref{eq:matchflat} gives
+\[
+ |\mathcal A_{\e,v}|\ge(1-C\e)|K_\e(u)|-C\ce^{-\xi/\e}.
+\]
+This bound can be nonpositive. In particular, $D_j=0$ implies
+only exponential smallness of $\mathcal A_{\e,v}$. For exact
+vanishing use \eqref{eq:amplitude} at the chosen $v$.
+
+To see why the test needs \eqref{eq:budget}, take in
+\eqref{eq:linear} $A=\diag(x,2x)$,
+$a=-1$, $\theta=e_1$. Then $b=1/\sqrt2$ and the exact return is
+at $1$. On $0<u<b<v$ the given solution has zero leading
+component at $v$. For $v\ge1$ the lower rate $x$ gives
+$S(u)+\int_u^1 x\dd x=u^2/2>0$, violating \eqref{eq:budget}.

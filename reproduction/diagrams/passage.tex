@@ -1,0 +1,45 @@
+% Schematic for the three-mode system (4.9), d > 0. In the left panel
+% the horizontal spacings are deliberately unequal to the model spacings.
+% The rate is -1, then x+d, then 2x+1. Both changes precede its zero.
+\input{drawing}
+\pdfinfo{/Title (Accumulated growth and signed couplings)}
+\begin{document}
+\begin{drawing}{125}
+  \node at (104,117) {(a) Accumulated growth};
+  \node at (291,117) {(b) Two paths from $1$ to $3$};
+
+  % a, the two changes of leading mode, the balance b, and the end v.
+  \draw[axis] (16,21) -- (16,103) node[left=2pt] {$S$};
+  \draw[axis] (13,80) -- (207,80) node[right] {$x$};
+  \node[left=3pt] at (13,80) {$0$};
+  \node[above right=1.7pt] at (16,80) {$a$};
+  \foreach \x/\lab in {64/{-1-d},104/{-1+d}}{
+    \draw[guide line] (\x,16) -- (\x,80);
+    \draw[tick] (\x,78) -- (\x,82) node[above] {$\lab$};
+  }
+  \draw[guide line] (191,80) -- (191,108.434);
+  \node[below] at (191,78) {$v$};
+  % Sketch the continuous slope, constant on the first interval and
+  % increasing on the next two. The final arc passes through the balance.
+  \draw[curve] (16,80) -- (64,50)
+      .. controls (77.333,41.667) and (90.667,35.333) .. (104,31)
+      .. controls (128,23.2) and (152,39.533) .. (176,80)
+      .. controls (181,88.431) and (186,97.909) .. (191,108.434);
+  \fill[bluepath] (16,80) circle[radius=2pt];
+  \draw[open point] (176,80) circle[radius=2.45pt];
+  \node[above left=2pt] at (176,80) {$b$};
+
+  % Intervals of spectral leadership. The marks here do not fix jump times.
+  \draw[tick] (16,15) -- (191,15);
+  \foreach \x in {16,64,104,191} \draw[tick] (\x,12) -- (\x,18);
+  \foreach \x/\i in {40/1,84/2,147.5/3} \node at (\x,6.6) {$\i$};
+
+  % Only the edges in the two indicated terms are drawn.
+  \node[mode] (one) at (237,29) {$1$};
+  \node[mode] (two) at (291,89) {$2$};
+  \node[mode] (three) at (345,29) {$3$};
+  \draw[solid arrow] (one) -- node[above left,text=bluepath] {$+1$} (two);
+  \draw[solid arrow] (two) -- node[above right,text=bluepath] {$+1$} (three);
+  \draw[dashed arrow] (one) -- node[below=3pt,text=rustpath] {$-1$} (three);
+\end{drawing}
+\end{document}

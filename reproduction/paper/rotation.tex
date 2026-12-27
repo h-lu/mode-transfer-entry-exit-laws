@@ -1,0 +1,108 @@
+\subsection{A rotating eigenspace and a variable clock}\label{sec:clockexample}
+In the opening example all couplings come from rotation of
+the eigenvectors of a symmetric fast matrix independent of $\e$.
+We compute the delay, then add a slow variable and evaluate
+the physical clock.
+
+Put $a=-2$, $s=x+1$ and $\Lambda_{jj}=-1+(j-1)s$ for $1\le j\le n$,
+$n\ge3$, with $\Lambda$ diagonal. Let $B$ be skew-symmetric with
+$B_{j+1,j}=1$ and other strictly lower entries zero. Define
+\begin{equation}\label{eq:rot}
+ \begin{gathered}
+ R'=-RB,\quad R(a)=\Id,\quad A_0=R\Lambda R\T,\\
+ \dot x=\e,\quad\dot y=A_0(x)y,\quad y(a)=\delta e_1 .
+ \end{gathered}
+\end{equation}
+Any common invariant subspace of the $A_0(x)$ is a coordinate
+subspace by simplicity at $a$. Since
+$A_0'(a)=\Lambda'(a)+[\Lambda(a),B]$ joins adjacent coordinates
+in both directions, only zero and the full space qualify.
+
+The orthogonal frame $Y=R\T y$ gives exactly
+$\e Y'=(\Lambda+\e B)Y$. At $s=0$ all rates meet. For $s\ge0$,
+\[
+ S(x)=-1-s+(n-1)s^2/2,\qquad
+ \lambda_b=\lambda(b)=\sqrt{2n-1},\qquad
+ b=\frac{1+\lambda_b}{n-1}-1 .
+\]
+For any fixed cut $u>-1$ let $D=e_n\T V(u,a)e_1$ in the rotating
+frame. The shortest path visits the indices in increasing order.
+For jumps at $s_1<\cdots<s_{n-1}$ in the $s$ coordinate, integrating
+the gaps gives loss $\sum_j s_j^2/2$. By symmetry the path contributes
+$1/(n-1)!$ times the full Gaussian integral up to an exponentially
+small error. There is no path of length $n$ by parity. Hence
+Theorem~\ref{thm:ordered} gives
+\begin{equation}\label{eq:rotationloss}
+ D=\frac{(\sqrt{2\pi}h)^{n-1}}{(n-1)!}
+       \left(1+O\big(\e\mathcal L^{\lfloor(n+1)/2\rfloor}\big)\right).
+\end{equation}
+Since $A_0(a)$ is negative definite, \eqref{eq:theta} holds.
+A short regular interval $[u,v]$ about $b$ satisfies \eqref{eq:budget}.
+On both regular pieces $c=0$ in \eqref{eq:regular} by orthogonality
+and $A_1=0$. Hence \eqref{eq:endfilter}, \eqref{eq:gapped} and
+the power lower bound in \eqref{eq:rotationloss} give
+$K_\e(b)=\delta D(1+O(\e))$.
+Thus \eqref{eq:shift} holds with $\beta=(n-1)/2$ and
+$C=(2\pi)^{(n-1)/2}/(n-1)!$.
+Replacing $R$ in $A_0$ by the identity preserves the eigenvalues.
+The resulting solution
+$\delta\exp(-(x+2)/\e)e_1$ never returns.
+
+Now take $n=3$, so that the system in the rotating frame has
+the rates in \eqref{eq:triple} at $d=0$ and no direct jump.
+We add a slow coordinate $z$ with $z(a)=0$ and take
+\begin{equation}\label{eq:nonex}
+ \begin{aligned}
+ \dot x&=\e g,\qquad \dot z=\e g\norm y^2,\qquad
+ g^{-1}=1+z+\norm y^2+\e,\\
+ \dot y&=g\big(A_0(x)y+(z-\norm y^2)y\big),\qquad y(a)=\delta e_1 .
+ \end{aligned}
+\end{equation}
+Here $w=z$ in \eqref{eq:straight}. For entry and exit at $a,b$,
+respectively, the frozen solutions are multiples of $e_1$ and
+$R(b)e_3$ with amplitudes
+\[
+ \frac{\delta\ce^{-s}}{\sqrt{1+\delta^2(1-\ce^{-2s})}},
+ \qquad
+ \frac{\ce^{\lambda_b s}}{\sqrt{1+\ce^{2\lambda_b s}/\lambda_b}},
+\]
+where $s$ now denotes the rescaled variable of \eqref{eq:in} and
+\eqref{eq:end}. Each amplitude satisfies $u'=(\lambda-u^2)u$
+at its frozen rate. Integrating $u^2$ in \eqref{eq:in} and
+\eqref{eq:out} gives
+\begin{align*}
+ E_a&=\delta/\sqrt{1+\delta^2},&
+ w_1=J_a&=\tfrac12\log(1+\delta^2),\\
+ \tau_b&=(\log\delta+w_b)/\lambda_b,&
+ w_b=J_b&=-\tfrac12\log(1-\delta^2/\lambda_b).
+\end{align*}
+The correction $w_*(\e)\Id$ in \eqref{eq:effective} multiplies
+the entire propagator by $\exp((x-a)(w_1+O(\e)))$.
+Hence by \eqref{eq:rotationloss},
+\[
+ K_\e(b)=\pi\e E_a\exp((b-a)w_1)(1+O(\e\mathcal L^2)).
+\]
+With $\Xi_\e=(\mathcal L-\log\pi+w_1+w_b-(b-a)w_1)/\lambda_b$,
+Taylor expansion in \eqref{eq:joinroot}--\eqref{eq:clock} yields
+\begin{equation}\label{eq:timeex}
+ \begin{aligned}
+ x_\ext&=b+\e \Xi_\e+O(\e^2\mathcal L^2),\\
+ z_\ext&=\e(w_1+w_b)+O(\e^2\mathcal L),\\
+ T_\ext&=\frac{b-a}{\e}+\Xi_\e+(b-a)(1+w_1)+w_1+w_b
+                    +O(\e\mathcal L^2).
+ \end{aligned}
+\end{equation}
+Growth along the displaced orbit contributes $-(b-a)w_1/\lambda_b$
+to $\Xi_\e$. The clock adds $(b-a)(1+w_1)+w_1+w_b$.
+
+These estimates hold also for $\delta=1/4$. Indeed near entry
+the derivative in $y$ of the right side for $\e y'$ at every state in this ball is strictly
+dissipative for small $z$, since the derivative of
+$-\norm y^2 y$ is negative semidefinite. One can start the
+small-state estimates after a bounded initial time, by uniform
+decay, using smooth dependence before that time. At exit the
+frozen amplitude increases up to $\delta$ since $\delta^2<\lambda_b$.
+One can continue \eqref{eq:outdiff} from a small fixed amplitude
+up to this transverse hit by smooth dependence on a bounded
+time interval. Proposition~\ref{prop:clockcert} encloses all three
+observables at one fixed $\e$.

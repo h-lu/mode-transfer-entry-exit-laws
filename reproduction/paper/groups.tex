@@ -1,0 +1,347 @@
+\section{A transfer calculation for merging Jordan groups}\label{sec:groups}
+
+Near a Jordan block \eqref{eq:finiteframe} can fail. Perturbations
+can change the integrated growth by much more than $\e\mathcal L$.
+To compare this change with the loss on projection we compute the
+projection with a vanishing relative error plus an absolute error
+of prescribed exponential order, allowing further degeneracies.
+
+In this section and the next we write $[u,v]=I_j$ for a short
+interior interval in Construction~\ref{con:product} and $[u_T,v_T]$
+for the terminal interval in Theorem~\ref{thm:return}.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+$D_j$ & Signed transfer across $[u,v]$ & \eqref{eq:factor}\\
+$K_\e(u_T)$ & Product including the entrance factor & \eqref{eq:K}\\
+$\mathcal A_{\e,v_T}$ & Exact signed amplitude at $u_T$ & \eqref{eq:mixed}--\eqref{eq:amplitude}
+\end{tabular}
+\end{center}
+For $E_a\ne0$, a zero of $D_j$ gives only an exponentially small
+upper bound on $|\mathcal A_{\e,v_T}|$ in \eqref{eq:matchflat}.
+
+\subsection{The level structure at the limiting crossing}
+Let $A$ in \eqref{eq:linear} depend smoothly on a parameter $\xi$
+near zero. Suppose $A(c,0,0)$, $u<c<v$, has only one eigenvalue
+$\lambda_c\in\R$ on its rightmost vertical line. Split off its
+group of dimension $n_c$ by \eqref{eq:frame}--\eqref{eq:sylvester}
+in a frame smooth in $x,\xi$. Write $A_*$ for the group polynomial
+through order $J$ in $\e$. We retain the remainder in the transfer.
+
+For example, take one Jordan block of length $k$ with smooth
+real branches
+$\mu_i(x)=\lambda_c+(x-c)d_i(x)$ at $\e=0,\xi=0$, with
+$d_1(c)<\cdots<d_k(c)$. Extend a cyclic column $r_k$ in the
+group, so $(A_0(c)-\lambda_c\Id)^{k-1}r_k(c)\ne0$.
+Put $r_{i-1}=(A_0-\mu_i\Id)r_i$ in decreasing order
+$i=k,\ldots,2$. These columns are independent near $c$, and
+$(A_0-\mu_1\Id)r_1=0$ by the characteristic polynomial.
+With $N$ the unit superdiagonal shift this gives
+\begin{equation}\label{eq:Jgroup}
+ A_*(x,\e,0)=\diag(\mu_i)+N+\sum_{m=1}^J\e^m \mathsf E_m(x),
+ \qquad \mathsf E_1=LA_1R-LR'.
+\end{equation}
+Thus $(\mathsf E_1)_{k1}$ includes frame motion.
+We allow several coupled chains as follows.
+
+\begin{definition}\label{def:levels}
+Assign integer levels $0\le a_i\le k-1$, with $k\ge2$,
+$a_1=0$, $a_{n_c}=k-1$. We assume a frame in which
+\begin{equation}\label{eq:graded}
+ A_*(x,0,0)=\lambda_c\Id+(x-c)D_0(x)+U(x),\qquad
+ D_0=\diag(d_1,D_{\rm mid},d_{n_c}),
+\end{equation}
+where $D_0$ preserves each level, $U_{ij}=0$ unless $a_i<a_j$,
+and $U(c)^{k-1}\ne0$. We require $d_1(c)<d_{n_c}(c)$ and
+$d_1(c)<\Re\mu<d_{n_c}(c)$ for every
+$\mu\in\spec D_{\rm mid}(c)$.
+\end{definition}
+
+These conditions are imposed only at the limiting parameter.
+The longest chain at $c$ has length $k$. The case
+\eqref{eq:Jgroup} has $a_i=i-1$. Define
+\begin{equation}\label{eq:grades}
+ \begin{aligned}
+ b_{ij}&=1+a_i-a_j,\qquad D_\alpha=\diag(\alpha^{a_i}),\\
+ U(w,x)_{ij}&=
+ \begin{cases}w^{a_j-a_i-1}U_{ij}(x),& a_j>a_i,\\
+               0,& a_j\le a_i .
+ \end{cases}
+ \end{aligned}
+\end{equation}
+Conjugation by $D_\alpha$ followed by division by $\alpha$
+multiplies entry $ij$ by $\alpha^{-b_{ij}}$.
+
+\subsection{Spatial scale and change of growth}
+For moving crossings with $k\ge3$ we differentiate the matrix
+to avoid differentiating multiple eigenvalues. Set $J=6(k+2)$ and
+$E(x,e,\xi)=A_*(x,e,\xi)-A_*(x,0,0)$ for $e=0,\e$.
+For $0\le l<b_{ij}$ put $q=b_{ij}-l$ and
+$c_{ijl}(e)=\partial_x^l E_{ij}(c,e,\xi)/l!$.
+Here $l$ is integral. Fix $1/k\le\zeta<1/2$ and take
+\begin{equation}\label{eq:unfoldscale}
+ \begin{gathered}
+ \alpha\asymp\max\left\{\e^\zeta,\norm\xi,
+    \max_{i,j,l,\,e=0,\e}|c_{ijl}(e)|^{1/q}\right\},\\
+ \eta=\e/\alpha^2,\qquad x=c+\alpha t,\qquad t_x=(x-c)/\alpha .
+ \end{gathered}
+\end{equation}
+The comparison constants are fixed and may both be one.
+Thus $\eta=O(\e^{1-2\zeta})$. Write
+$\mathfrak a(M)=\max\Re\spec M$ and
+$\lambda_\xi(x)=\mathfrak a(A(x,0,\xi))$.
+
+\begin{construction}\label{con:action}
+Form
+\begin{align}
+ F_e(t)&=\alpha^{-1}D_\alpha^{-1}
+             (A_*(x,e,\xi)-\lambda_c\Id)D_\alpha,\qquad
+ f_e(t)=\mathfrak a(F_e(t)),\label{eq:scaled}\\
+ P_0(t)&=t D_0(c)+U(0,c)
+          +\left[\sum_l\alpha^{-q}c_{ijl}(0)t^l\right]_{ij},\notag\\
+ P_1(t)&=P_0(t)+
+    \left[\sum_{l:\,q\ge3}\alpha^{-q}
+           (c_{ijl}(\e)-c_{ijl}(0))t^l\right]_{ij},\notag\\
+ \mathcal J_{\e,\xi}
+   &=\int_\R\big(\mathfrak a(P_1(t))-\mathfrak a(P_0(t))\big)\dd t .
+ \label{eq:unfoldpoly}
+\end{align}
+Here $0\le l<b_{ij}$, $q=b_{ij}-l$. In $F_0$ we fix $\alpha,\xi$
+and set $e=0$.
+For fixed large $R_0,C_0$ put
+\begin{equation}\label{eq:wnorm}
+ \begin{aligned}
+ \chi_\eta(t)&=C_0(\eta\log(1/\eta))^{1/(n_c+1)}
+                          \mathbf1_{\{|t|\le R_0\}},\\
+ \lambda_\e^*(x)&=\lambda_c+\alpha(f_\e(t)+\chi_\eta(t))
+                  \qquad (u\le x\le v).
+ \end{aligned}
+\end{equation}
+\end{construction}
+
+The changes with $q=1,2$ need not give convergent integrals
+over $\R$. We omit them only in $P_1-P_0$ and keep them in
+$F_\e$. The extra subtraction of $\alpha\chi_\eta$ will bound
+propagation polynomially without an internal gap.
+
+On the tails $r=|t|\ge R_0$ put $\varsigma=\sgn t$, $a=\alpha r$.
+Use $j_*=1$ on the left and $j_*=n_c$ on the right. With
+$D_r^{\rm out}=\diag(r^{a_i-a_{j_*}})$ the change from tail
+to group coordinates is
+\begin{equation}\label{eq:tailframe}
+ D(x)=D_\alpha D_r^{\rm out},\qquad
+ D_{ii}(x)=\begin{cases}a^{a_i}&(t<0),\\
+                 \alpha^{k-1}a^{a_i-k+1}&(t>0).\end{cases}
+\end{equation}
+For the polynomial $A_*$ after removing $\lambda_c$, the equation with
+$\dd\tau=r\dd t$ is $\eta\partial_\tau Y=(H_\e+\eta G)Y$, where
+\begin{equation}\label{eq:wtail}
+ H_e=r^{-1}(D_r^{\rm out})^{-1} F_e D_r^{\rm out},\qquad
+ G=-\varsigma r^{-2}\diag(a_i-a_{j_*}).
+\end{equation}
+
+\begin{lemma}\label{lem:tailaction}
+For sufficiently large fixed $R_0$ each $H_e$ has a simple real
+leading eigenvalue $f_e/r$ with a uniform gap. The integral in
+\eqref{eq:unfoldpoly} is absolutely convergent with uniformly bounded
+absolute integral. For any fixed $C_0$ in \eqref{eq:wnorm},
+uniformly as $(\e,\xi)\to(0,0)$, $\e>0$,
+\begin{equation}\label{eq:wgrowth}
+ \begin{aligned}
+ \int_u^v(\lambda_\e^*-\lambda_\xi)\dd x
+     &=\alpha^2(\mathcal J_{\e,\xi}+o(1)),\\
+ \int_u^v|\lambda_\e^*-\lambda_\xi|\dd x&=O(\alpha^2).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+The proof in Section~\ref{app:tailaction} uses the gap in
+\eqref{eq:wtail} to control the unbounded part of the integral.
+
+\subsection{A finite integral for the signed transfer}
+To test an exponentially small projection on a bounded $t$
+interval we include enough of both regular tails to control
+the relative errors in their transports.
+
+In group coordinates at $(e,\xi)=(0,\xi)$ use a leading column
+$r_-$ at $u$ and row $\ell_+$ at $v$, normalized by
+$(r_-)_1=(\ell_+)_{n_c}=1$. Let $\ell_-,r_+$ be their duals,
+so $\ell_-r_-=\ell_+r_+=1$. Define the map and its tested entry
+\begin{equation}\label{eq:Jmap}
+ T_*=R(v)r_+\ell_-L(u),\qquad
+ D_\e^*=\ell_+L(v)V^*(v,u)R(u)r_- .
+\end{equation}
+In the current order-zero frames at $\xi$, this test gives one
+on $T_*$. It differs from \eqref{eq:factor} only by eigenvector
+normalizations.
+
+\begin{construction}\label{con:exporder}
+On each tail in \eqref{eq:wtail} let $p,l$ be a unit leading
+column of $H_\e$ and its dual, oriented with $p_1>0$ on the
+left and $l_{n_c}>0$ on the right. For $R_*>R_0$ denote by
+$\mathcal O$ the two intervals $[t_u,-R_*]$ and $[R_*,t_v]$ in
+increasing order. With $D(x)$ from \eqref{eq:tailframe} set
+\begin{equation}\label{eq:wB}
+ \begin{aligned}
+ B_\e={}&\big(l(t_u)D(u)^{-1}r_-\big)
+      \big(\alpha^{1-k}\ell_+ D(v)p(t_v)\big)\\
+ &{}\cdot\exp\left(\int_{\mathcal O}l(Gp-\partial_\tau p)\dd\tau\right).
+ \end{aligned}
+\end{equation}
+
+On $[-R_*,R_*]$ use the full matrix in the frame reduced
+through order $J$, retaining the actual remainder. Subtract
+$\lambda_\e^*\Id$, conjugate by $\diag(D_\alpha,\Id)$ and
+divide by $\alpha$ to obtain the generator for $\eta\partial_t$.
+Write it as $H_s+B(t)$, where $H_s=\diag(0,L_s/\alpha)$
+and $L_s$ is the order-zero lower block at $(c,0,0)$ minus
+$\lambda_c\Id$. Omit the lower block when absent.
+With $P(t,s)=\exp((t-s)H_s/\eta)$ form
+\begin{align}
+ U_0(t)&=P(t,-R_*),\qquad
+ U_{j+1}(t)=\frac1\eta\int_{-R_*}^t P(t,s)B(s)U_j(s)\dd s ,
+ \label{eq:wseries}\\
+ C_{\e,R_*,N}&=(l(R_*)D_+^{-1},0)
+   \left(\sum_{j=0}^N U_j(R_*)\right)
+             \binom{D_-p(-R_*)}{0},
+ \label{eq:wtest}
+\end{align}
+where $D_\pm=D_r^{\rm out}(\pm R_*)$.
+\end{construction}
+
+We estimate the error for exact integrals. Their number grows
+and terms can be large, so fixed floating-point precision can fail.
+
+\begin{theorem}\label{thm:weights}
+Assume Definition~\ref{def:levels} with $k\ge3$ and
+\eqref{eq:unfoldscale}. For sufficiently large $R_0$ and then
+$C_0$, $V^*$ normalized by \eqref{eq:wnorm} satisfies
+\eqref{eq:poly} on all subintervals. For each fixed $K>0$
+there are $R_*>R_0$ and $C_K>0$ such that, with
+$N=\lceil C_K/\eta\rceil$ and $C_\e=C_{\e,R_*,N}$, we have
+\begin{equation}\label{eq:warbitrary}
+ V^*(v,u)=\alpha^{k-1}
+  \big\{B_\e C_\e\big(T_*+O(\eta)\big)+O(\ce^{-K/\eta})\big\}.
+\end{equation}
+Here $|B_\e|$ is bounded above and away from zero, and $C_\e$ is
+polynomially bounded in $1/\e$. All estimates are uniform as
+$(\e,\xi)\to(0,0)$ with $\e>0$, for sections in compact regular
+subintervals on opposite sides of $c$.
+\end{theorem}
+In Section~\ref{app:weights} we use $\chi_\eta$ to absorb
+triangularization costs on short intervals. On the tails the
+second singular value decays exponentially in $\tau/\eta$.
+Thus extending \eqref{eq:wseries} far enough into both tails
+gives the absolute error in \eqref{eq:warbitrary}. To compare
+with a transfer computed without $\chi_\eta$, convert both the
+action and the projection by \eqref{eq:renorm}.
+
+\subsection{Competition between the two effects on exit}
+Since $\e/\eta=\alpha^2$, a projection of size $\exp(-D/\eta)$
+for fixed $D>0$ can offset the growth correction \eqref{eq:wgrowth}
+while exceeding every $\exp(-c/\e)$, $c>0$. Define
+\begin{equation}\label{eq:loss}
+ \mathfrak d_\e=-\eta\log|\alpha^{1-k}D_\e^*|,
+ \qquad -\log 0=+\infty .
+\end{equation}
+
+\begin{corollary}\label{cor:weightloss}
+Under Theorem~\ref{thm:weights}, $\liminf\mathfrak d_\e\ge0$ and
+for each fixed $K>0$ with the corresponding choice of $C_\e$,
+\begin{equation}\label{eq:wcap}
+ \min(\mathfrak d_\e,K)=\min(-\eta\log|C_\e|,K)+O(\eta).
+\end{equation}
+Assume the uniform hypotheses of Theorem~\ref{thm:return}
+with terminal interval $[u_T,v_T]$ and a single crossing
+interval $I_1=[u,v]\subset(a,u_T)$. Allow finite entrance
+order $m$ as in Corollary~\ref{cor:weak}, with $E_i=0$ for $i<m$
+and $|E_m|\ge c_0>0$ at each current parameter, $m$ fixed.
+Let $b_\xi\in(u_T,v_T)$ be the transverse zero after entry,
+$\int_a^{b_\xi}\lambda_\xi(x)\dd x=0$.
+For bounded $\mathfrak d_\e$ the first hit satisfies
+\begin{equation}\label{eq:wexit}
+ x_\ext=b_\xi+
+ \frac{\alpha^2}{\lambda_\xi(b_\xi)}
+      \big(\mathfrak d_\e-\mathcal J_{\e,\xi}\big)+o(\alpha^2).
+\end{equation}
+If $\limsup\mathfrak d_\e<K$, use $\alpha^{k-1}B_\e C_\e T_*$
+in Construction~\ref{con:product} and the full integral of
+$\lambda_\e^*$ from \eqref{eq:wnorm} on $[u,v]$ in
+\eqref{eq:joinroot}. Then \eqref{eq:return}--\eqref{eq:clock}
+hold with errors $O(\e\eta)$ in position and $O(\eta)$ in
+physical time.
+If $\mathfrak d_\e\to\infty$, there is no return through
+$b_\xi+C\alpha^2$ for any fixed $C$ and all sufficiently small $\e$.
+\end{corollary}
+\begin{proof}
+The bound \eqref{eq:poly} gives the lower limit since $\eta\mathcal L=o(1)$.
+Testing \eqref{eq:warbitrary} and using $|B_\e|\asymp1$ gives
+$\max\{|\alpha^{1-k}D_\e^*|,\ce^{-K/\eta}\}
+\asymp\max\{|C_\e|,\ce^{-K/\eta}\}$ by absorption of $O(\eta)|C_\e|$.
+Taking logarithms proves \eqref{eq:wcap}.
+The proof of Corollary~\ref{cor:weak} is uniform at fixed order
+$m$ by the bound on $|E_m|$ and the uniform estimates in
+Lemma~\ref{lem:entrycut}. For bounded loss,
+\[
+ -\e\log |K_\e(b_\xi)|=\alpha^2\mathfrak d_\e+O(\e\mathcal L),
+\]
+since the other factors are bounded above and below apart
+from fixed powers. Now $\e\mathcal L=o(\alpha^2)$. Use
+\eqref{eq:wgrowth} in \eqref{eq:joinroot} with $L_\e=K_\e$ and
+expand at $b_\xi$ to obtain \eqref{eq:wexit}.
+If $\limsup\mathfrak d_\e<K$, then $K-\mathfrak d_\e\ge\kappa>0$
+eventually. In \eqref{eq:warbitrary} the absolute residual
+relative to the tested entry is $O(\ce^{-\kappa/\eta})$.
+Thus the relative error is $O(\eta)$, and
+Theorem~\ref{thm:return}\textup{(3)} gives the finer errors.
+The $o(\alpha^2)$ estimate in \eqref{eq:wgrowth} alone does
+not imply an $O(\e\eta)$ error.
+If $\mathfrak d_\e\to\infty$, \eqref{eq:matchflat} gives
+$\mathcal D_\e/\alpha^2\to\infty$. By Theorem~\ref{thm:return}(2)
+either the solution remains inside through a section a
+fixed distance past $b_\xi$, or the root in \eqref{eq:joinroot}
+satisfies $(p-b_\xi)/\alpha^2\to\infty$ by the bounded terminal
+derivative. This proves the exclusion.
+\end{proof}
+
+\subsection{The scale for fixed data}
+At $\xi=0$ there is a simple choice of scale using finitely many
+Taylor coefficients. Write $E(x,\e,0)=\sum_{m=1}^J\e^m \mathsf E_m(x)$.
+A term of order $\e^m(x-c)^l$ in entry $ij$ contributes size
+$\e^m\alpha^{-q}$ on bounded $t$ intervals, with $q=b_{ij}-l$.
+If some nonzero Taylor coefficient has $q>2m$, take
+\begin{equation}\label{eq:highest}
+ \rho=\min\{m/q:q>0,\ (\mathsf E_m)_{ij}^{(l)}(c)\ne0\},\qquad
+ \alpha=\e^\rho,\qquad \eta=\e/\alpha^2 .
+\end{equation}
+Indeed, $\rho\in[1/k,1/2)$ and \eqref{eq:unfoldscale} holds
+with $\zeta=\rho$. Only orders $m<k/2$ can attain the minimum.
+The limiting polynomial is
+\begin{equation}\label{eq:Fgeneral}
+ F_{\rm lim}=tD_0(c)+U(0,c)+
+ \left[\sum_{m,l:\ m=\rho q}
+             \frac{(\mathsf E_m)_{ij}^{(l)}(c)}{l!}\, t^l\right]_{ij}.
+\end{equation}
+The same tail estimate as in Lemma~\ref{lem:tailaction} gives
+\[
+ \mathcal J_{\e,0}\longrightarrow \mathcal J=
+ \int_\R\left(\mathfrak a(F_{\rm lim}(t))
+          -\max\{td_1(c),td_{n_c}(c)\}\right)\dd t .
+\]
+The matrix $F_{\rm lim}$ alone need not determine the limiting
+loss in \eqref{eq:loss}. In \eqref{eq:flatswitch} the limit $D$
+can even equal $\mathcal J$. Then the $\alpha^2$ term in
+\eqref{eq:wexit} vanishes and the next terms decide the shift.
+
+The complementary case, including $k=2$, is
+\begin{equation}\label{eq:critweight}
+ (\mathsf E_m)_{ij}(x)=O(|x-c|^{(b_{ij}-2m)_+}).
+\end{equation}
+Here $\alpha=h=\sqrt\e$ gives $\eta=1$. The equation on the
+whole scaled line now determines the leading coefficient, and
+the two tails can contribute nonintegral powers of $h$.
+Theorem~\ref{thm:critical} in Appendix~\ref{sec:criticalchain}
+treats Definition~\ref{def:levels} at $\xi=0$ under
+\eqref{eq:critweight}, without a gap assumption on the bounded
+part of the scaled interval. For a single chain closed only by
+a corner of order $\e^m$, Proposition~\ref{prop:critzeros}
+treats $k\ge3$ and $2m\ge k$.
+We now calculate the action and the transfer for $2m<k$.

@@ -1,0 +1,52 @@
+% Separate diagrams, with unrelated scales. The left arrows specify how to
+% integrate the blocks in Lemma 3.6. The curves illustrate the two different
+% scalar equations in Theorem 2.5(2). No trajectory data are used.
+\input{drawing}
+\pdfinfo{/Title (Mixed boundary data, matching and the frozen hit)}
+\begin{document}
+\begin{drawing}{106}
+  \node at (54,98) {(a) Mixed data};
+  \node at (184,98) {(b) Matching point};
+  \node at (306,98) {(c) Frozen hit};
+
+  % The two forward data are inherited at u. The leading datum at v is zero.
+  \node at (10,80) {$u$};
+  \node at (99,80) {$v$};
+  \foreach \x in {10,99} \draw[guide line] (\x,17) -- (\x,73);
+  \draw[solid arrow] (10,57) -- (99,57);
+  \fill[bluepath] (10,57) circle[radius=2.3pt];
+  \node[text=bluepath] at (54,66) {$w^\circ,\ \Pi y^\circ$};
+  \draw[dashed arrow] (99,25) -- (10,25);
+  \fill[rustpath] (99,25) circle[radius=2.3pt];
+  \node[text=rustpath] at (54,35) {$\ell y^\circ$};
+  \node[text=rustpath,right=3pt] at (99,25) {$0$};
+
+  % On [u,v], the corrected growth increases from below zero. The dashed
+  % level represents a loss in the range 0 < D_epsilon <= S^*(h_0).
+  \draw[axis] (141,32) -- (232,32) node[right] {$x$};
+  \draw[guide line] (146,32) -- (146,9) (220,32) -- (220,80);
+  \draw[guide line] (197,32) -- (197,58);
+  \node[below left] at (145,31) {$u$};
+  \node[below] at (197,31) {$p$};
+  \node[below] at (220,31) {$v$};
+  \node[anchor=west,text=bluepath] at (128,80)
+      {$S^*+\varepsilon\log\mathcal C$};
+  \draw[curve] (146,9) .. controls (162,21) and (180,44) .. (197,58)
+      .. controls (205.5,65) and (213,72) .. (220,80);
+  \draw[loss line] (146,58) -- (220,58);
+  \node[left,text=rustpath] at (145,58) {$\mathcal D_\varepsilon$};
+  \draw[open point] (197,58) circle[radius=2.45pt];
+
+  % Only the increasing tail around the hit is drawn. No continuation to
+  % s = 0 is assumed. The frozen hit time is negative for small fixed delta.
+  \draw[axis] (267,22) -- (348,22) node[right] {$s$};
+  \draw[guide line] (322,22) -- (322,54);
+  \node[below] at (322,21) {$\tau_p$};
+  \node[text=bluepath] at (286,79) {$\lVert Y_p(s)\rVert$};
+  \draw[curve] (267,25) .. controls (296,28) and (312,34) .. (322,54)
+      .. controls (326,62) and (328,71) .. (330,82);
+  \draw[loss line] (267,54) -- (344,54);
+  \node[left,text=rustpath] at (266,54) {$\delta$};
+  \draw[open point] (322,54) circle[radius=2.45pt];
+\end{drawing}
+\end{document}

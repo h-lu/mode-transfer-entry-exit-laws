@@ -1,0 +1,187 @@
+\section{Ordered integrals for crossings that move together}\label{sec:merging}
+
+To compute the factors $D_j$ in \eqref{eq:factor} we integrate
+over the ordered times of block changes. This retains growth on
+arbitrarily short intervals between meetings.
+
+\subsection{The loss on a path}
+Suppose a uniformly bounded frame with bounded inverse on
+a fixed interval $I$ gives
+\begin{equation}\label{eq:finiteframe}
+ \e Y'=\big(\diag_i(\lambda_i\Id+J_i)+\e B\big)Y,
+ \qquad J_i\T=-J_i,\qquad \lambda=\max_i\lambda_i .
+\end{equation}
+Fix the block sizes. The real coefficients are continuous,
+uniformly bounded and may vary with $\e$. Include the frame
+derivative in $B$. Write $V$ for the propagator after removing
+growth at the current maximum $\lambda$. To apply
+Theorem~\ref{thm:return}, use this rate for $\lambda_\e^*$
+on $I$ and check the $L^1$ condition of \eqref{eq:phase}.
+
+\begin{construction}\label{con:ordered}
+Let $P_i(t,s)$ be the propagator of
+$Z'=(J_i/\e+B_{ii})Z$. Define
+\[
+ U_i(t,s)=\exp\left(-\e^{-1}\int_s^t(\lambda-\lambda_i)\right)P_i(t,s).
+\]
+For $a_0\le a_1$ in $I$ and $n\ge1$, sum in the $(i_n,i_0)$ block
+of $M_n(a_1,a_0)$ over the sequences $i_0,\dots,i_n$ with consecutive
+indices distinct. Each contributes
+\begin{equation}\label{eq:ordered}
+ \int_{a_0<t_1<\cdots<t_n<a_1}
+ U_{i_n}(a_1,t_n) B_{i_n i_{n-1}}(t_n)
+ \cdots B_{i_1 i_0}(t_1)U_{i_0}(t_1,a_0)
+ \dd t_1\cdots\dd t_n .
+\end{equation}
+Between successive factors $B$ we use $U_{i_j}(t_{j+1},t_j)$.
+Set $M_0=\diag_i U_i(a_1,a_0)$ for no changes.
+Let $R_N=V-\sum_{n=0}^N M_n$ for any integer $N\ge0$.
+\end{construction}
+
+Successive variation of constants gives $V=\sum_{n\ge0}M_n$
+on all subintervals. Skew symmetry implies
+$\norm{P_i(t,s)}\le\exp(C(t-s))$, so the simplex volumes give
+absolute convergence. For a single change from $i$ to $j$ at $x$
+on $[s,t]$, the loss in the exponent, before division by $\e$, is
+\begin{equation}\label{eq:onejump}
+ \int_s^x(\lambda-\lambda_i)+\int_x^t(\lambda-\lambda_j).
+\end{equation}
+The integral for an excursion from the leader and back can
+exceed $w^2$, where $w$ in \eqref{eq:gapwidth} measures the
+width available for a single change.
+
+\subsection{Bounds in terms of the actual gaps}
+With boundedly many changes of leader we can allow arbitrary
+orders of vanishing, even for excursions through several lower
+modes.
+\begin{proposition}\label{prop:width}
+Suppose \eqref{eq:finiteframe} has at least two blocks. Partition
+$I$ into a uniformly bounded number of nondegenerate closed
+intervals $J$ with disjoint interiors, each with a fixed leader
+$j$. On $J$ let $\lambda_j=\lambda$, $g=\min_{i\ne j}(\lambda-\lambda_i)$,
+$A(s,t)=\int_s^t g$, and set
+\begin{equation}\label{eq:gapwidth}
+ \begin{aligned}
+ w_J&=\max\{t-s:s\le t,\ s,t\in J,\ A(s,t)\le\e\},\\
+ b_J&=\int_{\substack{s,t\in J\\s<t}}\ce^{-A(s,t)/\e}\dd s\dd t,
+ \qquad w=\max_J w_J,\quad B_*=\max_J b_J .
+ \end{aligned}
+\end{equation}
+Write $a_{2p}=B_*^p$, $a_{2p+1}=wB_*^p$ for $p\ge0$.
+Then $w^2/(2\ce)\le B_*\le C w$. On every subinterval,
+\[
+ \norm{M_n}\le C^{n+1}a_n,\qquad
+ \norm{R_N}\le C^{N+2}a_{N+1}
+\]
+for all $n,N\ge0$, the second bound when $w$ is sufficiently
+small. The first bound holds for the sum with norms inside the
+integrals. For a single interval and any given nonnegative
+continuous $g$, these orders are attained in the supremum over
+subintervals, up to constants for each fixed $n,N$. In particular
+$w\to0$ is necessary and sufficient for $\norm{M_1}=o(1)$
+uniformly over subintervals and all such two-block examples
+with that gap and uniformly bounded coupling.
+\end{proposition}
+The proof in Section~\ref{app:excursions} assigns $w$ to each
+unpaired change and $B_*$ to a departure from the leader
+followed by a return. For the lower bounds it counts disjoint
+excursions with the same $g$.
+
+If the number of changes of leader is unbounded, $w$ alone
+need not control $M_1$. For rates $0,\ce^{-1/\e^2}\sin(x/\e)$
+on $[0,1]$, with both couplings one and no diagonal corrections,
+each interval with fixed leader has length at most $\pi\e$.
+Yet both one-jump integrands tend uniformly to one since the
+loss divided by $\e$ tends to zero on every path.
+
+There is a criterion that does not count the meetings. For
+\eqref{eq:finiteframe} with at least two blocks and continuous
+bounded rates put
+$g_i=\lambda-\lambda_i$ and
+\[
+ W=\max_{i\ne j}\max\left\{t-s:s\le t,\ s,t\in I,\
+                   \int_s^t (g_i+g_j)\le\e\right\} .
+\]
+Then on all subintervals and for every $n\ge0$,
+\begin{equation}\label{eq:unboundedcount}
+ \norm{M_n}\le
+ \frac{C^{n+1}W^{\lceil n/2\rceil}}{\lfloor n/2\rfloor!}.
+\end{equation}
+For prescribed rates, $W\to0$ is equivalent to $V-M_0=o(1)$
+uniformly on subintervals and over all couplings and rotations
+with a common positive bound. The powers in \eqref{eq:unboundedcount}
+are optimal given only $W$.
+
+Indeed, with one change from $i$ to $j$ at $x\in[s,t]$ put
+$F(x)=\int_s^x g_i+\int_x^t g_j$. For $x<y$ with both
+$F(x),F(y)\le z\e$, we have $\int_x^y(g_i+g_j)\le 2z\e$,
+and hence $y-x\le(1+2z)W$ by subdivision.
+Integration against $\ce^{-z}\dd z$ gives
+$\int_s^t\ce^{-F(x)/\e}\dd x\le3W$. With even jump times fixed,
+each odd jump has fixed neighbors, counting $s,t$. Hence the
+odd integrals of the loss factors separate, and the remaining
+simplex gives \eqref{eq:unboundedcount}. For necessity take zero
+rotations and only one constant coupling between blocks realizing
+$W$. With unit coupling the corresponding block of $M_1$ has
+norm at least $W/\ce$ on the maximizing interval and all higher
+terms vanish. Scaling the coupling gives any positive bound.
+For sharpness take rates $0,-\e/W$ on $[0,1]$ with
+$\e\le W\le1/2$ and both scalar couplings one. In
+\eqref{eq:gapwidth} we have $w=W$, $B_*\asymp W$, so the
+lower bounds of Proposition~\ref{prop:width} apply.
+
+\subsection{A sharp expansion under a finite-order condition}
+For explicit scales in Proposition~\ref{prop:width}, assume
+a common $C^{r+1}$ bound on the $\lambda_i$ for some fixed
+integer $r\ge1$, with $c>0$ such that
+\begin{equation}\label{eq:type}
+ \max_{0\le k\le r}|(\lambda_i-\lambda_j)^{(k)}(x)|\ge c
+ \qquad (x\in I,\ i\ne j).
+\end{equation}
+This allows several zeros of a gap to coalesce. We set
+$H=\e^{1/(r+1)}$ and
+$L_r=\mathcal L$ for $r=1$, $L_r=1$ for $r>1$.
+
+\begin{theorem}\label{thm:ordered}
+For \eqref{eq:finiteframe} under \eqref{eq:type}, uniformly
+on all subintervals for $n,N\ge0$ and sufficiently small $\e$,
+\begin{align}
+ V&=\sum_{n=0}^N M_n+R_N,\notag\\
+ \norm{M_n}&\le C^{n+1}H^n L_r^{\lfloor n/2\rfloor},\qquad
+ \norm{R_N}\le 2C^{N+2}H^{N+1}L_r^{\lfloor (N+1)/2\rfloor}.
+ \label{eq:orderederror}
+\end{align}
+The bound for $M_n$ holds also for the sum of the integrals of
+the norms. For every $r$ there is a two-dimensional example in
+which, for each fixed $n$, the order for $M_n$ is attained up to a
+positive constant. The remainder has the same sharpness for each
+fixed $N$.
+\end{theorem}
+Section~\ref{app:finiteorder} proves $w=O(H)$ and $B_*=O(H^2 L_r)$.
+For $r=1$ the logarithm comes from excursions of length up to
+$\e/|x|$ starting at $h<|x|<1$ in a linear gap $|x|$.
+
+For smooth compact families \eqref{eq:frame}--\eqref{eq:sylvester}
+first allow separation of any lower group at uniformly positive
+spectral distance in $\mathbb C$ with $\Re\mu\le\lambda-g$
+for fixed $g>0$. Apply \eqref{eq:metric} there after subtracting
+a smooth rate between $\lambda-g/2$ and $\lambda$, using a finite
+cover as in \eqref{eq:subexpo}. Together with \eqref{eq:orderederror}
+this gives \eqref{eq:poly} with $M=0$. Thus an $O(\e^{m+1})$
+residual costs $O(\e^m)$ in $V$ by \eqref{eq:duhamel} for $m\ge1$.
+
+To estimate \eqref{eq:factor}, transform both the input and the
+test row at the endpoints. If the projected sum through order $N$
+is $D^{[N]}$ with error at most $E$, then
+\begin{equation}\label{eq:bracket}
+ (|D^{[N]}|-E)_+\le |D_j|\le |D^{[N]}|+E .
+\end{equation}
+Under Theorem~\ref{thm:return}(3), if $\rho=E/|D^{[N]}|=o(1)$,
+using $D^{[N]}$ costs $O(\e\rho)$ in position and $O(\rho)$ in time.
+At a fixed semisimple meeting suppose the retained block is scalar
+and separated in real part from the lower spectrum. Assume the
+compressed derivative has simple real extreme slopes with all other
+real parts strictly between them. Its middle block may be defective.
+By Proposition~\ref{prop:S}, a first nonzero coefficient in
+\eqref{eq:pair} gives \eqref{eq:product}. If all coefficients vanish,
+the normalized transfer is $O(\e^N)$ for every $N$.

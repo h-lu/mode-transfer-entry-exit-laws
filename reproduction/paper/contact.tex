@@ -1,0 +1,299 @@
+\section{First contact at a multiple zero of the integrated rate}\label{sec:contact}
+
+Formula~\eqref{eq:shift} divides by $\lambda(b)$. When
+$\lambda(b)=0$, the transmitted amplitude may decide existence.
+For a linear continuation $Y$ we test for first contact, including
+tangency, by studying $\e\log(\norm{Y}/\delta)$ in a local
+coordinate. The polynomial estimate \eqref{eq:logit} requires
+the exact partition by derivative zeros and exact data at both
+ends of the cell containing the first hit.
+
+\subsection{The height transmitted to a regular interval}
+Here and in Section~\ref{sec:feedback} take $[u,v]$ regular
+and terminal with no additional evolving slow variable.
+Let $u<b<v$, $S'=\lambda$ there and $S<0$ on $[u,b)$, allowing
+earlier crossings in $S(u)$. We now use $n\ge2$ for the multiplicity
+of the zero of $S$ at $b$, independently of the fast dimension.
+In place of the terminal conditions in \eqref{eq:delay} assume
+\begin{equation}\label{eq:contact}
+ S(b)=\cdots=S^{(n-1)}(b)=0,\qquad
+ \alpha=S^{(n)}(b)/n!,\qquad (-1)^n \alpha<0 .
+\end{equation}
+Locally write $x=X(t)$ with
+\[
+ t=(x-b)\left(\frac{S(x)}{\alpha(x-b)^n}\right)^{1/n},\quad
+ X(0)=b,\quad X'(0)=1,\quad S(X(t))=\alpha t^n .
+\]
+Taylor's formula extends the quotient smoothly by one at $b$.
+Thus $X$ is smooth and increasing on a short interval.
+
+Suppose there has been no return through $u$ and continue by
+\eqref{eq:linear}, $Y(u)=y(u)$. With $r,\ell$ as in
+Definition~\ref{def:regular}, put
+\begin{equation}\label{eq:contactin}
+ Z=\ce^{-S/\e}Y,\quad D=\ell(v)Z(v),\qquad
+ \e\log^+\norm{Z(u)}=o(1),\quad \e\log|D|=o(1).
+\end{equation}
+This allows subexponential size at $u$ but excludes exponential
+loss at $v$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+$n$ & Multiplicity of the zero of $S$ at $b$ & \eqref{eq:contact}\\
+$D$ & Signed projection $\ell(v)Z(v)$ at the terminal cut & \eqref{eq:contactin}\\
+$d_\e$ & Height $\norm{Y(b)}/\delta$ of the linear continuation & \eqref{eq:height}
+\end{tabular}
+\end{center}
+Under the hypotheses of Theorem~\ref{thm:return}
+up to $u$ with $S<0$ on $(a,u]$ and finite entrance order as
+in Corollary~\ref{cor:weak}, both bounds in \eqref{eq:contactin} follow if
+$\e\log|K_\e(u)|=o(1)$. Indeed, the proof of the first line
+of \eqref{eq:matchflat} needs only these upstream hypotheses
+and gives
+\begin{equation}\label{eq:incomingheight}
+ Z(u)=\ce^{(S^*(u)-S(u))/\e}K_\e(u)\big(r(u)+O(\e)\big).
+\end{equation}
+Apply \eqref{eq:gapped} from $u$ to $v$. We retain the actual
+height at $b$ since a small relative error can change the number
+of contacts.
+
+\begin{lemma}\label{lem:height}
+Under \eqref{eq:contact} and \eqref{eq:contactin}, on any fixed
+smaller closed interval about $b$ in $(u,v)$ write
+\begin{equation}\label{eq:height}
+ M(X(t))=\norm{Y(X(t))}=\delta d_\e R_\e(t)\ce^{\alpha t^n/\e},
+ \qquad d_\e=\norm{Y(b)}/\delta,\quad R_\e(0)=1 .
+\end{equation}
+Write $\mathfrak c=\ell A_1r-\ell r'$ for the transport rate
+$c$ in \eqref{eq:regular}, reserving $c$ below for a nonlinear
+coefficient. Then
+\begin{align}
+ d_\e&=\frac{|D|}{\delta}\exp\left(-\int_b^v \mathfrak c\right)(1+O(\e)),
+ \qquad R_\e(t)=\exp\left(\int_b^{X(t)} \mathfrak c\right)+O(\e),\notag\\
+ r_\e(x)&=Y(x)/M(x)=(\sgn D)r(x)+O(\e).\label{eq:unitline}
+\end{align}
+The errors in $R_\e,r_\e$ hold in every fixed $C^j$ norm.
+On the same smaller intervals define the dual row by
+\begin{equation}\label{eq:heightrow}
+ \ell_\e(x)=\frac{\ell(v)V_\e(v,x)}
+                   {\ell(v)V_\e(v,x) r_\e(x)}
+            =(\sgn D)\ell(x)+O(\e)
+            \quad\text{in } C^j .
+\end{equation}
+If instead $|D|\le\ce^{-c/\e}$ for some fixed $c>0$, retaining
+the upper bound at $u$, there is no return through a sufficiently
+short fixed neighborhood of $b$.
+\end{lemma}
+\begin{proof}
+We compare the incoming solution with the propagation of the
+leading vector, using the column and row
+\begin{equation}\label{eq:heightpair}
+ F(x)=V_\e(x,u)r(u),\qquad L(x)=\ell(v)V_\e(v,x).
+\end{equation}
+By composition in \eqref{eq:phase}, $L(x)F(x)=\ell(v)V_\e(v,u)r(u)$
+is constant. It is bounded away from zero by \eqref{eq:gapped}.
+On smaller intervals $F$ and $L$ have the leading terms from
+\eqref{eq:regular} with $O(\e)$ errors in $C^j$.
+Indeed \eqref{eq:frame}--\eqref{eq:sylvester} separate the two
+blocks through order $j+2$. The slow scalar propagator has
+smooth coefficients after normalization and the complementary
+terms from the ends decay exponentially. The remainder in the
+propagator is $O(\e^{j+2})$ by \eqref{eq:duhamel}. Differentiating
+the equations for the error costs at most one power per derivative,
+using the differentiated bounds for the matrix remainder.
+
+The exterior square estimate in Lemma~\ref{lem:ends} gives
+$\norm{Z(x)\wedge F(x)}\le C\ce^{-c_0/\e}\norm{Z(u)}$ away from $u$.
+Since $L(x)Z(x)=D$, contraction with $L(x)$ gives, for some $c_2>0$,
+\begin{equation}\label{eq:heightdecomp}
+ Z(x)=D F(x)/(L(x)F(x))+O(\ce^{-c_2/\e}) .
+\end{equation}
+The difference solves the normalized linear equation, so fixed
+derivatives only cost powers of $\e^{-1}$. Division by $|D|$
+is harmless under \eqref{eq:contactin}. Taking norms, ratios and
+unit vectors proves the assertions. With the exponential upper
+bound on $|D|$ the same decomposition gives exponential smallness
+of $Y$ near $b$, by shortening the interval. Before that interval
+use $S<0$ and bounded normalized propagation.
+\end{proof}
+
+In particular, \eqref{eq:incomingheight} and \eqref{eq:gapped} give
+\begin{equation}\label{eq:joinedheight}
+ d_\e=\frac{|K_\e(u)|}{\delta}
+   \exp\left(\frac{S^*(u)-S(u)}{\e}
+                    +\int_u^b\mathfrak c(x)\dd x\right)(1+O(\e)).
+\end{equation}
+
+\subsection{First contact and its accuracy}
+To convert the height to a first hit choose $T_0>0$ small and
+fixed. On $[-T_0,T_0]$ put
+\begin{equation}\label{eq:heightfunction}
+ H=\log d_\e,\qquad g(t)=\log R_\e(t),\qquad
+ f(t)=\alpha t^n+\e(H+g(t)).
+\end{equation}
+Thus $f(t)=\e\log(M(X(t))/\delta)$, $\e H=o(1)$ and $g(0)=0$.
+Exponential smallness through $X(-T_0)$ identifies first contact
+with the first zero of $f$.
+Varying $H$ on the same ray keeps each stationary point $s$
+fixed. The logarithmic height for tangency there is
+$H_s=-\alpha s^n/\e-g(s)$.
+
+\begin{theorem}\label{thm:contact}
+Under the hypotheses of Lemma~\ref{lem:height} with
+\eqref{eq:contactin}, the following conclusions hold for small $\e$.
+
+\textup{(1)} An odd $n$ always gives a return near $b$. For even $n$ there
+is a return through $X(T_0)$ exactly when
+\begin{equation}\label{eq:heightthreshold}
+ H\ge H_*=-\max_{|t|\le T_0}\{\alpha t^n/\e+g(t)\}.
+\end{equation}
+There are at most $n$ zeros of $f$ in $[-T_0,T_0]$, counted with
+multiplicities. Partition $[-T_0,T_0]$ at all zeros of
+$f^{(j)}$, $1\le j<n$. When contact occurs, $t_\ext$ lies in
+the first cell $[l,r]$ with $f(l)f(r)\le0$. If $l<t_\ext<r$,
+the exact cell and the values of $f^{(j)}$ at both ends,
+$0\le j<n$, determine a polynomial of degree at most $n$ with a
+root $\hat t$ satisfying
+\begin{equation}\label{eq:logit}
+ |\hat t-t_\ext|\le C\e\min(t_\ext-l,r-t_\ext).
+\end{equation}
+This error holds with no lower bound on the interval length,
+endpoint values in modulus, or derivative at the root.
+
+\textup{(2)} Use the coefficients and scale
+\[
+ c_0=H,\quad c_j=g^{(j)}(0)/j!\ (1\le j<n),\quad
+ R=\max_{0\le j<n}(\e |c_j|)^{1/(n-j)}.
+\]
+If $R=0$ the sole real zero of $f$ is zero.
+Otherwise all its real zeros satisfy $|t|\le C R$, and on
+every bounded $z$ interval
+\begin{equation}\label{eq:jet}
+ \frac{f(Rz)}{R^n}=P(z)+O(\e),\qquad
+ P(z)=\alpha z^n+\sum_{j=0}^{n-1}\e c_j R^{j-n}z^j
+ \quad\text{in }C^n .
+\end{equation}
+A simple real root of $P$ with derivative bounded away from zero
+gives a unique nearby contact to accuracy $O(\e R)$ in $t$.
+For each real zero $t$ of $f$, $z=t/R$ lies in a band
+$|P(z)|\le C\e$. Each such band has length $O(\e^{1/n})$.
+
+\textup{(3)} Put $\zeta=\e^{1/(n-1)}$. Suppose first that
+$|H|/\zeta\to\infty$. For even $n$ and $H<0$ there is no local exit.
+For odd $n$, or even $n$ and $H>0$, let $t_0$ be the least real
+root of $\alpha t_0^n=-\e H$. Then
+\begin{equation}\label{eq:contactroot}
+ t_\ext=t_0\left(1+\frac{g(t_0)}{nH}
+                      +O((t_0/H)^2)\right).
+\end{equation}
+In the regime $H=O(\zeta)$ all real zeros of $f$ satisfy
+$t=O(\zeta)$. Uniformly for bounded $z$,
+\[
+ \frac{f(\zeta z)}{\e\zeta}
+      = \alpha z^n+\mathfrak c(b)z+H/\zeta+O(\zeta),
+\]
+where $\mathfrak c(b)$ is the transport rate in Lemma~\ref{lem:height}.
+For even $n$, $H_*/\zeta=-\max_{\R}(\alpha z^n+\mathfrak c(b)z)+O(\zeta)$.
+
+The exit location is $X(t_\ext)$ and the direction is
+$r_\e(X(t_\ext))$. With $\e T'=k(x,\e)>0$ for the physical clock,
+add $\e^{-1}\int_u^{X(t_\ext)}k(x,\e)\dd x$ to the time at $u$.
+For smooth bounded positive speed and reciprocal speed, errors
+in $t$ give errors of the same order in position and of that
+order divided by $\e$ in time.
+\end{theorem}
+\begin{proof}
+\step{(1)}
+We have $f(-T_0)<0$, $f(T_0)$ of the sign of $\alpha$ and
+$f^{(n)}=n!\alpha+O(\e)$. Rolle's theorem, including repeated zeros,
+gives the count and the monotone partition. The partition points
+can be found recursively by starting with the strictly monotone
+$f^{(n-1)}$. For even $n$ the maximum test gives
+\eqref{eq:heightthreshold}, with equality giving a tangency.
+
+On one cell define polynomials $p_n=n!\alpha$ and, successively for
+$j=n-1,\ldots,1$,
+\[
+ p_j(t)=f^{(j)}(a_j)+\int_{a_j}^t p_{j+1}(s)\dd s,
+ \qquad a_j\in\{l,r\}\ \text{minimizes } |f^{(j)}(a_j)|.
+\]
+Each $f^{(j)}$, $1\le j<n$, has constant sign and monotone
+modulus on the cell. Thus the exact increment from $a_j$ and
+the initial value have the same weak sign. Induction gives
+$|p_j-f^{(j)}|\le C\e |f^{(j)}|$ with the same $C$ as for
+$p_n$. Hence $w=|p_1|$ is a monotone polynomial, positive
+in the interior. Determine
+$\hat t$ from
+\[
+ \frac{\int_l^{\hat t}w}{\int_l^r w}
+       =\frac{-f(l)}{f(r)-f(l)} .
+\]
+For the exact root the same equation holds with $|f'|$.
+Consequently the values at these points of
+$\Phi(t)=\log(\int_l^t w/\int_t^r w)$ differ by $O(\e)$, by the two
+relative integral estimates on either side of $t_\ext$.
+If $w$ is increasing, $\int_l^t w\le (t-l)w(t)$, and on the
+right half $w(r)\le C_n w(t)$. The latter follows by equivalence
+of the supremum norms of polynomials of degree at most $n-1$ on
+$[0,1]$ and $[0,1/2]$ after rescaling. The decreasing case follows
+by reflection. Thus
+\[
+ \Phi'(t)=w(t)\left(\frac1{\int_l^t w}+\frac1{\int_t^r w}\right)
+       \ge c_n\left(\frac1{t-l}+\frac1{r-t}\right).
+\]
+Integration bounds the change of each logarithmic distance by
+$O(\e)$ and proves \eqref{eq:logit}.
+
+\step{(2)}
+Taylor's formula gives a remainder $O(\e |t|^n)$ and derivative
+bounds through order $n$. If $R=0$, $f=t^n(\alpha+O(\e))$.
+For $|t|\ge C R>0$, the sum of the lower powers divided by $|t|^n$
+is bounded by $\sum_{j<n}C^{j-n}$, proving localization for $C$
+large. Scaling the Taylor formula gives \eqref{eq:jet}. Its
+coefficients are bounded, so a uniform derivative lower bound
+at a simple zero persists on a fixed small interval. The mean
+value theorem gives the claimed error. On $[z,z+d]$ where
+$|P|\le C\e$, the $n$th forward difference satisfies
+$|\Delta_{d/n}^n P(z)|=n!|\alpha|(d/n)^n\le 2^n C\e$,
+giving the length bound.
+
+\step{(3)}
+For large $|H|/\zeta$, scale by $s=(\e|H|/|\alpha|)^{1/n}$.
+Then $s/|H|=o(1)$, and on bounded intervals the equation divided
+by $\e|H|$ is $\sgn(\alpha)z^n+\sgn H+O(s/|H|)=0$ in $C^1$.
+All roots are on this scale by (2), since the other powers in
+$R$ are $O(\zeta)$. The limiting real roots, when present, are
+simple. Inserting $t=t_0(1+O(s/|H|))$ back in the equation and
+using $g'=O(1)$ gives \eqref{eq:contactroot}. For $H=O(\zeta)$
+use (2) and $g'(0)=\mathfrak c(b)+O(\e)$. In the even case the maximizing
+argument in \eqref{eq:heightthreshold} has modulus $O(\zeta)$
+by $g(t)=O(|t|)$, so taking maxima gives the last estimate.
+The physical formulas follow from \eqref{eq:height} and integration.
+\end{proof}
+
+For example, if $d_\e\sim C\e^\beta$ with $C>0$, $\beta\ne0$,
+the displacement, when present, has modulus asymptotic to
+$(|\beta|\e\mathcal L/|\alpha|)^{1/n}$. For odd $n$, $\beta>0$
+delays the exit and $\beta<0$ advances it. For even $n$ only
+$\beta<0$ gives a local hit, on the incoming side. A change
+$\Delta S$ of the accumulated rate up to $u$ adds $\Delta S/\e$
+to $H$ at fixed normalized amplitude. In particular the real
+rate integral in \eqref{eq:signedaction} contributes through
+$S^*(u)-S(u)$ in \eqref{eq:joinedheight}.
+
+If a continuous approximation satisfies
+$\norm{\tilde f-f}_\infty\le E$, the
+first point with $\tilde f\ge-E$ and the first with $\tilde f\ge E$
+bracket the true contact, with a missing point read as $+\infty$.
+A uniform absolute error alone admits displacements of order
+$E^{1/n}$, as for $\alpha t^n$ shifted by a constant of size $E$.
+At an even contact opposite shifts give different existence tests.
+For an example with the prescribed fixed entrance, take the scalar
+equation on $[-1,v]$ with $b=0$ and accumulated rate
+$S(x)=\alpha x^n(x+1)$ for even $n$ and $\alpha<0$. In the matrix of
+\eqref{eq:linear} use $S'(x)\pm \e\ce^{-1/\e}\chi(x)$, with
+$\chi\ge0$ smooth of integral one supported in $(-1,-1/2)$.
+Starting at $\delta$, the two equations have identical Taylor
+coefficients in $\e$ to all orders. Their logarithmic heights are
+$\pm\ce^{-1/\e}$, so only the plus sign gives a return near zero.
+
+

@@ -1,0 +1,251 @@
+Independent-from-source-tree rebuild, 2026-12-26 UTC
+Author-side run. Directory names normalized. See VALIDATION.md.
+
+---- checks ----
+PASS 63 regular archive members, CRC, manifest, metadata, text, scoped local links d6f7da94736a276126ca08e1d7499a9192349affbe0119a9d979d47823e7943e
+PASS verify0 sha256sum -c SHA256SUMS 0.00 seconds
+PASS paper make paper 2.39 seconds
+PASS verify1 make verify check 1.26 seconds
+PASS repack make bundle 1.34 seconds
+PASS replay make replay 61.55 seconds
+PASS regenerated contents, manifest and compressed archive match supplied bytes
+PDF 0fd64b223e995ad6a6c33c909c705b4b1a99e3921dccbce4bf5a446bfb9894b4
+ZIP d6f7da94736a276126ca08e1d7499a9192349affbe0119a9d979d47823e7943e
+Manifest 33ab625b01a4e72cbdbe06ca27406beb0fb93746001097b382288714c2953313
+PASS .fls no other project inputs in either build and both .aux files reproduced
+page bounding boxes first-return.pdf 95 minimum word margin 81.665 pt
+page bounding boxes interference.pdf 1 minimum word margin 8.029 pt
+page bounding boxes oscillation.pdf 1 minimum word margin 3.194 pt
+page bounding boxes delay.pdf 1 minimum word margin 2.584 pt
+PASS final02
+
+---- verify0 ----
+Makefile: OK
+README.md: OK
+paper/abstract.tex: OK
+paper/airy.tex: OK
+paper/contact.tex: OK
+paper/contour.tex: OK
+paper/critical.tex: OK
+paper/disclosure.tex: OK
+paper/feedback.tex: OK
+paper/figures/delay.pdf: OK
+paper/figures/interference.pdf: OK
+paper/figures/oscillation.pdf: OK
+paper/finite.tex: OK
+paper/first-return.pdf: OK
+paper/first-return.tex: OK
+paper/frequency.tex: OK
+paper/graph.tex: OK
+paper/groups.tex: OK
+paper/introduction.tex: OK
+paper/join-contact.tex: OK
+paper/matching.tex: OK
+paper/merger.tex: OK
+paper/ordered.tex: OK
+paper/pair.tex: OK
+paper/references.tex: OK
+paper/rotation.tex: OK
+paper/scope.tex: OK
+paper/semisimple.tex: OK
+paper/signed.tex: OK
+paper/threshold.tex: OK
+paper/transfer.tex: OK
+paper/windows.tex: OK
+records/ACCEPTANCE.md: OK
+records/LITERATURE.md: OK
+records/RESULTS.csv: OK
+records/RESULTS.md: OK
+records/VERIFICATION.md: OK
+replication/README.md: OK
+replication/bounds.py: OK
+replication/clock.py: OK
+replication/common.py: OK
+replication/contacts.py: OK
+replication/data/bounds.json: OK
+replication/data/bounds_refined.json: OK
+replication/data/clock.json: OK
+replication/data/clock_refined.json: OK
+replication/data/contact_frozen.csv: OK
+replication/data/contact_prefactor.csv: OK
+replication/data/contact_profiles.csv: OK
+replication/data/contact_vector.csv: OK
+replication/data/merging_zeros.csv: OK
+replication/data/signed_actions.csv: OK
+replication/data/signed_oscillations.csv: OK
+replication/figures.py: OK
+replication/merger.py: OK
+replication/prefactors.py: OK
+replication/signed.py: OK
+requirements.txt: OK
+scripts/check.py: OK
+scripts/check_recurrences.py: OK
+scripts/package.py: OK
+scripts/replay.py: OK
+
+---- paper ----
+mkdir -p build/tmp build/mplconfig
+cd paper && latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=../build first-return.tex > ../build/latexmk-output.txt 2>&1 || { tail -70 ../build/latexmk-output.txt; exit 1; }
+cp build/first-return.pdf paper/first-return.pdf
+
+---- verify1 ----
+sha256sum --check --quiet SHA256SUMS
+mkdir -p build/tmp build/mplconfig
+python3 scripts/check_recurrences.py
+Exact short-step checks passed for 12 linear tests and the vector cubic recurrence.
+python3 scripts/check.py
+Exact records agree on both grids, including the six narrow frequency tests.
+Five merger roots. For 197 oscillatory tests the largest absolute error divided by eta is 0.489462720.
+Eight vector contacts, two plotted profiles and the frozen-branch comparison passed.
+270 unique labels, 13 cited references, 57 numbered statements, 144 abstract words. The 78-row concordance has no missing targets.
+TeX warnings and overflows absent. Underfull box count: 1
+All 71 distinct concordance targets found on the stated printed pages.
+Word bounds, XML text extraction and selected mathematical characters passed.
+PDF passed with 95 A4 pages, 43 embedded font entries, 434 destinations, 758 internal and 20 external links and three vector figures.
+
+---- repack ----
+mkdir -p build/tmp build/mplconfig
+python3 scripts/check_recurrences.py
+Exact short-step checks passed for 12 linear tests and the vector cubic recurrence.
+python3 scripts/check.py
+Exact records agree on both grids, including the six narrow frequency tests.
+Five merger roots. For 197 oscillatory tests the largest absolute error divided by eta is 0.489462720.
+Eight vector contacts, two plotted profiles and the frozen-branch comparison passed.
+270 unique labels, 13 cited references, 57 numbered statements, 144 abstract words. The 78-row concordance has no missing targets.
+TeX warnings and overflows absent. Underfull box count: 1
+All 71 distinct concordance targets found on the stated printed pages.
+Word bounds, XML text extraction and selected mathematical characters passed.
+PDF passed with 95 A4 pages, 43 embedded font entries, 434 destinations, 758 internal and 20 external links and three vector figures.
+sha256sum --check --quiet SHA256SUMS
+python3 scripts/package.py
+Archive checked, 63 members. SHA-256 d6f7da94736a276126ca08e1d7499a9192349affbe0119a9d979d47823e7943e
+
+---- replay ----
+mkdir -p build/tmp build/mplconfig
+sha256sum --check --quiet SHA256SUMS
+python3 scripts/replay.py
+Rebuilding without 15 generated files in replay-isolated
+make[1]: Entering directory 'first-return/build/replay-isolated'
+mkdir -p build/tmp build/mplconfig
+python3 replication/bounds.py
+{'case': 'negative-3', 'eps': '1/80', 'lower': '.6519440312', 'upper': '.6519440313', 'steps': 341, 'time_lower': '3314930039/15625000', 'time_upper': '26519440313/125000000', 'last_sign': -1, 'exit_step_error_below': '1e-32'}
+{'case': 'negative-4', 'eps': '1/80', 'lower': '.6358731511', 'upper': '.6358731512', 'steps': 339, 'time_lower': '26358731511/125000000', 'time_upper': '3294841439/15625000', 'last_sign': -1, 'exit_step_error_below': '1e-32'}
+{'case': 'negative-5', 'eps': '1/80', 'lower': '.5988402016', 'upper': '.5988402017', 'steps': 334, 'time_lower': '812137563/3906250', 'time_upper': '25988402017/125000000', 'last_sign': -1, 'exit_step_error_below': '1e-32'}
+{'case': 'negative-5', 'eps': '1/64', 'lower': '.5988904605', 'upper': '.5988904606', 'steps': 334, 'time_lower': '5197780921/31250000', 'time_upper': '12994452303/78125000', 'last_sign': 1, 'exit_step_error_below': '1e-32'}
+{'case': 'complex-3/2', 'eps': '1/64', 'lower': '2.6986730540', 'upper': '2.6986730541', 'steps': 731, 'time_lower': '2849336527/7812500', 'time_upper': '56986730541/156250000', 'last_sign': None, 'exit_step_error_below': '1e-32'}
+{'case': 'complex-9/4', 'eps': '1/64', 'lower': '3.0272413391', 'upper': '3.0272413392', 'steps': 773, 'time_lower': '60272413391/156250000', 'time_upper': '3767025837/9765625', 'last_sign': None, 'exit_step_error_below': '1e-32'}
+{'case': 'rotation-18', 'eps': '1/40', 'lower': '-0.4253197182', 'upper': '-0.4253197181', 'steps': 206, 'time_lower': '7873401409/125000000', 'time_upper': '15746802819/250000000', 'last_sign': 1, 'exit_step_error_below': '1e-32'}
+{'case': 'triple', 'eps': '1/128', 'endpoint_checks': [{'d': '.0932737814', 'sign': -1, 'steps': 339, 'error_below': '1e-22', 'lower_times_1e15': -63690, 'upper_times_1e15': -63689}, {'d': '.0932737815', 'sign': 1, 'steps': 339, 'error_below': '1e-22', 'lower_times_1e15': 55416, 'upper_times_1e15': 55417}]}
+{'epsilon': '0.0416416249505671324657747277204661272480', 'nu0': '2.0778239982616605442733281086936524655384', 'displacement': '1e-36', 'sample_bounds': [{'t': '-0.3060526353', 'steps': 896, 'lower': '1', 'upper': '2', 'norm_lower_times_1e15': 1000000000147660, 'norm_upper_times_1e15': 1000000000147661}, {'t': '-0.3060526352', 'steps': 896, 'lower': '0', 'upper': '1', 'norm_lower_times_1e15': 999999999821021, 'norm_upper_times_1e15': 999999999821022}, {'t': '0', 'steps': 896, 'lower': '0', 'upper': '1/1000', 'norm_lower_times_1e15': 375222274271, 'norm_upper_times_1e15': 375222274272}, {'t': '0.3062431213', 'steps': 896, 'lower': '0', 'upper': '1', 'norm_lower_times_1e15': 999999999824662, 'norm_upper_times_1e15': 999999999824663}, {'t': '0.3062431214', 'steps': 896, 'lower': '1', 'upper': '2', 'norm_lower_times_1e15': 1000000000151302, 'norm_upper_times_1e15': 1000000000151303}, {'t': '1', 'steps': 896, 'lower': '3', 'upper': '4', 'norm_lower_times_1e15': 3266084163476404, 'norm_upper_times_1e15': 3266084163476405}], 'hit': {'case': 't=1', 'eps': '0.0416416249505671324657747277204661272480', 'lower': '3.9876602074', 'upper': '3.9876602075', 'steps': 896, 'time_lower': '436728762962500000000000000000000000000/2602601559410445779110920482529132953', 'time_upper': '436728762968750000000000000000000000000/2602601559410445779110920482529132953', 'last_sign': None, 'exit_step_error_below': '1e-32'}, 'error_below': '1e-32'}
+{'epsilon': '1/10000', 'small_d': '0.0282094791', 'large_d': '0.0282094800', 'terminal': '0.04', 'lower': '0.03772392214', 'upper': '0.03772392215', 'even_degree': 400}
+python3 replication/bounds.py --refine
+{'case': 'negative-3', 'eps': '1/80', 'lower': '.6519440312', 'upper': '.6519440313', 'steps': 426, 'time_lower': '3314930039/15625000', 'time_upper': '26519440313/125000000', 'last_sign': -1, 'exit_step_error_below': '1e-32'}
+{'case': 'negative-4', 'eps': '1/80', 'lower': '.6358731511', 'upper': '.6358731512', 'steps': 423, 'time_lower': '26358731511/125000000', 'time_upper': '3294841439/15625000', 'last_sign': -1, 'exit_step_error_below': '1e-32'}
+{'case': 'negative-5', 'eps': '1/80', 'lower': '.5988402016', 'upper': '.5988402017', 'steps': 417, 'time_lower': '812137563/3906250', 'time_upper': '25988402017/125000000', 'last_sign': -1, 'exit_step_error_below': '1e-32'}
+{'case': 'negative-5', 'eps': '1/64', 'lower': '.5988904605', 'upper': '.5988904606', 'steps': 417, 'time_lower': '5197780921/31250000', 'time_upper': '12994452303/78125000', 'last_sign': 1, 'exit_step_error_below': '1e-32'}
+{'case': 'complex-3/2', 'eps': '1/64', 'lower': '2.6986730540', 'upper': '2.6986730541', 'steps': 913, 'time_lower': '2849336527/7812500', 'time_upper': '56986730541/156250000', 'last_sign': None, 'exit_step_error_below': '1e-32'}
+{'case': 'complex-9/4', 'eps': '1/64', 'lower': '3.0272413391', 'upper': '3.0272413392', 'steps': 966, 'time_lower': '60272413391/156250000', 'time_upper': '3767025837/9765625', 'last_sign': None, 'exit_step_error_below': '1e-32'}
+{'case': 'rotation-18', 'eps': '1/40', 'lower': '-0.4253197182', 'upper': '-0.4253197181', 'steps': 256, 'time_lower': '7873401409/125000000', 'time_upper': '15746802819/250000000', 'last_sign': 1, 'exit_step_error_below': '1e-32'}
+{'case': 'triple', 'eps': '1/128', 'endpoint_checks': [{'d': '.0932737814', 'sign': -1, 'steps': 424, 'error_below': '1e-22', 'lower_times_1e15': -63690, 'upper_times_1e15': -63689}, {'d': '.0932737815', 'sign': 1, 'steps': 424, 'error_below': '1e-22', 'lower_times_1e15': 55416, 'upper_times_1e15': 55417}]}
+{'epsilon': '0.0416416249505671324657747277204661272480', 'nu0': '2.0778239982616605442733281086936524655384', 'displacement': '1e-36', 'sample_bounds': [{'t': '-0.3060526353', 'steps': 1120, 'lower': '1', 'upper': '2', 'norm_lower_times_1e15': 1000000000147660, 'norm_upper_times_1e15': 1000000000147661}, {'t': '-0.3060526352', 'steps': 1120, 'lower': '0', 'upper': '1', 'norm_lower_times_1e15': 999999999821021, 'norm_upper_times_1e15': 999999999821022}, {'t': '0', 'steps': 1120, 'lower': '0', 'upper': '1/1000', 'norm_lower_times_1e15': 375222274271, 'norm_upper_times_1e15': 375222274272}, {'t': '0.3062431213', 'steps': 1120, 'lower': '0', 'upper': '1', 'norm_lower_times_1e15': 999999999824662, 'norm_upper_times_1e15': 999999999824663}, {'t': '0.3062431214', 'steps': 1120, 'lower': '1', 'upper': '2', 'norm_lower_times_1e15': 1000000000151302, 'norm_upper_times_1e15': 1000000000151303}, {'t': '1', 'steps': 1120, 'lower': '3', 'upper': '4', 'norm_lower_times_1e15': 3266084163476404, 'norm_upper_times_1e15': 3266084163476405}], 'hit': {'case': 't=1', 'eps': '0.0416416249505671324657747277204661272480', 'lower': '3.9876602074', 'upper': '3.9876602075', 'steps': 1120, 'time_lower': '436728762962500000000000000000000000000/2602601559410445779110920482529132953', 'time_upper': '436728762968750000000000000000000000000/2602601559410445779110920482529132953', 'last_sign': None, 'exit_step_error_below': '1e-32'}, 'error_below': '1e-32'}
+{'epsilon': '1/10000', 'small_d': '0.0282094791', 'large_d': '0.0282094800', 'terminal': '0.04', 'lower': '0.03772392214', 'upper': '0.03772392215', 'even_degree': 426}
+python3 replication/clock.py
+{
+  "degree": 100,
+  "delta": "1/4",
+  "digits": 90,
+  "eps": "1/40",
+  "final_component_error_below": "1e-18",
+  "majorant_radius": 5,
+  "mesh": "1/200",
+  "steps": 531,
+  "time": [
+    "108.652428711",
+    "108.652428713"
+  ],
+  "x": [
+    "0.64703097837",
+    "0.64703097838"
+  ],
+  "x0": "0.55",
+  "z_over_eps": [
+    "0.04419578951",
+    "0.04419578958"
+  ]
+}
+python3 replication/clock.py --refine
+{
+  "degree": 110,
+  "delta": "1/4",
+  "digits": 105,
+  "eps": "1/40",
+  "final_component_error_below": "1e-18",
+  "majorant_radius": 6,
+  "mesh": "1/250",
+  "steps": 664,
+  "time": [
+    "108.652428711",
+    "108.652428713"
+  ],
+  "x": [
+    "0.64703097837",
+    "0.64703097838"
+  ],
+  "x0": "0.55",
+  "z_over_eps": [
+    "0.04419578951",
+    "0.04419578958"
+  ]
+}
+python3 replication/merger.py
+triple 4 1.714781008964202 6.323005205981879 -1.704356851937498e-09
+triple 6 1.5073848956587197 6.287128246543533 -3.679564395588407e-10
+triple 8 1.3497744999237442 6.283528909519827 5.639136993758231e-10
+triple 10 1.2620741303000118 6.283215559053898 7.268943146584749e-10
+triple 12 1.2096237029639634 6.28318803075112 -1.2786728245786054e-10
+python3 replication/signed.py
+signed transfer: rows, max |error|/eta, max tolerance difference 197 0.4894627202891837 6.231651861199339e-10
+python3 replication/contacts.py
+vector 40 0.9773329664438936 0.002190190311933639 0.0037678413293330665 0.005057750418329667 0.003397555099355186
+vector 100 0.9902582835735921 0.0034248638376727075 0.0037678413293330665 0.00375050008044368 0.003397555099355186
+vector 160 0.9938037014483438 0.0036156480649331066 0.0037678413293330665 0.003553320342144962 0.003397555099355186
+vector 250 0.9959915618143931 0.0036984023922537112 0.0037678413293330665 0.003468378729384803 0.003397555099355186
+vector 400 0.9974764942767503 0.0037377907488093413 0.0037678413293330665 0.0034281263828536187 0.003397555099355186
+vector 640 0.9984155829689223 0.003754958385873466 0.0037678413293330665 0.003410636568105781 0.003397555099355186
+vector 1000 0.9989831732885269 0.0037621189747543676 0.0037678413293330665 0.0034033575837268512 0.003397555099355186
+vector 1600 0.9993633099698067 0.0037654226519134555 0.0037678413293330665 0.0034000047710544563 0.003397555099355186
+python3 replication/prefactors.py
+Vector late exit {'denominator': 1600, 'B_predicted': np.float64(0.5408945092090232), 'B_shooting': 0.5414092746419789, 'B_error': np.float64(0.0005147654329556994), 'clock_excess': 6.271159550131911, 'clock_prediction': np.float64(6.269553469765712), 'clock_error': np.float64(0.0016060803661988032)}
+python3 replication/figures.py
+cd paper && latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=../build first-return.tex > ../build/latexmk-output.txt 2>&1 || { tail -70 ../build/latexmk-output.txt; exit 1; }
+cp build/first-return.pdf paper/first-return.pdf
+python3 scripts/check_recurrences.py
+Exact short-step checks passed for 12 linear tests and the vector cubic recurrence.
+python3 scripts/check.py
+Exact records agree on both grids, including the six narrow frequency tests.
+Five merger roots. For 197 oscillatory tests the largest absolute error divided by eta is 0.489462720.
+Eight vector contacts, two plotted profiles and the frozen-branch comparison passed.
+270 unique labels, 13 cited references, 57 numbered statements, 144 abstract words. The 78-row concordance has no missing targets.
+TeX warnings and overflows absent. Underfull box count: 1
+All 71 distinct concordance targets found on the stated printed pages.
+Word bounds, XML text extraction and selected mathematical characters passed.
+PDF passed with 95 A4 pages, 43 embedded font entries, 434 destinations, 758 internal and 20 external links and three vector figures.
+make[1]: Leaving directory 'first-return/build/replay-isolated'
+make[1]: Entering directory 'first-return/build/replay-isolated'
+mkdir -p build/tmp build/mplconfig
+python3 scripts/check_recurrences.py
+Exact short-step checks passed for 12 linear tests and the vector cubic recurrence.
+python3 scripts/check.py
+Exact records agree on both grids, including the six narrow frequency tests.
+Five merger roots. For 197 oscillatory tests the largest absolute error divided by eta is 0.489462720.
+Eight vector contacts, two plotted profiles and the frozen-branch comparison passed.
+270 unique labels, 13 cited references, 57 numbered statements, 144 abstract words. The 78-row concordance has no missing targets.
+TeX warnings and overflows absent. Underfull box count: 1
+All 71 distinct concordance targets found on the stated printed pages.
+Word bounds, XML text extraction and selected mathematical characters passed.
+PDF passed with 95 A4 pages, 43 embedded font entries, 434 destinations, 758 internal and 20 external links and three vector figures.
+sha256sum --check --quiet SHA256SUMS
+python3 scripts/package.py
+Archive checked, 63 members. SHA-256 d6f7da94736a276126ca08e1d7499a9192349affbe0119a9d979d47823e7943e
+make[1]: Leaving directory 'first-return/build/replay-isolated'
+Replay matched all 62 files. Regenerated SHA-256 d6f7da94736a276126ca08e1d7499a9192349affbe0119a9d979d47823e7943e

@@ -1,0 +1,35 @@
+% Shared pdfLaTeX setup. Coordinates are typographical points on the drawing,
+% not numerical values of the model. The page consists of the drawing alone.
+\documentclass{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{30323A}
+\definecolor{bluepath}{HTML}{075F88}
+\definecolor{rustpath}{HTML}{B54A16}
+\definecolor{guide}{gray}{0.58}
+\tikzset{
+  axis/.style={draw=ink,line width=.55pt,-{Stealth[length=4.5pt,width=3.7pt]}},
+  tick/.style={draw=ink,line width=.55pt},
+  guide line/.style={draw=guide,line width=.55pt,dash pattern=on 1.6pt off 2pt},
+  curve/.style={draw=bluepath,line width=1.4pt,line cap=round,line join=round},
+  loss line/.style={draw=rustpath,line width=1.05pt,dash pattern=on 4pt off 2pt},
+  solid arrow/.style={curve,-{Stealth[length=6.5pt,width=5.4pt]}},
+  dashed arrow/.style={loss line,-{Stealth[length=6.5pt,width=5.4pt]}},
+  open point/.style={draw=bluepath,line width=1.2pt,fill=white},
+  mode/.style={circle,minimum size=17pt,draw=ink,line width=.7pt,inner sep=0pt}
+}
+\newsavebox{\drawingbox}
+\newenvironment{drawing}[1]{%
+  \begin{lrbox}{\drawingbox}%
+  \begin{tikzpicture}[x=1pt,y=1pt,text=ink,every node/.style={inner sep=1pt}]
+  \path (0,0) rectangle (360,#1);%
+}{%
+  \end{tikzpicture}%
+  \end{lrbox}%
+  \pdfpagewidth=\wd\drawingbox
+  \pdfpageheight=\dimexpr\ht\drawingbox+\dp\drawingbox\relax
+  \pdfhorigin=0pt \pdfvorigin=0pt
+  \shipout\box\drawingbox
+}

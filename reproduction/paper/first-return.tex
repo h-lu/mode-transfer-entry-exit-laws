@@ -1,0 +1,112 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+% A4 body margins exclude running heads and the first-page folio.
+\setlength{\textwidth}{\dimexpr\paperwidth-28mm-28mm\relax}
+\setlength{\textheight}{\dimexpr\paperheight-25mm-25mm\relax}
+\setlength{\oddsidemargin}{\dimexpr28mm-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\headheight}{12pt}
+\setlength{\headsep}{6mm}
+\setlength{\topmargin}{\dimexpr25mm-1in-\headheight-\headsep\relax}
+\setlength{\maxdepth}{0pt}
+\setlength{\footskip}{10mm}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+% Keep the embedded diagram fonts separate from the article font descriptors.
+\ifdefined\pdfinclusioncopyfonts\pdfinclusioncopyfonts=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,graphicx}
+\usepackage[protrusion=false]{microtype}
+\setlength{\emergencystretch}{3em}
+% Text extraction for the large Latin Modern operators and delimiters.
+\ifdefined\pdfglyphtounicode
+\begingroup
+\def\MapDelimiter#1#2{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\MapDelimiter{parenleft}{0028}\MapDelimiter{parenright}{0029}
+\MapDelimiter{bracketleft}{005B}\MapDelimiter{bracketright}{005D}
+\MapDelimiter{braceleft}{007B}\MapDelimiter{braceright}{007D}
+\MapDelimiter{floorleft}{230A}\MapDelimiter{floorright}{230B}
+\MapDelimiter{ceilingleft}{2308}\MapDelimiter{ceilingright}{2309}
+\MapDelimiter{radical}{221A}
+\def\MapOperator#1#2{%
+  \pdfglyphtounicode{#1text}{#2}\pdfglyphtounicode{#1display}{#2}}
+\MapOperator{summation}{2211}\MapOperator{product}{220F}
+\MapOperator{integral}{222B}\MapOperator{union}{22C3}
+\def\MapPieces#1#2#3#4{%
+  \pdfglyphtounicode{#1tp}{#2}\pdfglyphtounicode{#1ex}{#3}%
+  \pdfglyphtounicode{#1bt}{#4}}
+\MapPieces{parenleft}{239B}{239C}{239D}
+\MapPieces{parenright}{239E}{239F}{23A0}
+\MapPieces{bracketleft}{23A1}{23A2}{23A3}
+\MapPieces{bracketright}{23A4}{23A5}{23A6}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pdfglyphtounicode{tildewide}{02DC}
+\pdfglyphtounicode{tfm:msbm10/R}{211D}
+\pdfglyphtounicode{tfm:msbm10/C}{2102}
+\endgroup
+\fi
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Mode transfer and entry-exit laws for coupled slow-fast systems with spectral crossings},
+  pdfauthor={Haibo Lu},pdfsubject={Slow-fast differential equations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\numberwithin{equation}{section}
+\newcommand{\e}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Id}{I}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\ce}{\mathrm e}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ext}{\mathrm{ex}}
+\newcommand{\step}[1]{\par\noindent\textbf{#1.}\enspace}
+\title[Mode transfer and entry--exit laws]{Mode transfer and entry--exit laws for coupled slow--fast systems with spectral crossings}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology}
+\date{27 December 2026}
+\keywords{Entry--exit function, slow--fast system, eigenvalue crossing, dynamic bifurcation, delayed loss of stability}
+\begin{document}
+\input{abstract}%
+\maketitle
+\input{introduction}%
+\input{transfer}%
+\input{matching}%
+\input{pair}%
+\input{ordered}%
+\input{merger}%
+\input{rotation}%
+\input{frequency}%
+\input{groups}%
+\input{signed}%
+\input{contact}%
+\input{feedback}%
+\input{threshold}%
+\input{join-contact}%
+\input{scope}%
+\appendix
+\input{pair-proof}%
+\input{path-proofs}%
+\input{semisimple}%
+\input{contour}%
+\input{graded-proofs}%
+\input{chain-proofs}%
+\input{airy}%
+\input{critical}%
+\input{contact-proofs}%
+\input{graph}%
+\input{observables}%
+\input{finite}%
+\input{disclosure}%
+\input{references}%
+\end{document}

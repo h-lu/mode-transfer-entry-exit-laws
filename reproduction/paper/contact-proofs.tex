@@ -1,0 +1,225 @@
+\section{Estimates for nonlinear first contact}\label{app:contact}
+For the nonlinear passage in Section~\ref{sec:feedback} we relate
+the sign test at a first hit to the accumulated integral of
+\eqref{eq:nidentity}.
+
+\subsection{The radial derivative at a hit}\label{app:ncone}
+The complementary space $\ker\ell_\e$ need not be orthogonal
+to $r_\e$. Thus the sign of $m'$ alone need not decide the
+sign of the radial derivative.
+
+\begin{proof}[Proof of Lemma~\ref{lem:ncone}]
+We first bound the complementary variables. To obtain the sign
+of the radial derivative we then compute one more term in $z$.
+
+\step{Step 1. Complementary variables}
+Differentiation of \eqref{eq:nproject} gives the equations for
+$j,z_1$ with $D_yN(jr_\e+z_1)$ in place of $N$. On the invariant
+kernel of $\ell_\e$ the linear propagator has norm at most
+$C\exp(-g(x-s)/\e)$ for some $g>0$. Indeed $\Pi_\e$ differs
+in $C^1$ by $O(\e)$ from the complementary spectral projection,
+and the complementary spectrum has negative real part at $b$.
+Use \eqref{eq:metric} in a smooth frame of this kernel.
+
+Initially $m=j=M$, $z=z_1=0$. While $m,j>0$ and
+$\norm z\le m,\norm{z_1}\le j$ we have $m\le C\delta$ and
+\[
+ \e |(\log m)'|+\e |(\log j)'|
+       \le 2|\lambda_*|+C\delta^p\le g/(2p+4)
+\]
+after the choices of $T_1,\delta$. In the forward integrals for
+$z,z_1$ the sources are $O(m^{p+1})$ and $O(m^p j)$.
+Transporting these upper bounds from $s$ to $x$ costs at most
+$\exp(g(x-s)/(2\e))$ by the logarithmic inequalities. Thus
+$\norm z\le C m^{p+1}$ and $\norm{z_1}\le C m^p j$. This improves
+the two bounds by a fixed factor, and the logarithmic inequalities
+exclude a zero. Expansion at $m r_\e$ and Euler's identity for
+the homogeneous term give \eqref{eq:ncone}. In particular
+$\partial_{\log d}\norm y=j(1+O(m^p))$.
+
+\step{Step 2. The radial derivative}
+Put $\Pi_0=\Id-r_0(b)\ell_0(b)$ and choose $Z_0$ in its range with
+$A(b,0)Z_0=-\Pi_0N_{p+1}(b,r_0(b),0)$.
+In the equation for $z$, the approximation $m^{p+1}\Pi_\e Z_0$
+has residual bounded in norm by
+$C(|x-b|+\e+m)m^{p+1}$ by \eqref{eq:ncone} and the $C^1$ bounds.
+The residual lies in $\ker\ell_\e$ by the adjoint equation.
+Integrating as in Step~1, using $|s-b|\le|x-b|+|x-s|$ and
+one further factor of $m$ in the last term, gives
+\[
+ z=m^{p+1}\{\Pi_\e Z_0+O(|x-b|+\e+m)\}
+\]
+on $|t|\le T_1/2$. The initial discrepancy costs an exponentially
+small multiple of $m^{p+1}$ there. Substitution in the equation
+for $z$ bounds $\e z'$ by $C(|x-b|+\e+m)m^{p+1}$.
+Since $r_\e$ is a unit vector, $r_\e\T r_\e'=0$. Differentiating
+$\norm{mr_\e+z}$ now gives
+\begin{equation}\label{eq:nradial}
+ \e(\log\norm y)'=\lambda_*+
+       (c+O(|x-b|+\e+m))m^p .
+\end{equation}
+
+For any fixed $0<T_0<T_1/2$, $M$ is exponentially small through
+$X(-T_0)$. By \eqref{eq:ncone},
+$|( (M/m)^p)'|\le C M^p/\e$ and $(M/m)^p=1$ initially.
+Hence $m=M(1+O(\ce^{-\nu/\e}))$ there for some $\nu>0$,
+and no return is possible. Now choose $T_0$ small enough that
+$|\lambda_*|$ on $|t|\le T_0$ is less than
+$|c|(\delta/2)^p/4$ for small $\e$. At a first hit $m\ge\delta/2$,
+so \eqref{eq:nradial} excludes it if $c<0$ and proves
+\eqref{eq:nhit} if $c>0$, with $X'$ bounded away from zero.
+\end{proof}
+
+\subsection{Integration to the first contact}\label{app:nmass}
+The error in replacing $C(x)$ by $c$ in \eqref{eq:nidentity}
+depends on the solution. We bound it using the decrease of $W$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:nmass}]
+\step{(1)}
+Up to a hit, $C(x)\ge c/2$ in \eqref{eq:nidentity}. On $t<-Bl/2$
+we have $\alpha t^n\le-|\alpha|(Bl/2)^n$. Thus for large fixed
+$B$ this tail contributes $O(\e^2)$ to $\int|W'|$ by the choice
+of $l$, and $M=o(1)$ there. There is no hit through $-Bl/2$.
+Increasing $B$ gives any fixed power of $\e$ in the integral.
+For even $n$ the same tail bound holds on $t>Bl/2$ up to a hit.
+
+On $|t|\le Bl$ up to a hit, $W>0$ gives
+$\e^{-1}\int_{X(-Bl)}^{X(t)} M^p\dd x\le K_1$. Since
+$|\lambda_*|\le K_2 l^{n-1}$, for $t\ge-Bl/2$ the values of
+$M$ on the preceding $x$ interval of length $\e/l^{n-1}$ are
+comparable to $M(X(t))$. This interval fits since $\e/l^n\to0$,
+so $M\le K_3 l^\theta$. Using $m\le K_4\delta$, $m=MW^{-1/p}$
+and $W'<0$, we bound the $O(m)$ contribution to \eqref{eq:nidentity} by
+\[
+ \frac{K_5}\e\int m M^p\dd x
+ \le K_6\int_0^2\min\{K_4\delta,K_3 l^\theta W^{-1/p}\}\dd W
+ \le K_7 E .
+\]
+Substituting $x=X(t)$ with $X'=1+O(l)$ and $R_\e(t)=1+O(l)$ gives
+\begin{equation}\label{eq:nacc}
+ W(X(t))=1-GJ(t/w)+O(E)
+       \quad (|t|\le Bl,\ \text{up to first return}).
+\end{equation}
+The substitution has relative error $O(l)$ in a bounded integral.
+At a hit in this interval $W=O(l^{n-1})$ by $m\ge\delta/2$.
+
+For odd $n$, $GJ(Bl/w)>2$ for large fixed $B$ and small $\e$
+by integration over $[Bl/(2w),Bl/w]$. For even $n$,
+$G(J_\infty-J(Bl/w))=O(\e^2)$ by the tail estimate.
+If the upper bound in \eqref{eq:nacc} is strictly negative,
+a hit must precede that point. If $GJ_\infty\le1-\kappa$, then
+$W\ge\kappa/2$ by \eqref{eq:nacc} and the right tail bound, so
+$M=o(1)$ precludes a hit.
+
+In the return ranges $GJ(t_\ext/w)=1+O(E)$.
+As $s\to-\infty$, or $s\to+\infty$ for odd $n$,
+\[
+ J(s)=\frac{\ce^{p\alpha s^n}}{np|\alpha||s|^{n-1}}
+             (1+O(|s|^{-n})).
+\]
+Indeed differentiating the leading term gives the integrand times
+$1+O(|s|^{-n})$. For the positive limit integrate from $s/2$,
+where the preceding integral is exponentially smaller.
+This gives \eqref{eq:nmills}. In the same ranges
+$J'/J\asymp 1+|s|^{n-1}$, and on compact intervals it is bounded
+away from zero. For even $n$ the margin $\kappa$ bounds the two
+scaled arguments from above. Integrating the logarithmic
+derivative first gives $|t_\ext/w-s|=O(E)$ and then the error in
+\eqref{eq:nroot}.
+
+\step{(2)}
+For even $n$ vary $d$ in $|\e\log d|\le\omega_\e+2\e\mathcal L$.
+Part (1) applies with this enlarged bound, which still tends to
+zero. In particular $\e^2$ gives no hit and $\e^{-2}$ gives a hit
+before $b$. For fixed $0\le t\le T_0$, the heights giving a hit
+through $X(t)$ form a relatively closed set. Indeed one can extend
+the field smoothly beyond the tube by a cutoff and take the maximum
+norm through $X(t)$. A boundary height must give its first hit
+precisely at $X(t)$ by transversality. Conversely at any such hit,
+\eqref{eq:nhit} and the implicit function theorem give a smooth
+first hitting time with strictly negative height derivative.
+The hit remains first locally by compactness away from the hit.
+Thus every boundary is crossed from no hit to hit as $d$ increases.
+There is a unique threshold $d_t$, smooth with $d_t'<0$.
+
+The thresholds are between fixed positive multiples of
+$\e^{(1-1/n)/p}$ by applying (1) to a small and a large fixed $G$.
+Hence $E=O(E_0)$ there. If the hit is after $Bl$, the right tail
+of \eqref{eq:nidentity} is $O(\e^2)$ in absolute value, and
+$W$ at the hit is $O(\e^2)$ by increasing $B$. Thus
+$GJ(t/w)=1+O(E_0)$ for the entire stated range, proving
+\eqref{eq:ntune}. If $GJ_\infty\to1$, \eqref{eq:nacc} precludes
+a hit through every fixed multiple of $w$ since $J(s)<J_\infty$
+for finite $s$.
+\end{proof}
+
+\subsection{A fixed input on opposite sides of the threshold}\label{app:flatcontact}
+Both systems below have the same linear passage. Their terminal
+quadratic terms differ by an exponentially small amount.
+
+\begin{proof}[Proof of Proposition~\ref{prop:flatcontact}]
+Take $\dot x=\e$. Let $\chi$ be smooth nonnegative nonincreasing
+on $[-2,v]$, zero from $-3/2$ on, with integral one. Set
+\[
+ \lambda_2=-2x-\tfrac92\chi(x),\qquad \lambda_1=\lambda_2-(x+1).
+\]
+Let $B,C,\psi$ be smooth with values in $[0,1]$, supported respectively
+in $|x+1|<1/4$, $-2/3<x<-1/2$, $|x|<1/4$.
+Take $B=1$ for $|x+1|\le1/8$, $\psi=1$ for $|x|\le1/8$ and
+$C$ positive somewhere. Consider
+\begin{align*}
+ \e y_1'&=\lambda_1 y_1+\e C y_2,\\
+ \e y_2'&=\lambda_2 y_2+\frac{\e B}{\delta\pi\sqrt2}\,y_1
+                 +\gamma_\pm\psi y_2^2,\qquad
+ \gamma_\pm=1\pm\ce^{-\rho/\e}.
+\end{align*}
+Both couplings act on the orbit. Any common invariant line for
+the linear matrices must be a coordinate line off the supports,
+and neither is invariant throughout.
+On $[-2,-3/2]$, $\int_{-2}^x\chi\ge2(x+2)$ by monotonicity,
+so $S(x)\le-4(x+2)$ and there is no return.
+Thereafter $S(x)=-x^2-(x+1)_-^2/2$. Up to the support of $\psi$
+the normalized solution is bounded by Construction~\ref{con:ordered}
+since the change-of-mode coefficients are bounded and the losses
+nonnegative. Thus the crossing at $-1$ precedes any return.
+
+After the support of $B$ the linear second coordinate is
+$L_\e\ce^{-x^2/\e}$, where direct integration gives
+\[
+ L_\e=\frac1{\pi\sqrt2}\int B(s)\ce^{-(s+1)^2/(2\e)}\dd s
+     =\sqrt{\e/\pi}(1+O(\ce^{-c_0/\e}))
+\]
+for some $c_0>0$. Though $C$ couples back into $y_1$,
+$S(-1/2)<0$ and the normalized bound give exponential smallness
+of $y_1(-1/2)$. Thereafter $y_1$ evolves independently with rate
+$-3x-1$. Its integral from $-1/2$ to $0$ is negative, so $y_1$
+remains exponentially small near zero. For $x\ge-1/4$,
+$y_2$ equals
+\[
+ \frac{L_\e\ce^{-x^2/\e}}{1-\gamma_\pm L_\e
+      \e^{-1}\int_{-1/4}^x\psi(s)\ce^{-s^2/\e}\dd s}
+\]
+while the denominator is positive. This excludes any return
+through $-v$. For $R=\delta/2,\delta$ the first hit of $y_2=R$
+occurs when $P_R$ first reaches one, where
+\begin{equation}\label{eq:PR}
+ P_R(x)=\frac{L_\e}R\ce^{-x^2/\e}
+         +\frac{\gamma_\pm L_\e}{\e}
+              \int_{-1/4}^x\psi(s)\ce^{-s^2/\e}\dd s .
+\end{equation}
+On $[-v,v]$ this is strictly increasing, since the derivative has
+the sign of $\gamma_\pm-2x/R$ for $v<\delta/8$.
+For $x\in[\sqrt\rho/2,v]$ the right Gaussian tail gives
+\[
+ P_R(x)-1=\pm\ce^{-\rho/\e}
+   +L_\e\ce^{-x^2/\e}\left(\frac1R-
+                      \frac{\gamma_\pm}{2x}(1+O(\e))\right)
+   +O(\ce^{-c_1/\e}),
+\]
+where $c_1>v^2$ for $v$ small, by the fixed supports and plateaus.
+The parentheses are bounded above by a strictly negative constant.
+The minus sign precludes even $\delta/2$ through $v$. With the
+plus sign both levels are reached in this interval and taking
+logarithms gives \eqref{eq:flathit} for both. They bracket the
+first hit by the norm, which proves the assertion.
+\end{proof}

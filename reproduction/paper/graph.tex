@@ -1,0 +1,369 @@
+\section{Comparison with the nonzero equilibrium branch}\label{app:late}
+
+The variation of the hitting height in \eqref{eq:logder} and
+the clock in Corollary~\ref{cor:nclock} both involve the orbit
+near the nonzero equilibrium branch.
+
+\subsection{The invariant graph and its variation}\label{app:graph}
+The graph reduction needs only a finite number of derivatives,
+chosen in terms of the first nonlinear degree $p+1$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:graph}]
+We construct the graph with the slow variable and parameter as
+center coordinates, then estimate the two errors transverse to it.
+
+\step{Step 1. Construction}
+In fast time adjoin $\dot x=\e$, $\dot\e=0$. At $(b,0,0)$
+the center space comprises $x,\e$ and $\R r_0(b)$. The remaining
+eigenvalues have negative real parts. In constant center and
+stable coordinates write the linear parts as $B,H$ and the
+remainders as $P,Q$. Extend in $\e$ by Taylor polynomials if
+necessary, to any prescribed finite order. A smooth cutoff on the
+quadratic and higher terms gives arbitrarily small Lipschitz
+constants and bounded derivatives. For center value $a$ at zero
+solve on $s\le0$
+\[
+ Z_c(s)=\ce^{Bs}a+\int_0^s\ce^{B(s-r)}P(Z(r))\dd r,\qquad
+ Z_s(s)=\int_{-\infty}^s\ce^{H(s-r)}Q(Z(r))\dd r.
+\]
+For any fixed integer $k\ge p+10$, choose $\nu>0$ so small that
+$\norm{\ce^{Hs}}\le C\ce^{-2(k+1)\nu s}$ for $s\ge0$.
+The two integral operators on the source terms are bounded in
+each norm $\norm Z_j=\sup_{s\le0}\ce^{j\nu s}\norm{Z(s)}$,
+$1\le j\le k+1$, since $\ce^{Bs}$ grows at most linearly.
+Thus the equations contract in all these norms for a common cutoff.
+
+The solution is Lipschitz in $a$ in the first norm.
+The formal variation of order $j$ is bounded in norm $j$, by
+induction. Its linear equation has contraction part given by
+$D(P,Q)$ in the integrals, and the remaining products have
+orders summing to $j$. For pointwise products,
+$\norm{UV}_{i+j}\le\norm U_i\norm V_j$ by multiplication of
+the weights. Subtracting at two values of $a$ gives Lipschitz
+continuity of this variation in norm $j+1$
+by the same product rule. The difference quotient of the
+variation of order $j-1$ converges to that of order $j$ in norm
+$j+1$. Indeed Taylor remainders after subtracting the first
+variation have two factors of the increment in norm one, or one
+factor and a difference of a lower variation, and the linear
+contraction is absorbed. For a difference quotient of a lower
+variation use the induction hypothesis, which also costs at
+most one extra index. This proves $C^k$ dependence at time zero.
+Uniqueness under translation gives local invariance. Every orbit
+remaining in the neighborhood for all negative time belongs to
+the graph. Indeed it lies in the first weighted space and the
+initial term in the stable equation tends to zero as the initial
+time tends to $-\infty$. The graph contains $y=0$ since the full
+past with $y=0$, $x(s)=x(0)+\e s$ solves the cutoff equations
+and belongs to the same space.
+
+Reparametrize by $x,\e,m$ using the implicit function theorem
+and the expansion of $\ell_\e$. The limiting graph at fixed $x$
+is invariant for the frozen system. Its tangent at $m=0$ is
+the simple leading line by continuity. In the complementary
+space the coefficients of $m^j$, $2\le j\le p$, vanish successively
+by invariance, since $j\lambda$ is separated from the complementary
+spectrum. This gives the asserted expansion of $Y_0$.
+Division of $Y_\e$ by $m$ costs one derivative. Taylor expansion
+of $N$ in $y$ gives degree $p+1$ monomials times smooth functions.
+In $C_\e$ we can therefore replace each linear factor by a component
+of $Y_\e/m$. The expansion of $\ell_\e$ in fixed $C^j$ norms,
+implicit reparametrization and Taylor expansion of the graph in
+$\e$ give the asserted expansions. With $k\ge p+10$ we retain
+at least three derivatives after division and two parameter
+derivatives.
+
+\step{Step 2. Tracking the graph}
+Put $D_0=y-Y_\e(x,m)$, $D_1=\partial_{\log d}D_0$.
+Both lie in $\ker\ell_\e$. Invariance gives
+\[
+ \e D_0'=A D_0+(\Id-\partial_m Y_\e\,\ell_\e)
+                      \big(N(x,y,\e)-N(x,Y_\e,\e)\big).
+\]
+The added term is $O(m^p\norm{D_0})$ and its variation is
+$O(m^p\norm{D_1}+m^{p-1}j\norm{D_0})$. Initially
+$D_0=O(m)$ and $D_1=O(j)$. Dividing by $m,j$, respectively,
+leaves a contracting linear equation on the complementary space
+by Step~1 of the proof of Lemma~\ref{lem:ncone}. The diagonal shifts
+$\e(\log m)'$, $\e(\log j)'$ cost less than half the gap, and
+the remaining coefficients are $O(\delta^p)$. Variation of
+constants gives the first two estimates in \eqref{eq:graphtrack}.
+The projected equations thus give
+\[
+ \e m'/m=f_\e/m+O(m^p\ce^{-\xi(x-x_-)/\e}),\qquad
+ \e j'/j=\partial_m f_\e+O(m^p\ce^{-\xi(x-x_-)/\e}).
+\]
+Both errors are exponentially small uniformly, since $m$ is
+exponentially small on a fixed initial interval. Subtracting
+$(p+1)$ times the first identity from the second and adding
+$p\lambda_*$ proves the last line of \eqref{eq:graphtrack}.
+\end{proof}
+
+
+\subsection{The derivative of the hitting height}\label{app:heightder}
+Fix the hit at $x_t$ and evaluate $m=\ell_\e y$,
+$j=\ell_\e\partial_{\log d}y$ at $d=d_t$. Even if $m-m_*$
+is large at the hit, the integrated effect of this difference
+on the variation can be computed to $o(1)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:late}]
+After removing the leading amplitude dependence in
+\eqref{eq:graphtrack} we integrate the difference of the rates
+$h_0$ along the solution and the branch. The order $O(m^{p+1})$
+of $h_0$ gives an integrable bound through $b$.
+
+\step{Step 1. Comparison with the branch}
+By \eqref{eq:graphtrack} and the hit condition,
+$m(x_t)=m_\delta(x_t)+O(\e)$. We claim
+\begin{equation}\label{eq:lowerstar}
+ m(x)\ge c_1 m_*(x)\quad (b\le x\le x_t),\qquad
+ m(x)\ge c_2 w^\theta\quad (|x-b|\le w,\ x\le x_t).
+\end{equation}
+Indeed $M\asymp w^\theta$ on the latter interval by
+\eqref{eq:ntune}, and $m\ge M$ by \eqref{eq:nidentity}.
+For $x-b\ge w$, $|\lambda|\ge c_3 w^{n-1}\gg\e$.
+At $m=c_1m_*$ with $c_1$ small, \eqref{eq:ncone} gives $m'<0$.
+A solution below this increasing barrier could never reach
+the final value.
+
+The sign of $f_0(x,m)$ agrees with that of $m-m_*$ for $m>0$
+away from equality. From \eqref{eq:graphtrack},
+\begin{equation}\label{eq:latebranch}
+ \int_{x_-}^{x_t}(m^p+m_*^p)|m-m_*|\dd x
+       \le C\int_{x_-}^{x_t}|f_0(x,m)|\dd x\le C'\e .
+\end{equation}
+For the first inequality use $\partial_m(m^p C_0)\asymp m^{p-1}$
+and \eqref{eq:lowerstar} on the right, and $\lambda\ge0$ on
+the left. For the second integrate
+$\e\sgn(m-m_*)m'=|f_0|+O(\e)$, using the absolute continuity
+and bounded variation of $m_*$. In particular $m-m_*\to0$
+in $L^{p+1}$ on the interval considered.
+
+\step{Step 2. Division by the frozen field}
+For $m>0$ set
+\begin{equation}\label{eq:gquot}
+ a(x,m)=\frac{h_0(x,m)-h_0(x,m_*)}{f_0(x,m)},\qquad
+ U(x,m)=\int_{m_*(x)}^m a(x,r)\dd r .
+\end{equation}
+Use the continuous quotient at $m=m_*>0$ and set $a(x,0)=0$
+for $x<b$. On $m>0$, $m\ge c_1m_*$, we show that $a$ is bounded,
+$U$ extends continuously across $b$, and $|U_x|$ at fixed upper
+endpoint has an integrable bound independent of $m$.
+
+For $x<b$ the quotient is
+$m^p\partial_m C_0/(\lambda+m^p C_0)$, so
+$|a_x|\le C(1+|\lambda'|/(\lambda+m^p))$.
+The integral in $m$ on a fixed bounded positive interval is
+$O(1+|x-b|^{\theta-1}(1+|\log|x-b||))$, by splitting at
+$m=\lambda^{1/p}$. For $x>b$, put $q=m_*/m\in[0,1/c_1]$.
+The quotient becomes
+\[
+ \frac{\partial_m C_0(x,m)-q^{p+1}\partial_m C_0(x,qm)}
+      {C_0(x,m)-q^p C_0(x,qm)} .
+\]
+After dividing both differences by $1-q$ the denominator is
+bounded away from zero, by positivity of $C_0(x,0)$ and smallness
+of $m$. The expression has bounded first derivatives as a
+function of $x,m,q$. Thus $|a_x|\le C(1+|m_*'|/m)$ at fixed $m$.
+Integration from $m_*$ to $m$, with the lower endpoint term
+included, gives the same integrable bound on $U_x$ as on the
+left. For fixed positive $m$, the two limiting quotients agree
+at $b$, and boundedness gives continuity of $U$ also at $(b,0)$.
+
+\step{Step 3. The prefactor}
+With $f_1,h_1$ the coefficients of $\e$ in the expansions of
+\eqref{eq:graphfield}, define
+\begin{align}
+ L(t)={}&U(x_t,m_\delta(x_t))\notag\\
+ &+\int_b^{x_t}
+ \big\{h_1(x,m_*)+a(x,m_*)(m_*'-f_1(x,m_*))\big\}\dd x,
+ \notag\\
+ B(t)={}&
+ \frac{X'(t) f_0(x_t,m_\delta(x_t))}
+      {p c\,m_\delta(x_t)^{p+1}}
+ \exp\left(p\int_b^{x_t}\mathfrak c(x)\dd x-L(t)\right).
+ \label{eq:latefactor}
+\end{align}
+The functions are continuous and $B>0$. At $t=0$ the integral
+defining $U$ is $\log(C_0(b,m_\delta(b))/c)$, giving $B(0)=1/p$.
+We claim uniformly in $t$ that
+\begin{equation}\label{eq:lateorderone}
+ \frac1\e\int_{x_-}^{x_t}\big(h_\e(x,m)-h_0(x,m_*)\big)\dd x
+              =L(t)+o(1).
+\end{equation}
+Indeed by Step~2 and \eqref{eq:graphtrack} the left side equals
+\[
+ \left[U(x,m(x))\right]_{x_-}^{x_t}
+   +\int_{x_-}^{x_t}(-U_x+h_1-a f_1)(x,m(x))\dd x+O(\e).
+\]
+The chain rule holds on each side of $b$ with matching boundary
+terms. The initial $U$ tends to zero. Replacing $m$ by $m_*$
+in the integral costs $o(1)$ uniformly. Indeed, on any sequence
+pass to a subsequence on which $t$ converges. Extend $m$ by
+$m_*$ beyond $x_t$. By \eqref{eq:latebranch} a further subsequence
+converges almost everywhere. Apply the bounds of Step~2 with
+the indicator of $[x_-,x_t]$ and continuity at $m=m_*$ away
+from $b$. The new integrand vanishes for $x<b$. For $x>b$,
+$-U_x(x,m_*)=a(x,m_*)m_*'$, giving \eqref{eq:lateorderone}.
+
+Initially $m=j=M$. By \eqref{eq:starbranch} the integral of
+$h_0(x,m_*)$ up to $x_t$ is $I(t)+p S(x_t)$. Integration of
+\eqref{eq:graphtrack} therefore gives
+\begin{equation}\label{eq:jmr}
+ j(x_t)=\frac{m_\delta(x_t)^{p+1}}{M(x_t)^p}
+ \exp\left(\frac{I(t)+pS(x_t)}\e+L(t)+o(1)\right).
+\end{equation}
+Implicit differentiation of the hit condition gives
+\[
+ -\frac{\dd\log d_t}{\dd t}=
+ \frac{X'(t)}{\e j(x_t)}
+      (f_0(x_t,m_\delta(x_t))+O(\e)).
+\]
+The velocity and variation of the radius share the factor
+$\partial_m\norm{Y_0}$, bounded away from zero, by
+$\mathcal F_x(Y_0)=\partial_mY_0 f_0$ and \eqref{eq:graphtrack}.
+Substituting \eqref{eq:jmr}, \eqref{eq:ray} with $d_t$ and
+\eqref{eq:ntune} cancels $S(x_t)$, proving \eqref{eq:logder}.
+
+\step{Step 4. Inversion}
+Integrate \eqref{eq:logder} from $t$ to $T_0$. The error stays
+relative by positivity. Since $I'(s)\asymp s^{n-1}$,
+$I(s)-I(t)\asymp s^n-t^n$ for $s>t\ge0$.
+The integral of $\exp(-(I(s)-I(t))/\e)$ up to $T_0$ is comparable
+to $a_t=\min\{w(1+t/w)^{1-n},T_0-t\}$. For the lower bound
+restrict to $0\le s-t\le a_t$. For the upper bound use the
+length and $s^n-t^n\ge\max\{(s-t)^n,t^{n-1}(s-t)\}$.
+Since $J(0)\le J(t/w)\le J_\infty$ and $\Delta(t)$ is bounded
+by \eqref{eq:ntune}, this proves \eqref{eq:lateouter}.
+For $d_{T_0}<d\le d_0$, \eqref{eq:lateinner} gives
+$\log(d/d_{T_0})=(1+o(1))A_\e(t_\ext)$. Thus
+$A_\e(\hat t)/A_\e(t_\ext)=1+o(1)$, even if $\hat t=0$ by
+clipping, since then $A_\e(t_\ext)\le A_\e(0)<\log(d/d_{T_0})$.
+Now $-(\log A_\e)'(t)\asymp 1/a_t$ for $t<T_0$, and
+$a_t\asymp a_{t_\ext}$ within distance $a_{t_\ext}/2$
+of $t_\ext$. Integration over the segment joining $t_\ext$
+and $\hat t$ gives $o(1)$, so $|\hat t-t_\ext|=o(a_{t_\ext})$.
+
+For fixed $0<s<T_0$, \eqref{eq:lateouter} gives
+$-\e\log\Delta(s)\to I(s)$. Thus $h_*<I(s)$ implies
+$t_\ext<s$ eventually, while $h_*>I(s)$ implies $t_\ext>s$,
+by strict decrease of $\Delta(t)$. Letting $s$ vary proves
+\eqref{eq:lateexit}, including $h_*=I(T_0)$ and $+\infty$.
+When $h_*=0$, $t_\ext\to0$ and $t_\ext/w\to\infty$ by
+Theorem~\ref{thm:nmass}(2). The logarithm of the prefactor in
+\eqref{eq:lateouter} is then $o(t_\ext^n/\e)$.
+\end{proof}
+
+\subsection{The time spent near the branch}\label{app:clock}
+The displacement off the nonzero branch can contribute to the
+clock even for a prescribed hit. We distinguish the degrees $p+1$
+by integrability at the hit on scale $w$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:nclock}]
+We first estimate the state and time from the amplitude, then
+compute the corrections for $p=1$ and $p>1$.
+
+\step{Step 1. The exit and the coarse bound}
+At the hit \eqref{eq:graphtrack} and
+$\partial_m\norm{Y_0}=1+O(m^p)$ give the state estimate.
+In particular, if $t_\ext\to t_*\ge0$ the limiting state is the
+first hit on the positive outgoing frozen orbit. On the graph
+at $X(t_*)$ it approaches zero for $t_*=0$, or the positive
+equilibrium for $t_*>0$, in backward time. Indeed the scalar
+field there is positive between the equilibrium and $m_\delta$,
+and every orbit remaining in the small neighborhood throughout
+its past lies on the graph by Step~1 of the proof of
+Lemma~\ref{lem:graph}. A positive limiting delay occurs only
+for even $n$.
+
+Recall $q=l+\max(t_\ext,0)$ with $w,l,\theta$ from \eqref{eq:nmass}.
+Before $t=-Bl$ the integral of $m$ is smaller than any prescribed
+power upon increasing $B$, by \eqref{eq:nidentity}. From there to
+the hit the length is $O(q)$. Integrating the equation for
+$\log(m/M)$ gives
+$\int m^p\dd x\le C(\e+\e|\log d|+q^n)=O(q^n)$.
+H\"older's inequality and \eqref{eq:ncone} imply
+$\int\norm y\dd x=O(q^{1+\theta})$, proving \eqref{eq:ngtime}.
+
+\step{Step 2. Quadratic feedback}
+For both remaining assertions write
+\[
+ P_\e(x,m)=k(x,Y_\e(x,m),\e)-k(x,0,\e).
+\]
+Up to an exponentially small error, $\e(T_\ext-T(x_-)-T_*)$
+is the integral of $P_\e(x,m)-P_0(x,m_*)$ from $x_-$ to $x_t$
+by \eqref{eq:graphtrack} and initial smallness. Let $p=1$ and put
+\[
+ Q(x)=k_r(x)/C_0(x,0),\qquad
+ g_\e(x,m)=P_\e(x,m)-Q(x)m C_\e(x,m).
+\]
+Write $g_\e=g_0+\e g_1+O(\e^2)$. Here $g_0$ is $m^2$ times a
+$C^2$ function and $g_1(x,0)=0$. Thus the quotient and integration
+in Section~\ref{app:heightder}, Steps~2--3 up to
+\eqref{eq:lateorderone}, apply to $g_\e$. To obtain $L_g$,
+replace $h_0,h_1$ by $g_0,g_1$ in $a,U,L$ of \eqref{eq:gquot}
+and \eqref{eq:latefactor}. Keep $f_0$ in the denominator and
+$f_1$ in the integral since the trajectory is unchanged.
+
+For the remaining integral set
+\[
+ A(x)=\log(m/M)+\mathbf 1_{\{x>b\}}S(x)/\e .
+\]
+It is continuous, initially zero, and
+$\e A'=m C_\e(x,m)-m_* C_0(x,m_*)+O(\ce^{-\xi/\e})$
+off $b$, by \eqref{eq:graphtrack}. On the left, $A\to0$ in $L^1$.
+Indeed the decreasing $W$ at $X(-w)$ is bounded below by a positive
+constant by \eqref{eq:nacc} and \eqref{eq:ntune} since $J(-1)<J(0)$.
+Before $X(-w)$ use bounded convergence. On the remaining length
+$O(w)$, $|\log(m/M)|=O(\mathcal L)$.
+On the right $A=\log m-\log(\delta d_t)-\log R_\e$.
+The integral of $|\log m-\log m_*|$ tends to zero by
+\eqref{eq:lowerstar}, \eqref{eq:latebranch} and domination by
+$C(1+|\log(x-b)|)$. Integrating $Q A'$ by parts therefore gives
+\begin{equation}\label{eq:clockconstant}
+ \begin{aligned}
+ T_\ext-T(x_-)-T_*={}&L_g(t)-Q(b)\log(\delta d_t)
+       +Q(x_t)\left(\log m_\delta(x_t)-\int_b^{x_t}\mathfrak c\right)\\
+    &-\int_b^{x_t}Q'(x)
+          \left(\log m_*(x)-\int_b^x\mathfrak c\right)\dd x+o(1).
+ \end{aligned}
+\end{equation}
+All errors are uniform as in Section~\ref{app:heightder}, Step~3.
+Using \eqref{eq:ntune} in \eqref{eq:clockconstant} gives
+\eqref{eq:clocklatep}, and one may use the leading term of
+\eqref{eq:ntune} also for the $o(1)$ formula.
+
+\step{Step 3. Higher degree}
+Let $p>1$. Since $\e=o(w^{1+\theta})$ we may replace $P_\e$
+by $P_0$. At $x=X(ws)$ for fixed $s<\tau$,
+\[
+ m/w^\theta\to V_\tau(s),\qquad
+ m_*/w^\theta\to(n|\alpha|/c)^{1/p}s_+^\theta
+\]
+by \eqref{eq:nacc}, \eqref{eq:ntune} and \eqref{eq:starbranch}.
+This gives the pointwise limit in \eqref{eq:clocklatehigher}.
+For $s\le-1$, $W$ is bounded below as in Step~2, so
+$m/w^\theta\le C\ce^{\alpha s^n}$. On bounded intervals
+up to a bounded $t/w$, integrating \eqref{eq:nidentity} back
+from the hit gives $W(X(ws))\ge c_4(t/w-s)$ since $M\asymp w^\theta$
+there. The resulting bound $C(t/w-s)^{-1/p}$ is uniformly integrable
+at the moving endpoint. If $t/w\to\infty$, then $W(X(ws))$ stays
+bounded away from zero on compact sets by \eqref{eq:nacc},
+\eqref{eq:ntune} and $J(s)<J_\infty$.
+
+For $x\ge b+A w$ with $A\ge1$, both $m,m_*$ are bounded below
+by $c_5(Aw)^\theta$ by \eqref{eq:lowerstar}. On this portion
+through the hit we have
+\[
+ \int |m-m_*|\dd x\le C\int |f_0(x,m)|m^{-p}\dd x
+                    \le C'\e (Aw)^{-\theta(p-1)} .
+\]
+The first inequality follows from $\partial_m(m^p C_0)\asymp m^{p-1}$.
+For the second use $\e m'=f_0+O(\e m)$ and integrate
+$\sgn(m-m_*)m^{-p}m'$ using the increasing primitive
+$m^{1-p}/(1-p)$. The boundary terms and the variation of this
+primitive at $m_*$ are $O((Aw)^{-\theta(p-1)})$.
+The last bound on the integral is $C'w^{1+\theta}A^{-\theta(p-1)}$.
+These estimates control both tails, including for $\tau=\infty$,
+and prove absolute convergence and \eqref{eq:clocklatehigher}.
+\end{proof}

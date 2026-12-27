@@ -1,0 +1,129 @@
+\subsection{Bypassing an intermediate branch}
+The leading contributions of $M_1$ and $M_2$ can cancel even
+for a family without a common proper nonzero invariant subspace.
+We compute the correction from the Gaussian tail and the paths
+with three changes of mode. Take $\dot x=\e$, $a=-2$,
+$y(a)=\delta e_1$ and a constant real matrix $B$ with zero
+diagonal in the linear equation \eqref{eq:linear} with
+\begin{equation}\label{eq:triple}
+ A=x\Id+\diag(-s,d,s)+\e B,\qquad s=x+1,\quad |d|\le1/4 .
+\end{equation}
+The middle branch leads for $-d<s<d$ if $d>0$. Write $S_d$
+for the integrated maximum and $b_d$ for its zero after the initial
+contraction. Near this zero $S_d(x)=x^2+x-1+d_+^2$, so
+$b_d=(\sqrt{5-4d_+^2}-1)/2$. Fix $b_0<v\le0.64$ and set
+$D=e_3\T V(v,a)e_1$, the projection over the entire passage.
+Write $\mathcal N$ for the standard normal distribution function,
+$P=B_{32}B_{21}$, $z=d/h$ and $q=z^2-\mathcal L/2$.
+
+\begin{proposition}\label{prop:triple}
+For \eqref{eq:triple}, uniformly for $|d|\le1/4$,
+\begin{equation}\label{eq:twopaths}
+ D=\sqrt\pi h B_{31}\ce^{-d_+^2/\e}
+ +2\pi\e B_{32}B_{21}\ce^{d_-^2/\e}\mathcal N(\sqrt2\,d/h)
+ +O(h^3\mathcal L),\qquad h=\sqrt\e .
+\end{equation}
+For $d>0$ and bounded $q$,
+\begin{equation}\label{eq:triplefine}
+ \begin{aligned}
+ D/\e&=\sqrt\pi B_{31}\ce^{-q}+2\pi P+(h/z)G(q)+O(h/z^3),\\
+ G(q)&=\pi B_{31}(B_{21}B_{12}+B_{32}B_{23})
+                       -\sqrt\pi P\ce^{-q}.
+ \end{aligned}
+\end{equation}
+For $d>0$ and $B_{31}P<0$, put $q_0=\log|B_{31}/(2\sqrt\pi P)|$.
+Fix a compact $q$ interval with $q_0$ in its interior.
+
+For all sufficiently small $\e$, $D$ has exactly one zero in
+this interval. At that zero
+\begin{equation}\label{eq:triplezero}
+ q=q_0-\frac{h G(q_0)}{2\pi P z}+O(h/z^3).
+\end{equation}
+\end{proposition}
+The calculation in Section~\ref{app:three} gives the
+first term of $G$ from the paths $1,2,1,3$ and $1,3,2,3$,
+and the second from the tail of the normal distribution.
+
+The ordering probability in \eqref{eq:twopaths} is $1/2$ at
+$d=0$, where independent whole-line integrals would give one.
+For fixed $d>0$ it tends to one. For $d>0$ and fixed nonzero
+$B_{31},P$, the modulus of the one-jump term in \eqref{eq:twopaths}
+divided by that of the two-jump term is
+\[
+ \frac{|B_{31}|\,\ce^{-q}}{2\sqrt\pi\,|P|\,\mathcal N(\sqrt2 z)}.
+\]
+Since $1/2\le\mathcal N(\sqrt2 z)\le1$, comparability is
+equivalent to bounded $q$.
+
+For instance take
+$B_{21}=B_{32}=B_{13}=1$, $B_{31}=B_{23}=-1$, $B_{12}=-2$.
+Here $G(q_0)=\pi$, so the displacement from $q_0$ is asymptotic
+to $-h/(2z)$. Any subspace invariant under all
+the $A(x,\e)$ at a fixed $\e>0$ is invariant under their differences,
+which have distinct diagonal entries for unequal $x$. The only
+coordinate subspaces invariant under this $B$ are zero and the
+whole space.
+
+Figure~\ref{fig:paths}(a) shows why a jump directly from the
+first to the third branch loses the factor $\exp(-d^2/\e)$.
+After subtracting $x$ and dividing the rates by $d>0$, the
+shaded area is one in the variable $s/d$. For panel (b) we used
+Radau in $s/h$ to integrate the normalized equation and its $q$
+derivative to $v=0.64$, with input $e_1/\e$ and the specified $B$.
+Relative and absolute tolerances were $(3\cdot10^{-11},2\cdot10^{-12})$.
+Newton iteration on $D/\e$ stopped at residual below $2\cdot10^{-11}$
+in modulus. At each numerical zero $q_{\rm num}$, set
+$z=\sqrt{\mathcal L/2+q_{\rm num}}$. The BDF residual at this
+point, with tolerances $(2\cdot10^{-11},10^{-13})$, divided by
+the Radau slope had modulus below $0.01h/(2z)$.
+The plotted ratio $(q_{\rm num}-q_0)/(-h/(2z))$ is $1.715$ at
+$\e=10^{-4}$ and $1.210$ at $10^{-12}$. Proposition~\ref{prop:signcert}
+encloses a separate zero at $\e=1/128$ by integer arithmetic.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/interference.pdf}
+\caption{Loss at a direct jump in \eqref{eq:triple} and computed
+displacements of the transfer zero (circles).}
+\label{fig:paths}
+\end{figure}
+
+Even when \eqref{eq:bracket} gives no positive lower bound, the
+projection through the whole passage at the chosen $v$ tests
+for an exact zero.
+
+\begin{corollary}\label{cor:mergehit}
+In \eqref{eq:triple}, for each fixed $M>0$ and $|D|\ge\e^M$, the
+first return satisfies
+\begin{equation}\label{eq:mergehit}
+ S_d(x_\ext)=-\e\log|D|+O(\e^2),\qquad T_\ext=(x_\ext+2)/\e .
+\end{equation}
+The unit exit vector is $(\sgn D)e_3+O(\e)$. If $B_{31}P<0$,
+there are $d(\e)\to0$ giving no return through $v$, and for every
+$b'\in[b_0,v)$ there are $d(\e)\to0$ giving $x_\ext\to b'$.
+\end{corollary}
+\begin{proof}
+The rate $-1$ leads at entry, and the maximum stays negative
+through the last meeting. Its only zero thereafter is simple.
+For all $|d|\le1/4$ take $u=0.55$, $\nu=0.9$.
+Then $\lambda=2x+1$ on $[u,v]$ and
+\[
+ \max(-1,x+d)\le0.89,\qquad S_d(u)+\nu(v-u)\le-0.085+0.081<0 .
+\]
+Thus \eqref{eq:budget} holds uniformly. With $\mathcal C=1$
+by the constant frame and zero diagonal, \eqref{eq:quotient} gives $\mathcal A_\e=\delta D/(1+O(\e))$.
+Using $\tau_p=\log(\delta)/\lambda(p)$ in
+Theorem~\ref{thm:return}(2) proves \eqref{eq:mergehit}.
+
+Shortening the interval to $b_d<v'<v$ gives a projection $D'$
+with $D=D'(1+O(\e))+O(\ce^{-\xi/\e})$ by \eqref{eq:endfilter}
+on $[a,v']$ and \eqref{eq:gapped} on $[v',v]$. Hence
+$D'=D(1+O(\e))$ for $|D|\ge\e^M$. At the zero in
+\eqref{eq:triplezero} we use $v$ itself. Then $d\to0$ and
+$\mathcal A_{\e,v}=0$, excluding return
+through $v$. Fixed nearby $q\ne q_0$ gives a power lower bound
+and hence the limit $b_0$. For $b'>b_0$ the continuous
+function $|\mathcal A_\e|\exp(S_d(b')/\e)$ varies from zero
+to a value larger than one between these choices. At an
+intermediate value of one, \eqref{eq:joinroot} gives $p=b'$.
+Take $b'<h_0<v$ in Theorem~\ref{thm:return}\textup{(2)}.
+\end{proof}

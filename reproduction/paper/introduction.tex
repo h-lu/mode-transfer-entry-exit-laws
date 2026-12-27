@@ -1,0 +1,275 @@
+\section{Introduction}\label{sec:intro}
+
+A trajectory that enters a tube around an invariant slow manifold
+can remain close to it long after stability is lost. With one
+fast variable the limiting exit often balances contraction
+against expansion along the slow orbit \cite[(1.4)]{DMS}.
+With several fast variables, how much of the contracting solution
+reaches the line that later expands?
+
+Consider $\e y'=A(x,\e)y$ in $\R^n$ with $0<\e\ll1$ and
+increasing slow coordinate $x$. From $y(a)=\delta\theta$,
+$\norm\theta=1$, $\delta>0$ fixed, we seek the first return
+to $\norm y=\delta$ after strict initial decrease. Write
+\[
+ \lambda(x)=\max_{\mu\in\spec A(x,0)}\Re\mu,\qquad
+ S(x)=\int_a^x\lambda(t)\dd t .
+\]
+Suppose $S<0$ on $(a,b)$, $S(b)=0$ and $\lambda(b)>0$.
+Two symmetric systems with identical spectra illustrate the
+problem. Take $n\ge3$, $a=-2$, $\theta=e_1$ and
+$A=R\Lambda R\T$, with $\Lambda$ diagonal and
+$\Lambda_{jj}=-1+(j-1)(x+1)$. For $R\equiv\Id$ the solution
+stays on the first line and never returns. Now let $R'=-RB$,
+$R(a)=\Id$, where $B$ is skew-symmetric with ones on the first
+subdiagonal and zeros below it. The first return is at
+\[
+ x_\ext=b+\frac{n-1}{2\lambda(b)}\e\log(1/\e)+O(\e).
+\]
+Only adjacent modes communicate in the rotating frame. Each
+of the $n-1$ necessary changes costs a factor of order $\sqrt\e$
+in amplitude (Section~\ref{sec:clockexample}).
+
+\subsection{A signed product and a test for cancellation}
+We prove a first-return law for smooth systems with positive slow
+speed and an invariant zero section (Theorem~\ref{thm:return}).
+The numbers of fast and slow variables are arbitrary and fixed.
+We require a simple real leading eigenvalue with a gap near
+entry and on a terminal interval $[u,v]$ through $b$ with
+$\lambda>0$. An initial contraction test excludes transient
+returns. A strict integral bound on the other rates prevents
+the remaining modes from returning on their own. Between the
+two end regions the spectrum may have arbitrary multiplicities.
+
+In the linear case, let $U_\e$ be the propagator. Enclose
+the crossings in disjoint fixed intervals inside $(a,u)$.
+On the complement, where the gap holds, take a smooth unit
+leading eigenvector $r$ of $A(x,0)$ and a left eigenvector $\ell$
+with $\ell r=1$. For $u\le x\le v$ form $K_\e(x)$ as the product
+of $\delta\ell(a)\theta$, the factors
+\[
+ \ce^{-(S(t)-S(s))/\e}\ell(t)U_\e(t,s)r(s)
+\]
+for the crossing intervals $[s,t]$, and the transports
+$\exp\int(\ell\partial_\e A(x,0)r-\ell r')\dd x$
+on the remaining pieces up to $x$. In the opening example
+the coupling comes entirely from the motion of the eigenvectors.
+
+If $\ell(a)\theta\ne0$, then for some $\xi>0$,
+\[
+ \ce^{-S(u)/\e}y(u)=K_\e(u)(r(u)+O(\e))+O(\ce^{-\xi/\e}).
+\]
+If also $\e\log|K_\e(b)|\to0$, the first hit is within $O(\e^2)$
+of the root near $b$ of $S(x)+\e\log(|K_\e(x)|/\delta)=0$.
+For nonlinear systems we use the leading coefficient of the
+frozen entrance orbit and a correction from the outgoing orbit.
+An $O(\e)$ shift of another slow coordinate during entry can
+change the first coupling term throughout the passage. We obtain
+errors $O(\e^2)$ in position and $O(\e)$ in physical time
+(Theorem~\ref{thm:return}\textup{(2), (3)}).
+Corollary~\ref{cor:weak} also treats a first nonzero entrance
+coefficient of positive integer order in $\e$.
+
+The second singular value after normalization decays exponentially
+on each fixed interval of positive length with a simple real
+leader and a uniform gap. In the interior we need only a
+subexponential upper bound. If the absolute remainder can mask
+the product, we subtract a small solution with zero leading
+component at $v$ and the actual slow and complementary fast data
+at $u$. The signed difference along the leading line at $u$
+then determines even order-one delays inside $[u,v]$.
+A zero difference excludes return through $v$.
+
+\subsection{How the modes exchange amplitude}
+Kaklamanos, Kuehn, Popovi\'c and Sensi \cite[Theorem~1 and \S4]{KKPS}
+study a single eigenline at a meeting of two rates and pose the
+higher-dimensional problem. They use an angular equation to
+choose between an immediate and a delayed switch of rates.
+At a common zero allowed by their six conditions as read in
+Section~\ref{sec:axis}, we test each balance with the switch
+no later than the predicted first hit (Proposition~\ref{prop:axis}).
+Both first returns tend to $1$, beyond the range of our bound
+on secondary growth.
+The immediate switch predicts $1/\sqrt2$. In the delayed case
+the positive algebraic root precedes the required switch.
+
+Hsu and Ruan \cite[preprint, Assumption~1]{HR} use invariant faces
+to construct relaxation oscillations. Borsotti \cite[(3)--(18)]{Borsotti}
+treats persistent nilpotent corrections and independent competing
+blocks. Beldiman and Halanay \cite[Theorems~3.1 and 3.5]{BH} use
+the Perron root for an irreducible transverse system and maximize
+over feeding histories for acyclic nonnegative production.
+With signed coupling a maximizing path can miss cancellation
+between contributions of equal exponential order.
+
+We compute the transfer in bounded frames and in frames
+rescaled near a defective eigenvalue. In a bounded frame with
+scalar growth and rotation in each block we integrate over the
+ordered times of block changes. Suppose the rates $\mu_i$ are
+uniformly bounded in $C^{r+1}$, $r\ge1$, with
+$\max_{0\le m\le r}|(\mu_i-\mu_j)^{(m)}(x)|\ge c>0$ for all
+$i\ne j$ and all $x$. For bounded coupling, after removing
+growth at the pointwise maximum, the total absolute contribution
+of $j$ changes is at most
+\[
+ C^{j+1}\e^{j/(r+1)}
+ \big(\log(1/\e)\big)^{\mathbf1_{\{r=1\}}\lfloor j/2\rfloor}.
+\]
+This is sharp for each fixed $j$ without a minimum separation
+(Theorem~\ref{thm:ordered}). In the three-mode system
+\eqref{eq:triple} the leader changes at $-1\pm d$ for $d>0$.
+In this case, with fixed nonzero couplings, the direct and
+two-step terms have comparable moduli precisely when
+$d^2/\e-\tfrac12\log(1/\e)=O(1)$.
+For opposite signs we locate the zero of the full projection
+in this range, including a correction from three-step paths
+(Proposition~\ref{prop:triple}).
+
+In Figure~\ref{fig:passage}(a) the leader changes twice while
+$S$ decreases. For the example following Proposition~\ref{prop:triple}
+take $a=-2$, $y(a)=\delta e_1$, $u=0.55$ and $v=0.64$. In panel (b) the
+label on $i\to j$ is the coefficient of $\e$ in $A_{ji}$.
+Both paths contribute to $\ce^{-S(v)/\e}e_3\T U_\e(v,a)e_1$.
+We integrate over all ordered locations of the mode changes
+in \eqref{eq:ordered}. Since the scalar growth factors are
+positive, the contributions have opposite signs. At a zero of
+the full projection the balance $S(b)=0$ still holds, yet there
+is no return through $v$ (proof of Corollary~\ref{cor:mergehit}).
+If we know only that one interval factor in $K_\e$ vanishes,
+\eqref{eq:matchflat} gives an exponentially small upper bound
+on the magnitude of the signed difference at $u$.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/passage.pdf}
+\caption{Leading mode (strip) and two signed paths in \eqref{eq:triple}
+for $0<d\le1/4$ (schematic, not to scale). A dashed arrow
+denotes a negative coupling.}
+\label{fig:passage}
+\end{figure}
+
+Oscillations within bounded blocks can also give exponential
+loss. For the analytic linear pair \eqref{eq:complexpair} we
+calculate two competing terms by contour integration. With fixed
+frequency difference $0\le\nu\le5/2$ the limiting hit is
+$\min(\sqrt{5+\nu^2},3)$. Varying $\nu$ with $\e$ near cancellation
+gives every limit in $[3,4]$ and regions of no return through $4$
+(Theorem~\ref{thm:frequency} and Corollary~\ref{cor:complexzeros}).
+
+For Jordan blocks of maximal length $k\ge3$ satisfying
+Definition~\ref{def:levels}
+we rescale near the crossing to separate the change in integrated
+growth from the loss in projection. Suppose the scale $\alpha$
+of \eqref{eq:unfoldscale} gives $\eta=\e/\alpha^2\to0$ at
+least as fast as a power of $\e$. For each fixed $K>0$,
+Theorem~\ref{thm:weights} uses $O_K(1/\eta)$ iterated integrations
+to compute the scaled transfer with relative error $O(\eta)$
+plus absolute error $O(\exp(-K/\eta))$.
+
+Consider a single reduced Jordan chain \eqref{eq:chainweight}
+of length $k$ with distinct increasing real slopes. Suppose the
+$(k,1)$ entry has order $\e^m$ with negative leading coefficient
+at the crossing, $2m<k$. The other entries below the diagonal
+are $O(\e^{p_{ij}})$ with $p_{ij}>m(i-j+1)/k$ throughout the
+crossing interval. A conjugate pair leads between two turns.
+Assume this is the sole leading crossing in
+Theorem~\ref{thm:return}, with finite entrance order and terminal
+interval $[u_T,v_T]$. For $k\ne4$, when the oscillatory factor
+stays bounded away from zero, $x_\ext-b$ has order $\e^{2m/k}$
+and sign opposite to $\cos(2\pi/k)$ (Theorem~\ref{thm:negative}
+and \eqref{eq:negmove}). For all $k>2m$, including $k=4$,
+we can approach cancellation by varying only $\e$. Some sequences
+give no hit through $v_T$, and others realize each limit $b'\in[b,v_T)$
+(Corollary~\ref{cor:reszeros}).
+
+Related transition problems include nearby turning points
+\cite[\S1]{FP}, stability-loss delay near exceptional points
+\cite[\S I]{Milburn} and passage through two such points
+\cite[\S I]{MMG}. H\"oller, Read and Harris
+\cite[preprint, pp.~1--3]{Holler} consider loops in a fixed
+Jordan stratum with the bottom left connection entry off the
+nonpositive real axis. Christensen and Kristiansen
+\cite[Theorem~1.2]{CK} compute exponentially small splitting at
+analytic slow passage through a Hopf bifurcation. Here the
+observable is the first hit of a fixed sphere from a prescribed
+vector, which requires control of small projections down to
+their zeros.
+
+\subsection{When the integrated rate has a multiple zero}
+Now let $\lambda(b)=0$, keeping a simple real leading line and
+positive slow speed. In \cite[preprint, \S1]{HK} the slow motion
+itself degenerates. Here there is no other evolving slow coordinate
+near exit. Write $n\ge2$ for the order of the zero of $S$ and
+choose $x=X(t)$ with $X(0)=b$, $S(X(t))=\alpha t^n$. Under
+\eqref{eq:contactin} let $Y$ be the linear continuation and
+$d_\e=\norm{Y(b)}/\delta$. For linear exit an odd $n$ always gives
+contact. For even $n$ contact occurs exactly when $\log d_\e\ge H_*$
+with $H_*$ as in \eqref{eq:heightthreshold}.
+
+For the error bound \eqref{eq:logit} we need exact data.
+Partition a short interval about zero at all zeros of $f^{(j)}$,
+$1\le j<n$, where $f(t)=\e\log(\norm{Y(X(t))}/\delta)$.
+The first cell $[l,r]$ with $f(l)f(r)\le0$ contains the first hit,
+if one occurs. An endpoint zero gives the exact hit.
+For an interior hit, the exact cell and the values of $f^{(j)}$
+at both ends, $0\le j<n$, give a polynomial estimate with error
+at most $C\e$ times the distance to the nearer endpoint
+(Theorem~\ref{thm:contact}).
+
+Suppose the first nonlinear term has degree $p+1$ throughout
+the terminal neighborhood and nonzero projection $c$ on the
+oriented leading line at $b$. On the incoming ray
+\eqref{eq:ray} we scale the linear data by $d/d_\e>0$,
+with $\e\log d\to0$ and no earlier hit. For small fixed
+$\delta$ and then small fixed $T_0>0$, $c<0$ excludes return
+through $X(T_0)$
+(Lemma~\ref{lem:ncone}, \eqref{eq:nradial} and
+Corollary~\ref{cor:actualinput}).
+
+Now take $c>0$. The critical scale is $d\asymp\e^{(n-1)/(np)}$.
+Odd $n$ always gives a return. For even $n$ there is a return
+through $X(T_0)$ exactly for $d\ge d_{T_0}$. Here $d_{T_0}$ is
+the unique height on this ray giving first hit at $X(T_0)$
+(Theorem~\ref{thm:nmass}).
+
+In this even case write $x_\ext=X(t_\ext)$. Let $I(t)$ be the
+integral from $b$ to $X(t)$ of the unstable eigenvalue on the
+positive frozen equilibrium branch.
+If $\Delta=d/d_{T_0}-1\to0$ from above and
+$-\e\log\Delta\to h_*\in[0,\infty]$, distinct rates
+$0<h_*<I(T_0)$ give distinct interior limits $I^{-1}(h_*)$
+of $t_\ext$. The limit is zero for $h_*=0$ and $T_0$ for
+every $h_*\ge I(T_0)$ by \eqref{eq:lateexit}. We compute the
+prefactor and clock (Theorem~\ref{thm:late} and
+Corollary~\ref{cor:nclock}). Relative accuracy $O(\e)$ in $d$
+alone cannot resolve exponentially small excesses.
+
+\step{Organization}
+Sections~\ref{sec:law}--\ref{sec:proof} prove the first-return law
+and test its limits for two modes. Sections~\ref{sec:merging}--\ref{sec:frequency}
+compute the transfer in bounded frames and
+Sections~\ref{sec:groups}--\ref{sec:signed} treat Jordan groups.
+For transverse exit, \eqref{eq:combined} combines powers and
+\eqref{eq:wexit} compares growth with projection loss.
+Section~\ref{sec:clockexample} gives the clock for the opening
+example with another slow coordinate. The rotating planes in
+Section~\ref{sec:frequency} require a separate norm test.
+Sections~\ref{sec:contact}--\ref{sec:feedback} pass from
+\eqref{eq:contactin} to nonlinear contact on the incoming ray.
+Appendices~\ref{app:pair}--\ref{sec:criticalchain} prove the transfer
+estimates, \ref{app:contact}--\ref{app:late} the nonlinear estimates
+and \ref{app:checks} finite enclosures.
+
+\step{Conventions and notation}
+We use Euclidean norms and their operator norms, including on
+complex spaces, unless otherwise specified. A left eigenvector is
+a row acting linearly on columns. Orthogonal projections and
+Hermitian parts use the usual conjugate transpose. All smooth
+data are $C^\infty$ unless a finite regularity is specified.
+We take $\e\downarrow0$, $h=\sqrt\e$, $\mathcal L=\log(1/\e)$,
+$x_\pm=\max(\pm x,0)$ and $\log^+x=\max(\log x,0)$ for $x>0$,
+with $\log^+0=0$. We write $A\asymp B$ for positive quantities
+whose ratio is bounded above and away from zero, and $A\gg B$
+when $B/A\to0$. A quantity flat in $\e$ is $O(\e^N)$ for every
+fixed positive integer $N$. A leading eigenvalue has maximal
+real part. A prime is a derivative in the current independent
+variable.

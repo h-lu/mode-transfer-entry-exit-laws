@@ -1,0 +1,59 @@
+\subsection{Evaluation at a prescribed hit}\label{app:shoot}
+For the comparison following \eqref{eq:numbranch}, $I(t)/\e$
+reaches $9645.67$. We compute the logarithm of the variation
+to avoid forming a factor of order $10^{-4189}$. Set $s=x/w$,
+$u=w f$, $z=w^2 g$, $\mathsf L=\log f$,
+$\mathsf Q=\log(\partial_{\log d} \mathsf L)$ and
+$R=\ce^{-\mathsf Q}\partial_{\log d}g$. At fixed $x$ the derivatives
+are with respect to the incident height. In the variable $s$,
+\[
+ \begin{aligned}
+ \mathsf L'&=-2s+f+0.8wg,& wg'&=f^2-g,\\
+ \mathsf Q'&=f+0.8wR,& wR'&=2f^2-R-wR\mathsf Q'.
+ \end{aligned}
+\]
+We impose $g=\mathsf Q=R=0$ at $s=x_-/w$ and
+$u^2+z^2=\delta^2$ at $s=t/w$. Thus
+$d=w\exp(\mathsf L(x_-/w)+(x_-/w)^2)/\delta$. At the right endpoint
+put $V=\frac12\partial_x(u^2+z^2)$ along the solution.
+Implicit differentiation gives
+\[
+ A=-\e\log(-\partial_t\log d_t)
+ =\e\left(\mathsf Q+\log\frac{u^2+zw^2R}{V}\right).
+\]
+The scaled variation is $wJ(t/w)\exp((I-A)/\e)$. For $k=1+u$
+the excess time is $\int_{x_-/w}^{t/w} f\dd s-\e^{-1}\int_0^t u_*\dd x$.
+We use three-point Gauss quadrature on each collocation cell
+for the first integral. Since the clock coefficient $Q(x)$ of
+Section~\ref{app:clock}, Step~2, equals one and $\mathfrak c=0$,
+the prediction from \eqref{eq:clockconstant} is
+$\log(m_\delta(t)/(\delta d_t))+L_g(t)$. We use $d_t$ from
+collocation, without substituting the leading term of \eqref{eq:ntune}.
+
+For $I(t)$ and the unscaled baseline $\int_0^t u_*\dd x$ we
+used SciPy 1.18.0 adaptive quadrature (\texttt{quad}) with
+absolute tolerance $10^{-14}$ and default relative tolerance
+$1.49\cdot10^{-8}$. For the two branch integrals in $L$ and $L_g$
+of \eqref{eq:latefactor} and Section~\ref{app:clock}, Step~2,
+we set both tolerances to $10^{-13}$.
+
+For the outgoing terms $U_h=U$ in \eqref{eq:gquot} and its clock
+analogue $U_g$, write the frozen graph at $t$ as $z=Z(u)$.
+Then $h_0=0.8(uZ'-Z)$ and $g_0=-0.8Z$. We integrate the
+differences from their equilibrium values in frozen fast time
+up to the circle. Put $m=u_*(t)$, $v=Z'(m)$, $q=Z''(m)$.
+At $u=m+r_0$ we initialize $(Z(u)-Z(m))/r_0$ by $v+qr_0/2$
+and $Z'(u)$ by $v+qr_0$. For $(U_h,U_g)$ we start with the
+linear term $0.8r_0(mq,-v)/\Lambda_*(t)$.
+
+At $w=1/1600$ we used binary64 cubic collocation with relative
+residual tolerances $2\cdot10^{-8}$ and $10^{-8}$. Uniform meshes
+augmented geometrically near the hit gave final grids of $6516$
+and $7613$ nodes, respectively. We paired these runs with DOP853
+on the outgoing orbit at $(r_0,\mathrm{rtol})=(10^{-9},10^{-12})$
+and $(10^{-10},2\cdot10^{-13})$, with absolute tolerance
+$10^{-3}\mathrm{rtol}$. At 13 significant digits the two values
+of $I$ agree, as do the two values of $A$. At this precision the
+absolute changes in the scaled variation, $B$, excess time and
+clock prediction were $9.07\cdot10^{-11}$, $10^{-13}$,
+$1.4\cdot10^{-11}$ and $1.75\cdot10^{-10}$, respectively.

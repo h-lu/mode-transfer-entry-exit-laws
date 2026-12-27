@@ -1,0 +1,105 @@
+\section{Two defective planar passages}\label{app:pair}
+We compare \eqref{eq:angleswitch} from \cite[Theorem~1]{KKPS}
+with the first hits for \eqref{eq:axis}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:axis}]
+We check applicability, solve both linear equations and
+bound the cubic perturbation.
+
+\step{Step 1. Assumptions and candidate roots}
+We use items 1--6 as stated in Section~\ref{sec:axis}.
+The axis is invariant for every $\e>0$ (item~1). Equilibria
+satisfy $y_1(\det A+\chi y_1^2)=0$, hence $y=0$ since $\det A>0$
+off zero and $\chi(0)>0$. For items~2--4 and~6, $\mu_1=x$ and
+$\mu_2=2x$ or $q(x)$. The ordered rates increase strictly,
+meeting and vanishing only at $0$ with the single eigenline
+$\R e_1$. At $x_0=-1<x_*$ the radial derivative is negative.
+The projections of $e_2$ onto the incoming line along the other
+eigenline are $(1,-1)\T$ and $(4/5,0)\T$, respectively.
+
+For $A_R$ both individual balances occur at $1>0$, verifying
+item~5. With the angular convention
+\eqref{eq:angleKK},
+\[
+ \Phi=-\sin^2\vartheta-2x^2\cos^2\vartheta+
+                       3x\cos\vartheta\sin\vartheta.
+\]
+Thus $(\alpha,\beta,\gamma,\rho)=(-1,3/2,-2,0)$ and
+$\lambda_{\rm ang}=3$. The printed plus sign would give
+$3/\sqrt{17}$. Either value selects the immediate switch.
+With $s=x_*=0$, \eqref{eq:angleswitch} reads $-1/2+x_1^2=0$.
+
+For $A_I$ the branch $S_0$ is $\vartheta=0$, invariant in the
+angular equation of the linearization for every $\e>0$.
+Here $\beta=1/2$, $\gamma=\rho=0$ and $\lambda_{\rm ang}=1$
+for either sign. Write $F_i(x)=\int_{-1}^x\mu_i$, so
+$F_1=(x^2-1)/2$ and $F_2=x^2-1-(x^3+1)/12$.
+We have $F_2(1)<0$, $F_2(2)>F_1(2)>0$, and $F_2,F_2-F_1$
+increase on $(0,2]$. This verifies item~5. Since
+$\Phi_\vartheta(x,0,0)=q(x)-x$, the switch requires
+$F_2(\tilde x)=F_1(\tilde x)$. Thus \eqref{eq:angleswitch}
+with $s=\tilde x$ reduces to $F_2(x_1)=0$.
+Its positive root satisfies $1<x_1<\tilde x<2$.
+
+\step{Step 2. Linear returns}
+With $\chi=0$, the solution for $A_I$ has
+\[
+ y_2/\delta=\ce^{F_2/\e},\qquad
+ y_1/\delta=\ce^{F_1/\e}
+            \frac1\e\int_{-1}^x\ce^{(F_2-F_1)(s)/\e}\dd s .
+\]
+For $x$ near $1$, $F_2-F_1<0$ on $(-1,x]$ with derivative
+$-5/4$ at $-1$. Integrating by parts near $-1$ leaves an
+exponentially small contribution off this neighborhood and gives
+$y_1/(\delta\ce^{F_1/\e})=4/5+O(\e)$ uniformly. Thus $y_2$ is
+exponentially small, the direction tends to $e_1$ and radial
+growth is positive. The symmetric part is negative definite
+near entry and the formulas give exponential decay on compact
+subintervals of $(-1,1)$, proving \eqref{eq:axisreturns} for $A_I$.
+
+For $A_R$ the frozen entrance orbit divided by $\delta$ is $(r-r^2,-r+2r^2)\T$, $r=\ce^{-T}$, in fast time $T$.
+The deficit of its squared norm from one is
+$(1-r)(5r^3-r^2+r+1)>0$ for $0<r<1$, with strict initial decrease.
+
+Set $P(x)=\exp((x^2-1)/(2\e))$ and
+$y=\delta P(U,xU+V)\T$. Then $\e U'=V$,
+$\e V'=xV-\e U$ and $(U,V)(-1)=(0,1)$.
+Since $(U-xV/\e)'=(x/\e)(U-xV/\e)$, we obtain
+\[
+ V=1-\e^{-1}\int_{-1}^x P(t)\dd t,\qquad U=(P+xV)/\e .
+\]
+Uniformly near $x=1$, two integrations by parts near each
+endpoint, with an exponentially small integral on a fixed
+middle interval, give
+\[
+ V=-\e+O(\e^2)-\frac{P}{x}(1+\e/x^2+O(\e^2)),\qquad
+ U=-x+O(\e)-\frac{P}{x^2}(1+O(\e)).
+\]
+At $x=1+\e\xi$ with bounded $\xi$, $t=\ce^\xi$, we obtain
+\[
+ y/\delta=-(t+t^2,t+2t^2)\T+O(\e).
+\]
+The differentiated error in $\xi$ is $O(\e)$ by the equation
+and the limiting norm increases from zero to infinity with
+positive derivative. For sufficiently negative $\xi$ near $x=1$,
+$\norm y/\delta\le C P<1$. On compact subintervals of $(-1,1)$
+the formulas give exponential decay and at entry the frozen
+contraction permits Lemma~\ref{lem:entrycut}. This proves
+\eqref{eq:axisreturns} for the linear equations.
+
+\step{Step 3. Effect of the cubic term}
+For both matrices $S(x)=\int_{-1}^x\lambda$ satisfies
+$S\le-7/16$ on the support of $\chi$ and $S(1)\le1/2$.
+For $Y=\ce^{-S/\e}y$ the extra term in $\e Y'$ is
+$-\chi\ce^{2S/\e}Y_1^3e_2$. By \eqref{eq:subexpo} the normalized
+linear solution is at most $\ce^{\eta/\e}$ for any fixed small
+$\eta>0$ and sufficiently small $\e$. On twice this bound
+Duhamel's formula gives a difference at most
+$C\e^{-1}\exp((-7/8+4\eta)/\e)$, closing the estimate by continuity.
+Thus for small enough $\eta$ the error in $y$ is exponentially
+small through a fixed neighborhood of $1$, also in the fast
+derivative.
+The solutions agree before the support. Both linear hits are transverse
+with positive radial speed bounded below at fixed $\delta$, so the
+expansions persist.
+\end{proof}

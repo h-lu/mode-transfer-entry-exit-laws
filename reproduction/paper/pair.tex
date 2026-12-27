@@ -1,0 +1,105 @@
+\subsection{A defective pair and the order of first returns}\label{sec:axis}
+At a common zero of two rates with a single eigenline, we test
+two angular balances under the requirement that the switch occur
+no later than the predicted first return. The actual first hits
+lie beyond the range of \eqref{eq:budget}.
+
+We specify the reading of \cite[pp.~562--568]{KKPS}.
+For their smooth system (4), $\dot x=\e$, $\dot y=Z(x,y,\e)$,
+the critical manifold is $y=0$. In (5b)--(6) we use the fast
+Jacobian $A=D_y Z(x,0,\e)$, thus $A_{21}=\partial_{y_1} Z_2$
+where the printed definition repeats $A_{12}$.
+Write $\xi_+\ge\xi_-$ for its eigenvalues at $\e=0$.
+Their $\mu_1$ follows $\xi_+$ to the meeting $x_*$, then
+$\xi_-$, and $\mu_2$ follows the other rate.
+With entry at $x_0<x_*$, Assumption~1 on an interval $I$ requires
+\begin{enumerate}
+\item invariance of $y=0$ for every $\e>0$,
+\item real nondecreasing $\xi_\pm$ on $I$,
+\item a zero in $I$ for at least one rate, unique for each rate
+that vanishes,
+\item exactly one meeting $x_*\in I$,
+\item $x_*<\min(b_1,b_2)$, where $b_i$ is the nontrivial zero
+of $\int_{x_0}^x\mu_i$ after entry, taken as $+\infty$ if absent,
+\item geometric multiplicity one at $x_*$.
+\end{enumerate}
+We allow $x_*$ to be a common zero as in items 3--4.
+The nonzero meeting values discussed on p.~564 are outside
+the following examples.
+
+For the angle $\vartheta$ modulo $\pi$ of the linearized solution,
+direct differentiation gives
+\begin{equation}\label{eq:angleKK}
+ \dot\vartheta=\Phi=
+ A_{21}\cos^2\vartheta-A_{12}\sin^2\vartheta
+       +(A_{22}-A_{11})\cos\vartheta\sin\vartheta .
+\end{equation}
+Equation (9c) there prints a plus on the sine square.
+At the meeting angle and $\e=0$, put
+\[
+ (\alpha,\beta,\gamma,\rho)=\tfrac12
+ (\Phi_{\vartheta\vartheta},\Phi_{x\vartheta},\Phi_{xx},\Phi_\e),
+ \qquad \lambda_{\rm ang}=(\rho\alpha+\beta)/\sqrt{\beta^2-\gamma\alpha}
+\]
+as in (18)--(19). Denote the angular graphs of $\mu_1,\mu_2$
+by $S_0,Z_0$ and the first angle by $\vartheta_1(x)$.
+For entry into a sufficiently small fixed cylinder $\norm y\le\delta$
+at $x_0$, Theorem~1 there gives exit at $x_1+o(1)$, with no stated
+restriction on the entry angle.
+We write their balances (20)--(22) as
+\begin{equation}\label{eq:angleswitch}
+ \begin{gathered}
+ \int_{x_0}^{s}\mu_1\dd x+\int_s^{x_1}\mu_2\dd x=0,\\
+ s=\begin{cases}
+ x_* & \lambda_{\rm ang}\ne1\ \text{or}\ (\lambda_{\rm ang}=1\ \text{and }Z_0\ \text{invariant}),\\
+ \tilde x & \lambda_{\rm ang}=1\ \text{and }S_0\ \text{invariant}.
+ \end{cases}
+ \end{gathered}
+\end{equation}
+Here $\tilde x>x_*$ solves
+$\int_{x_0}^{\tilde x}\Phi_\vartheta(x,\vartheta_1(x),0)\dd x=0$.
+Invariance is for their angular system (11) at positive $\e$.
+We require $x_1\ge s$ to respect the order of events described
+in their proof.
+
+Let $\chi$ be smooth and nonnegative, supported in $(-1/4,1/4)$,
+with $\chi(0)>0$. On $-1\le x\le2$ consider
+\begin{equation}\label{eq:axis}
+ \dot x=\e,\qquad \dot y=A(x)y-\chi(x)y_1^3e_2,\qquad
+ y(-1)=\delta e_2 ,
+\end{equation}
+where $y(-1)$ denotes the value on the initial $x$ section.
+Take either of the matrices
+\begin{equation}\label{eq:axisAB}
+ A_R=\begin{pmatrix}0&1\\-2x^2&3x\end{pmatrix},\qquad
+ A_I=\begin{pmatrix}x&1\\0&q(x)\end{pmatrix},\qquad
+ q(x)=2x-x^2/4 .
+\end{equation}
+\begin{proposition}\label{prop:axis}
+Both systems satisfy items 1--6 on $I=[-1,2]$ with $x_0=-1$,
+and $y=0$ is the entire critical set there. For every sufficiently
+small fixed $\delta>0$ the first returns are
+\begin{align}
+ A_R\colon\quad &x_\ext=1+\e\log t_*+O(\e^2),
+   & (t_*+t_*^2)^2+(t_*+2t_*^2)^2&=1,\quad t_*>0,\notag\\
+ A_I\colon\quad &x_\ext=1+\e\log(5/4)+O(\e^2).\label{eq:axisreturns}
+\end{align}
+For $A_R$, \eqref{eq:angleswitch} with $s=x_*$ gives
+$x_1=1/\sqrt2$. For $A_I$, \eqref{eq:angleswitch} with $s=\tilde x$
+has a positive algebraic root $1<x_1<\tilde x$ and no solution
+with $x_1\ge\tilde x$.
+\end{proposition}
+Appendix~\ref{app:pair} proves the proposition by direct solution.
+For $A_R$ both eigendirections contribute at the hit. For $A_I$
+the component on the faster line is exponentially small when
+the slower one returns. To check \eqref{eq:budget}, fix $0<u<b$. The slower rate
+on the right is $x$ and
+\[
+ S(u)+\int_u^1 x\dd x=
+ \begin{cases}
+ u^2/2 & (A_R),\\
+ u^2/2-u^3/12 & (A_I).
+ \end{cases}
+\]
+Both stay positive under an $O(\e)$ change in the upper limit. Thus neither hit can be
+deduced by extending Theorem~\ref{thm:return}(2) to that section.

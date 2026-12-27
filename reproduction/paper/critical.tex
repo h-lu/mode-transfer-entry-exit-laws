@@ -1,0 +1,418 @@
+\section{The connection on the square-root scale}\label{sec:criticalchain}
+
+Under \eqref{eq:critweight} we remove the nonintegrable terms
+at both ends of the scaled interval. One scalar on the whole
+line then gives the first coefficient. At a cancellation we
+continue the expansion to any prescribed finite order.
+
+\subsection{The limiting equation and the two end exponents}
+Assume Definition~\ref{def:levels}, $\xi=0$ and
+\eqref{eq:critweight}. We allow $k=2$. Use the same initial frame
+and the same reduction prescription as the order $J$ increases.
+Set $h=\sqrt\e$, $t=(x-c)/h$, $b_{ij}=1+a_i-a_j$ and
+$D_h=\diag(h^{a_i})$ as in \eqref{eq:grades}. After removing $\lambda_c$, the reduced equation is
+\begin{equation}\label{eq:criteq}
+ Z_t=F_h(t)Z,\qquad
+ F_h=tD_0(x)+U(h,x)+
+    \left[\sum_{m=1}^J h^{2m-b_{ij}}(\mathsf E_m)_{ij}(c+ht)\right]_{ij}.
+\end{equation}
+Here $F_0$ means the smooth extension to the spatial scale
+$h=0$ on bounded intervals. The surviving terms in
+the brackets are Taylor monomials of degree $b_{ij}-2m\ge0$.
+Use $q_h(t)=\max\{td_1(x),td_{n_c}(x)\}$.
+
+On each tail set $\varsigma=\sgn t$, $r=|t|$, $a=hr$,
+$x=c+\varsigma a$. Use $j_*=1$ on the left, $j_*=n_c$ on the
+right and $D_r^{\rm out}=\diag(r^{a_i-a_{j_*}})$ as in
+\eqref{eq:tailframe}. After subtracting $q_h$ and changing frame
+by $D_r^{\rm out}$, the generator for $\partial_t$ is $rH(a,z)$
+with $z=r^{-2}$ and
+\begin{equation}\label{eq:tailmatrix}
+ \begin{aligned}
+ H&=H_0+\sum_{m=1}^J z^m H_m,\qquad
+ H_0=\varsigma(D_0(x)-d_{j_*}(x)\Id)+U(a,x),\\
+ H_m&=\left[a^{2m-b_{ij}}(\mathsf E_m)_{ij}(x)\right]_{ij}
+        -\mathbf1_{\{m=1\}}\varsigma\diag(a_i-a_{j_*}).
+ \end{aligned}
+\end{equation}
+The diagonal correction in $H_1$ comes from differentiating
+$D_r^{\rm out}$. All coefficients are smooth at $a=0$ by
+\eqref{eq:critweight}. The simple eigenvalue zero of $H_0$ has a
+uniformly stable complement. On the left let $l$ be dual to the
+leading column $e_1$, on the right $p$ dual to $e_{n_c}\T$. Set
+\[
+ P_0=\Id-e_1(l-e_1\T)\quad\text{on the left},\qquad
+ P_0=\Id+(p-e_{n_c})e_{n_c}\T\quad\text{on the right}.
+\]
+These smooth bounded changes with bounded inverses separate the
+zero eigenvalue at index $j_*$, with
+$(P_0^{-1}\partial_aP_0)_{j_*j_*}=0$. Put
+\begin{equation}\label{eq:critnu}
+ g_{1,\varsigma}(a)=(P_0^{-1}H_1P_0)_{j_*j_*},\qquad
+ \nu_\varsigma=g_{1,\varsigma}(0).
+\end{equation}
+In this entry the derivative of $D_r^{\rm out}$ contributes zero.
+
+Let $W_0$ propagate \eqref{eq:criteq} at $h=0$ after subtraction
+of $q_0(t)$ everywhere and of $\nu_\varsigma/r$ for $r\ge1$.
+For fixed sections $u<c<v$ in the interval of the reduction,
+write $a_-=c-u$, $a_+=v-c$, and set
+\begin{equation}\label{eq:critdata}
+ \mathfrak C=\lim_{X,Y\to\infty} e_{n_c}\T W_0(Y,-X)e_1,\qquad
+ G_h=\exp\left(\sum_{\varsigma=\pm1}
+       \int_1^{a_\varsigma/h}\frac{g_{1,\varsigma}(hr)}r\dd r\right).
+\end{equation}
+At $\mathfrak C=0$ the order of the transfer depends on higher
+derivatives of a scalar pairing across the bounded interval.
+
+\begin{theorem}\label{thm:critical}
+Assume Definition~\ref{def:levels} at $\xi=0$ with
+\eqref{eq:critweight}, keeping the initial frame and reduction
+prescription fixed as $J$ increases. The limit in \eqref{eq:critdata} exists with error
+$O(X^{-2}+Y^{-2})$.
+For fixed unperturbed data it is entire in the polynomial
+coefficients contributed by the $\mathsf E_m$ to $F_0$. With
+$\lambda_\e^*=\lambda$, \eqref{eq:poly} holds, and with $T_*$
+from \eqref{eq:Jmap},
+\begin{equation}\label{eq:critformula}
+ V_\e(v,u)=h^{k-1}G_h(\mathfrak C T_*+O(h)),\qquad
+ G_h\asymp h^{-\nu_--\nu_+}.
+\end{equation}
+Either $V_\e(v,u)=O(\e^M)$ for every $M$, or
+\begin{equation}\label{eq:critorder}
+ \begin{aligned}
+ V_\e(v,u)&=\e^\beta
+   \big((1+h\kappa+\e\mathcal L\gamma)C T_*+O(\e)\big),\\
+ \beta&=(k-1+j-\nu_--\nu_+)/2,\qquad C\ne0 .
+ \end{aligned}
+\end{equation}
+To determine $j$ we first fix an integer $Q\ge2$, put
+$L_0=Q+2$ and choose $J$ as in Step~1. The subscript $L$ in
+$b_L,C_L,G_L$ denotes this truncation at order $L_0$.
+For $C_L$ in \eqref{eq:CL} we test $C_L^{(i)}(0)/i!$ in order
+for $i=0,\ldots,Q-2$. The first nonzero term gives $j=i$ and
+\eqref{eq:critlog} gives the corrections as in Step~4.
+If none occurs we increase $Q$ and repeat. Vanishing for
+arbitrarily large $Q$ implies flatness. In particular $j=0$ exactly when
+$\mathfrak C\ne0$.
+The estimates are uniform on compact sets of regular sections
+straddling the crossing.
+\end{theorem}
+
+\begin{proof}
+We isolate the terms in the tail exponents whose high derivatives
+need not be integrable. We can then differentiate the propagation
+between the two infinite ends to any required order.
+
+\step{Step 1. Reduction on the tails}
+Fix an integer $Q\ge2$ and put $L_0=Q+2$, $B_\nu=|\nu_-|+|\nu_+|$.
+Use $J>4(k+L_0+B_\nu+1)$. Extend $H_0,H_m$ smoothly to $a\ge0$
+on each side by composing with a smooth map into the original
+domain, equal to the identity through the physical cut and constant
+farther out. This preserves the gap. On the tail,
+\[
+ r^{-1}\partial_t=\varsigma z(a\partial_a-2z\partial_z)
+\]
+on functions of $a,z$. Construct $P=P_0+\sum_{m=1}^{L_0}z^m P_m$
+and block diagonal $B=\sum_{m=0}^{L_0}z^m B_m$ from
+\begin{equation}\label{eq:diagcrit}
+ H P-\varsigma z(a\partial_a-2z\partial_z)P=P B+O(z^{L_0+1}).
+\end{equation}
+Here $B_0=P_0^{-1}H_0P_0$. At order $m\ge1$ let $F$ be the
+coefficient in $P_0^{-1}$ times the residual in \eqref{eq:diagcrit}
+(left side minus $P B$) with unknowns omitted. We solve
+$[B_0,P_0^{-1}P_m]+F=B_m$ by taking $B_m$ equal to the block
+diagonal of $F$, setting the diagonal blocks of $P_0^{-1}P_m$
+to zero and using \eqref{eq:sylvester} off the diagonal.
+The coefficients have bounded derivatives.
+For $g_{m,\varsigma}=(B_m)_{j_*j_*}$ the case $m=1$ agrees with
+\eqref{eq:critnu}, since $(P_0^{-1}\partial_a P_0)_{j_*j_*}=0$.
+
+Choose a large fixed $R_0$ so $P$ is uniformly invertible for
+$r\ge R_0$. In addition to $q_h$ subtract on these tails
+\begin{equation}\label{eq:critren}
+ b_L(t,h)=\sum_{m=1}^{L_0}r^{1-2m}g_{m,\varsigma}(hr).
+\end{equation}
+Set $b_L=0$ elsewhere. In $P$ coordinates on a tail the
+normalized generator is
+\begin{equation}\label{eq:crittail}
+ \Lambda+\mathcal R,\quad
+ \Lambda_{j_*j_*}=0,\quad
+ \mathfrak a(\Lambda_{\rm comp})\le-\xi r,\quad
+ \norm{\partial_h^m\mathcal R}\le C_m r^{m-2L_0-1}.
+\end{equation}
+Here $\Lambda=r B-b_L\Id$ is block diagonal with complementary
+block $\Lambda_{\rm comp}$ and
+$\norm{\partial_h^m\Lambda}\le C_m r^{m+1}$. These bounds follow
+from \eqref{eq:diagcrit} and $\partial_h a=r$. At $h=0$ we can
+choose $R_0$ uniformly on compact sets of complex coefficients of
+the polynomial perturbation of $F_0$.
+
+\step{Step 2. Differentiation at infinity}
+On a tail interval of outer radius $R$, the block diagonal
+propagator has $h$ derivatives of orders $m\le Q$ bounded by
+$C_m R^m$. Indeed in time $\dd U=r\dd t$ the matrix
+$\Lambda_{\rm comp}/r$ is uniformly stable with $U$ derivative
+$O(r^{-2})$ since $a\partial_a$ of every extended coefficient
+is bounded. For $R_0$ large, \eqref{eq:metric} gives decay
+$C\exp(-\xi_1\Delta U)$. The $j$th derivative in $h$ of this
+matrix is $O(r^j)$. Repeated variation of constants thus bounds
+the $m$th derivative of the complementary propagator by
+$C_m R^m(1+\Delta U)^m\exp(-\xi_1\Delta U)$. Its scalar
+counterpart is the identity before differentiation.
+
+In these coordinates propagate $e_1$ from $-\infty$ and the
+test row $e_{n_c}\T$ back from $+\infty$ by iterated integration
+in $\mathcal R$ about the block diagonal evolution.
+The outermost unperturbed column or row is constant. For $l\ge1$
+insertions all other intervals have outer radius at most the
+largest integration radius. After $m\le Q$ differentiations the
+sum of norms at this order is at most
+\[
+ \frac{C_Q^{\,l+1}(2l+1)^Q}{l!}
+ \left(\int_{R_0}^\infty r^{Q-2L_0-1}\dd r\right)^l .
+\]
+Here a power of the largest radius is bounded by the product of
+those powers. Summability gives $C^Q$ dependence up to $h=0$.
+At $R\ge R_0$ the tests are $e_1+O(R^{-2L_0})$ and
+$e_{n_c}\T+O(R^{-2L_0})$ by the undifferentiated bound.
+Denote the column at $-R_0$ by $v_-$ and the row at $R_0$ by
+$m_+$. Put $T_\pm=(D_r^{\rm out}P)(\pm R_0)$. If $W_h^c$ propagates
+\eqref{eq:criteq} with $q_h$ removed from $-R_0$ to $R_0$, the scalar
+\begin{equation}\label{eq:CL}
+ C_L(h)=m_+ T_+^{-1} W_h^c T_- v_-
+\end{equation}
+is $C^Q$.
+
+At $h=0$, $P^{-1}(D_r^{\rm out})^{-1}e_1=e_1+O(r^{-2})$ on the left and
+$e_{n_c}\T D_r^{\rm out}P=e_{n_c}\T+O(r^{-2})$ on the right.
+The propagators in the reduced coordinates are bounded by
+\eqref{eq:crittail} and the series estimate. Put
+$b_1(t,h)=g_{1,\varsigma}(hr)/r$ on $r\ge1$ and zero elsewhere.
+Then $b_L-b_1=O(r^{-3})$ at infinity, so its omitted integrals
+cost $O(X^{-2}+Y^{-2})$. Consequently
+\[
+ \mathfrak C=C_L(0)\exp\left(\int_\R(b_L-b_1)(t,0)\dd t\right)
+\]
+with the claimed convergence rate in \eqref{eq:critdata}.
+The approximants in that limit are entire, including the
+exponential of the linear functionals $\nu_\pm$. Convergence
+is locally uniform in the complex coefficients.
+
+\step{Step 3. The end tests}
+On a physical tail the change of coordinates is $D_hD_r^{\rm out}P$.
+The diagonal entries of $D_hD_r^{\rm out}$ are $a^{a_i}$ on
+the left, $h^{k-1}a^{a_i-k+1}$ on the right. Both tail and central
+changes are bounded with inverse $O(h^{1-k})$ and bounded conversions
+between scaled frames at $R_0$. Restoring $b_L$ on any subinterval
+costs at most $C h^{-B_\nu}$ since
+$g_{1,\varsigma}(a)=\nu_\varsigma+O(a)$.
+Thus \eqref{eq:poly} holds with $M=(k-1+B_\nu)/2$ for the truncated
+group under \eqref{eq:phase}.
+
+At $u$ convert the infinite incident column to the group by
+$D_hD_r^{\rm out}P$. At $v$ convert the infinite row by the inverse and
+multiply by $h^{k-1}$. By Step~2, $P=P_0+O(h^2)$ at these fixed
+sections, and the tests become $e_1+O(h^2)$ and $e_{n_c}\T+O(h^2)$.
+Their exact pairing through the normalized group propagator is
+\[
+ h^{k-1} G_L C_L(h),\qquad
+ G_L=\exp\left(\int_{-a_-/h}^{a_+/h} b_L(t,h)\dd t\right).
+\]
+By Lemma~\ref{lem:ends} these changes of end tests cost a
+relative $O(h^2)$ and an exponentially small absolute remainder,
+since $e_1$ is the leading column at $u$ and $e_{n_c}\T$ the leading
+row at $v$ for the unperturbed group. The reduction residual
+costs $O(\e^{J-2M})$ by \eqref{eq:duhamel}. This proves the full
+polynomial bound and
+\begin{equation}\label{eq:critfull}
+ V_\e(v,u)=h^{k-1}G_L\left(C_L(h)(T_*+O(h^2))+O(h^Q)\right),
+\end{equation}
+since $G_L\asymp h^{-\nu_--\nu_+}$ by the same integral estimate
+as for the subinterval bound. The end changes in restoring the
+separated group are $\Id+O(\e)$ in frame coordinates. Moreover
+$G_L/G_h=\exp(\int_\R(b_L-b_1)(t,0)\dd t)(1+O(h))$.
+Indeed $\partial_h(b_L-b_1)(t,h)=O(r^{-2})$ on the outer tails
+and omission past the ends costs $O(h^2)$.
+This proves \eqref{eq:critformula}.
+
+\step{Step 4. Higher orders}
+Expand the scalar integral in \eqref{eq:critren} to obtain
+\begin{equation}\label{eq:critlog}
+ \log G_L=(\nu_-+\nu_+)\log(1/h)+c_0+c_1 h+
+         \tfrac14\sum_\varsigma g_{2,\varsigma}''(0)\e\mathcal L+O(\e).
+\end{equation}
+Here $c_0,c_1$ denote scalar coefficients of this integral.
+For $m=1$ the contribution on each side is
+\[
+ \nu_\varsigma\log(a_\varsigma/(hR_0))+
+ \int_{h R_0}^{a_\varsigma}
+            (g_{1,\varsigma}(a)-\nu_\varsigma)\frac{\dd a}{a} .
+\]
+For $m\ge2$ integrate the constant and linear terms
+$r^{1-2m}(g_{m,\varsigma}(0)+hr g_{m,\varsigma}'(0))$
+from $R_0$ to infinity. Extending past $a_\varsigma/h$ costs
+$O(h^2)$. At $m=2$ the quadratic term gives
+$\tfrac12 h^2g_{2,\varsigma}''(0)\log(1/h)+O(h^2)$.
+The integrated cubic remainder is $O(h^2)$, as is the integrated
+quadratic remainder for $m>2$.
+
+Write $C_i=C_L^{(i)}(0)/i!$ using \eqref{eq:CL}. If the first nonzero term occurs at
+$j\le Q-2$, \eqref{eq:critfull} and \eqref{eq:critlog} give
+\eqref{eq:critorder} with
+\[
+ C=\ce^{c_0}C_j,\qquad \kappa=c_1+C_{j+1}/C_j,\qquad
+ \gamma=\tfrac14\sum_\varsigma g_{2,\varsigma}''(0).
+\]
+Otherwise \eqref{eq:critfull} is $O(h^{k-1-\nu_--\nu_++Q-1})$.
+Increase $Q$ and repeat. A finite outcome is independent of the
+extensions, $R_0$ and truncation orders by uniqueness of the four
+coefficients in the operator expansion. If no finite order succeeds,
+the bound gives flatness. At finite order the leading map has the
+range and kernel of $T_*$, so in Theorem~\ref{thm:return} and
+Corollary~\ref{cor:weak} we can use \eqref{eq:combined}.
+\end{proof}
+
+\subsection{Zeros at criticality and corners of higher order}
+We complete the comparison with Theorem~\ref{thm:negative}
+for a chain \eqref{eq:Jgroup}, $k\ge3$, with distinct ordered
+real slopes and sole perturbation $\e^m\omega(x)e_ke_1\T$.
+When $2m\ge k$ this term has order $h^{2m-k}$ in \eqref{eq:criteq}.
+Let $\mathfrak C_k(w)$ be the limit in \eqref{eq:critdata} with
+$F_0=t\diag(d_i(c))+N+w e_ke_1\T$ and $\nu_\pm=0$.
+For even $k$ this gives the critical coefficient. For odd $k$
+the equation is auxiliary, since a constant nonzero corner in
+$F_0$ would require a half-integral power of $\e$.
+
+\begin{proposition}\label{prop:critzeros}
+We have
+\begin{equation}\label{eq:critder}
+ \mathfrak C_k(0)=0,\qquad
+ \mathfrak C_k'(0)=\sqrt{2\pi/(d_k(c)-d_1(c))}.
+\end{equation}
+The coefficient is positive on $(0,\infty)$ and has infinitely many
+sign-changing zeros on $(-\infty,0)$. If $2m=k$ and the full
+equation in cyclic coordinates has constant slopes and just the
+corner perturbation with constant $\omega$ at such a zero,
+then $\norm{V_\e(v,u)}=O(\ce^{-c_0/\e})$ for some $c_0>0$.
+For $2m>k$ and $\omega(c)\ne0$ we have, allowing variable slopes
+and $\omega(x)$,
+\begin{equation}\label{eq:weakchain}
+ V_\e(v,u)=\e^{m-1/2}
+ \left(\omega(c)\mathfrak C_k'(0) r_+(v)\ell_-(u)
+                         +O(h^2+h^{2m-k})\right)
+\end{equation}
+in the cyclic coordinates, with $r_+(v),\ell_-(u)$ as in
+\eqref{eq:Jmap}. With separated modes the formula, multiplied by
+$R(v)$ on the left and $L(u)$ on the right, holds if the reduced group has just this perturbation through an
+order $J$ satisfying also $J>2M+m+1$ with $M=(k-1)/2$.
+\end{proposition}
+\begin{proof}
+We first vary the corner at zero, then at large negative values,
+and finally compare finite and infinite sections at a zero.
+
+\step{Step 1. The first derivative}
+To include odd $k$, take
+$F_h=t\diag(d_i(x))+N+z\omega(x)e_ke_1\T$ and subtract just
+$q_h$. For $z$ in a compact complex set the normalized propagator
+is uniformly bounded on all subintervals for small $h\ge0$.
+Indeed for large $r=|t|$, $F_h/r$ has a diagonalizing matrix
+$\Id+O(1/r)$ with $t$ derivative $O(r^{-2})$ by simplicity and
+$hr=O(1)$. The characteristic polynomial
+$\prod_i(\lambda-\varsigma d_i(x))-r^{-k}z\omega(x)$ of $F_h/r$ gives
+eigenvalue corrections $O(r^{-k})$. Thus in $t$ the leading
+diagonal rate after subtraction is $O(r^{-2})$ since $k\ge3$,
+and the rest have real parts $\le-\xi r$. The frame derivative
+and leading correction are integrable.
+At $h=0$ lengthening the tails beyond $-X,Y$
+changes the incident column at $-X$ and the test row at $Y$ from
+$e_1,e_k\T$ by $O(1/X),O(1/Y)$ respectively. This follows by
+the same integration, using the constant coordinate column and
+row in diagonal coordinates. Thus $\mathfrak C_k$ exists locally
+uniformly and is entire, taking $\omega=1$.
+
+For the finite sections $-a_-/h,a_+/h$ write $W_h$ for this
+normalized propagator. At $z=0$ an input along $e_1$ remains on
+that line. After one insertion of $\omega e_ke_1\T$ its last
+coordinate evolves by the diagonal rate. Thus
+\[
+ \left.\partial_z(e_k\T W_h e_1)\right|_{z=0}=
+ \int_{-a_-/h}^{a_+/h}\omega(c+ht)
+ \exp\left(-\int_0^t s(d_k-d_1)(c+hs)\dd s\right)\dd t .
+\]
+For $h=0$ and $\omega=1$ the Gaussian integral gives
+\eqref{eq:critder} by local uniform convergence. For $h>0$ the
+integral differs from $\omega(c)\mathfrak C_k'(0)$ by $O(h^2)$.
+Indeed Taylor expansion under the integral has a first-order
+odd term and second derivatives bounded by a polynomial times
+$\ce^{-c_0t^2}$, with exponentially small tails for the first
+two terms. Cauchy's estimate gives a scalar remainder $O(|z|^2)$
+for $|z|\le1/2$. Taking $z=h^{2m-k}$ for $2m>k$ gives
+\eqref{eq:weakchain} since $h^{k-1}z=\e^{m-1/2}$.
+Here we used Lemma~\ref{lem:ends} after conjugation by $D_h$,
+and \eqref{eq:duhamel} for the optional residual. For $w>0$
+the series \eqref{eq:ordered} in the off-diagonal entries of
+$F_0$ on finite intervals at unit scale has nonnegative terms.
+The one-insertion term alone gives $w\mathfrak C_k'(0)>0$ in
+the limit.
+
+\step{Step 2. Large negative corner}
+For $w=-R^k$ put $t=R s$ and write $Z=\diag(R^{i-1})\widetilde Z$.
+The new equation has the form \eqref{eq:negF} with
+$F_\e=F_\circ$ at $\omega=-1$, independent variable $s$ and
+$\eta=R^{-2}$. Let $J_1$ be $J_+$ at $|\omega|=1$.
+Changing the normalization from the diagonal maximum to the
+actual spectral abscissa, apply Steps~1 and~2 of the proof of
+Theorem~\ref{thm:negative} in Section~\ref{app:negative} and the
+phase in Corollary~\ref{cor:constantphase}. This gives
+\begin{equation}\label{eq:largecritical}
+ \mathfrak C_k(-R^k)= R^{k-1}\ce^{R^2 J_1\cos(2\pi/k)}
+ \big(2C_+\cos(R^2\Theta_0+\psi_k)+O(R^{-2})\big).
+\end{equation}
+Here $C_+,\Theta_0,\psi_k$ are as in Corollary~\ref{cor:constantphase}
+at $\omega=-1$, using the two infinite exterior intervals.
+Indeed the total variations of $r,\ell$ on the exterior intervals
+stay bounded up to the angle endpoints $\pm\pi/2$. Hence the
+estimate $P+O(\eta)$ from Section~\ref{app:negative}, Step~1,
+is uniform as the outer sections recede. The exponent difference
+converges by \eqref{eq:rotatedaction}.
+Conjugation contributes $R^{k-1}$ to the entry.
+Since $C_+,\Theta_0>0$, the signs alternate at successive
+integer multiples of $\pi$ in the cosine argument for large $R$.
+There is a sign-changing zero for each sufficiently large $j$ with
+$R^2\Theta_0+\psi_k=(j+1/2)\pi+O(1/j)$ by comparison on either
+side of the cosine zero. All zeros are isolated by
+\eqref{eq:critder} and analyticity.
+
+\step{Step 3. Finite sections at criticality}
+For constant data and $2m=k$ the normalized scaled equation is
+exactly the one defining $\mathfrak C_k(\omega)$. In the continued tail
+calculation of Theorem~\ref{thm:critical} all data can be taken
+independent of $a$. The pairing of the exact infinite end tests
+through the finite interval is zero because $C_L(h)=C_L(0)=0$.
+There is no truncation residual. Step~3 of the proof of
+Theorem~\ref{thm:critical} converts the two tests to $e_1+O(h^2)$
+and $e_k\T+O(h^2)$ at the physical sections. In \eqref{eq:endfilter}
+their pairing with $r_+(v)\ell_-(u)$, including the directional
+errors, is $1+O(h^2)$. Their zero transmission therefore leaves
+only the exponential error of Lemma~\ref{lem:ends}.
+\end{proof}
+
+For example, take $k$ even, $k\ge4$, $a=-2$, $c=-1$,
+$\lambda_c=-1$, $d_i=2(i-1)/(k-1)$ and input $e_1$.
+The frozen entrance contracts along $e_1$, and the limiting
+balance for the top rate is $b=(\sqrt5-1)/2$.
+For $2m=k$ and constant $\omega$ at a negative zero of
+$\mathfrak C_k$, there is no return through $b+d$ for some fixed
+$d>0$. By linearity, Lemma~\ref{lem:entrycut} excludes a hit
+on $(a,a_0]$ and Lemma~\ref{lem:middle} from $a_0$ to a fixed
+regular section $u_T\in(c,b)$. Proposition~\ref{prop:critzeros}
+gives $\ce^{-S(u_T)/\e}\norm{y(u_T)}=O(\ce^{-c_0/\e})$
+for some $c_0>0$. By \eqref{eq:gapped} the same bound holds
+through $b+d$ after normalization. Choose $d$ so $S(b+d)<c_0$.
+For every nearby fixed $\omega$ with $\mathfrak C_k(\omega)\ne0$,
+the limit is $b$ by \eqref{eq:critformula},
+Theorem~\ref{thm:return}\textup{(3)} and linearity. For nonzero $\omega$ the family has
+no common nonzero proper invariant subspace, by the distinct slopes
+and the directed cycle. For $\omega=0$ and no other perturbation
+this input stays on the first line forever.

@@ -1,0 +1,139 @@
+\subsection{Several intervals with a leading conjugate pair}
+The same calculation applies to several coupled blocks if each
+turn involves an isolated pair. Return to the \emph{interior}
+interval $[u,v]=I_j$, $u<c<v$, and $T_*$ in \eqref{eq:Jmap}. Use
+Definition~\ref{def:levels} with $k\ge3$, $\xi=0$,
+$\alpha=\e^{1/k}$, $\eta=\e/\alpha^2$ and $J=6(k+2)$. Take
+$\lambda_\e^*=\mathfrak a(A_*)$ without the extra term in
+\eqref{eq:wnorm}. The limit of $F_\e$ in \eqref{eq:scaled} is
+\[
+ F(t)=tD_0(c)+\mathsf P,\qquad
+ \mathsf P_{ij}=U(0,c)_{ij}+
+       \mathbf1_{\{a_i=k-1,\ a_j=0\}}(\mathsf E_1(c))_{ij} .
+\]
+Suppose the rightmost eigenvalue of $F(t)$ is real, simple and
+strictly dominant outside finitely many disjoint bounded closed
+intervals of positive length. On each interval require a leading
+pair separated in real part from the rest. Its discriminant
+has simple zeros at the ends and is negative in the interior.
+On each slightly extended interval $[l_j,r_j]$ assume a smooth
+real row $p_j(t)$ such that $p_j$ and $p_jF$ restrict to independent
+rows on the pair. Choose the extensions disjoint.
+
+\begin{corollary}\label{cor:windows}
+Under these hypotheses the conclusion \eqref{eq:wgrowth} holds
+with $\lambda_\xi=\lambda$ and $\mathcal J_{\e,\xi}$ replaced by
+\[
+ \mathcal J=\int_\R
+ \big(\mathfrak a(F(t))-\max\{td_1(c),td_{n_c}(c)\}\big)\dd t .
+\]
+The normalized propagator satisfies \eqref{eq:poly} with
+$M=(k-1)/k+(1-2/k)/3$, and
+\begin{equation}\label{eq:severalcos}
+ V^*(v,u)=\alpha^{k-1}
+   \left(\mathcal B_\e T_*\prod_j 2\cos(\Theta_{\e,j}/\eta)+O(\eta)\right),
+ \qquad 0<b_1\le |\mathcal B_\e|\le b_2 .
+\end{equation}
+Compute $Q_j,\Theta_{\e,j},\mathcal H_{\e,j}$ by
+Construction~\ref{con:window} on $[l_j,r_j]$, including the variation
+of the first coordinate $p_j(t)$ in the frame derivative.
+To obtain $\mathcal B_\e$, compose \eqref{eq:ptran} on the regular
+pieces, inserting at each extended interval the map
+\[
+ r(l_j)\ \longmapsto\
+ \ce^{\mathcal H_{\e,j}}\left(\frac{Q_j(l_j)}{Q_j(r_j)}\right)^{1/4}
+ \frac{p_j(l_j)r(l_j)}{p_j(r_j)r(r_j)}\, r(r_j)
+\]
+between its two leading lines. Take the $(n_c,1)$ entry of the
+result. Here $r(t)$ is a unit leading vector in the scaled frame
+on each regular piece. The empty product of cosines is one.
+\end{corollary}
+The proof in Section~\ref{app:windows} shows why the power of
+$\eta$ in the subinterval bound is independent of the number of
+pairs.
+
+If the cosine product is $O(\eta)$, \eqref{eq:severalcos} need
+not determine the sign. To use \eqref{eq:warbitrary} in
+Theorem~\ref{thm:weights}, keep $[u,v]$, $A_*$ through $J=6(k+2)$,
+the tests in \eqref{eq:Jmap} and all rates outside $[u,v]$ fixed.
+Use a subscript $+$ for the rate
+\eqref{eq:wnorm} and corresponding quantities, leaving the present
+rate $\lambda_\e^*=\mathfrak a(A_*)$ unmarked. For small $\e$,
+\begin{equation}\label{eq:renorm}
+ \begin{aligned}
+ I_\chi&=\int_{t_u}^{t_v}\chi_\eta\dd t
+       =2R_0 C_0(\eta\log(1/\eta))^{1/(n_c+1)},\\
+ \lambda_{\e,+}^*-\lambda_\e^*&=\alpha\chi_\eta,\quad
+ S_+^*(v)-S^*(v)=\alpha^2 I_\chi,\\
+ D_{\e,+}^*&=\ce^{-I_\chi/\eta}D_\e^*,\qquad
+ \mathfrak d_{\e,+}=\mathfrak d_\e+I_\chi .
+ \end{aligned}
+\end{equation}
+Indeed $\dd x=\alpha\dd t$ in \eqref{eq:phase}. Beyond $v$,
+$\ce^{S_+^*/\e}K_{\e,+}=\ce^{S^*/\e}K_\e$. At a zero both losses are
+infinite. Although $I_\chi=o(1)$, it exceeds the $O(\eta)$ error
+in \eqref{eq:wcap}. Apply \eqref{eq:wcap} to
+$\min(\mathfrak d_{\e,+},K)$ with fixed $K$. The finer root
+estimate in Corollary~\ref{cor:weightloss} requires
+$\limsup\mathfrak d_{\e,+}<K$ and the full $S_+^*$.
+
+\subsection{Relative accuracy when the scaled gap persists}
+Without turns in Corollary~\ref{cor:windows}, two corrections
+to the scaled transport retain $O(\e^2)$ accuracy in position
+under Theorem~\ref{thm:return}(3), without solving the full group equation.
+
+Use $H=F_\e/\langle t\rangle$, $\langle t\rangle=(1+t^2)^{1/2}$
+and $\partial=\partial_\tau$ with $\dd\tau=\langle t\rangle\dd t$. Write $\Lambda,r,\ell$ for the
+simple leading eigenvalue of $H$, its unit column and its dual.
+Set $G=H-\Lambda\Id-r\ell$ and define
+\begin{equation}\label{eq:Jtransport}
+ \begin{aligned}
+ X_0&=r,\qquad
+ X_{j+1}=G^{-1}\left(\partial X_j+
+       \sum_{i=0}^j((\partial\ell)X_i)X_{j-i}\right),\quad j=0,1,\\
+ X&=r+\eta X_1+\eta^2 X_2,\\
+ B_\e^{\rm reg}&=e_{n_c}\T r(t_v)
+       \exp\left(\int_{\tau(t_u)}^{\tau(t_v)}(\partial\ell)X\dd\tau\right)
+       \ell(t_u)e_1 .
+ \end{aligned}
+\end{equation}
+
+\begin{proposition}\label{prop:corrected}
+Assume the hypotheses of Corollary~\ref{cor:windows} with
+no intervals of complex growth. Let $r_0,\ell_0$ be the unit
+leading column and its dual for
+$\sin\phi\,D_0(c)+\cos\phi\,\mathsf P$ on $[-\pi/2,\pi/2]$, with
+$r_0(-\pi/2)=e_1$, $r_0(\pi/2)=\sigma_0 e_{n_c}$.
+Then \eqref{eq:poly} holds with $M=(k-1)/k$, and
+\begin{equation}\label{eq:corrected}
+ \begin{aligned}
+ V^*(v,u)&=\alpha^{k-1}\left(B_\e^{\rm reg}T_*+O(\e)\right),\\
+ B_\e^{\rm reg}&=\sigma_0\exp\left(-\int_{-\pi/2}^{\pi/2}
+                  \ell_0 r_0'\dd\phi\right)+O(\alpha).
+ \end{aligned}
+\end{equation}
+For the single chain of \eqref{eq:chainweight} with $m=1$,
+$\omega>0$, the constant in the second line is $C_+$ of
+\eqref{eq:homdata}. More generally if $D_0(c)$ is diagonal and
+$\mathsf P$ is nonnegative and irreducible the gap is automatic,
+$\sigma_0=1$, and $\mathcal J>0$ in Corollary~\ref{cor:windows}.
+\end{proposition}
+
+Section~\ref{app:corrected} proves this refinement. The first line of
+\eqref{eq:corrected} uses the current transport, since the error
+$O(\alpha)$ in the limiting constant would cost $O(\e\alpha)$
+in position. Consider finitely many groups satisfying
+Proposition~\ref{prop:corrected} at fixed positive distances
+from one another. Let $k_*$ be their greatest chain length.
+Suppose Theorem~\ref{thm:return} applies with finite entrance order,
+and for all remaining transfers, normalized by $\lambda$, we
+have $\e^M\le |D_j|\le \e^{-M}$ with some fixed $M>0$. Then
+\[
+ x_\ext=b-\frac{\e^{2/k_*}}{\lambda(b)}
+          \sum_{c:\ k(c)=k_*}\mathcal J_c+o(\e^{2/k_*}),
+\]
+where $\mathcal J_c$ denotes the integral of Corollary~\ref{cor:windows}
+at $c$. Indeed $\e\log|K_\e|=O(\e\mathcal L)$, so the largest
+changes in $S^*$ in \eqref{eq:joinroot} give this formula even
+if their sum vanishes. The more accurate root uses the full $S^*$
+and the first line of \eqref{eq:corrected}.

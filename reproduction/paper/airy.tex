@@ -1,0 +1,314 @@
+\section{Airy propagation and the phase of a homogeneous chain}\label{sec:airy}
+We give uniform error bounds through the two turns of
+Section~\ref{sec:signed}, evaluate the phase shift for
+$F_\e=F_\circ$, and refine the transport when the gap persists.
+
+\subsection{Transmission across two turning points}
+To compute the cosine in \eqref{eq:fullneg}, we need the angle
+to additive accuracy $o(1)$. We keep the full potential $Q$
+when estimating the propagation.
+
+\begin{lemma}\label{lem:air}
+On a fixed interval $[l_0,r_0]$ let $Q$ be real with exactly two
+simple zeros in the interior, negative between them and positive
+outside. Allow $Q$ to vary in a compact family in $C^6$ with these
+properties. Let $W$ propagate $(w,\eta w')\T$ for $\eta^2w''=Qw$,
+normalized by $\exp(-\eta^{-1}\int\sqrt{Q_+})$ on each interval,
+where $Q_+=\max(Q,0)$. Put
+\[
+ B(t)=(|Q(t)|+\eta^{2/3})^{-1/4},\qquad
+ \Theta=\int_{l_0}^{r_0}\sqrt{(-Q)_+}\dd t .
+\]
+Uniformly for $l_0\le s\le t\le r_0$ we have
+$\norm{W(t,s)}\le C B(t)B(s)$. Writing $q_l=\sqrt{Q(l_0)}$,
+$q_r=\sqrt{Q(r_0)}$, we have
+\begin{equation}\label{eq:air}
+ W(r_0,l_0)=
+ 2\sqrt{q_l/q_r}\cos(\Theta/\eta)
+ \binom{1}{q_r}\frac{(1,1/q_l)}{2}+O(\eta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We approximate through each zero and then multiply. The Airy
+functions $\operatorname{Ai},\operatorname{Bi}$ solve $Y''(z)=zY(z)$
+with Wronskian $1/\pi$ \cite[(9.2.7)]{Airy}.
+
+\step{Step 1. One zero}
+Split at the midpoint between the zeros. On each half, with zero $t_0$,
+take $\zeta$ of the sign of $Q$ satisfying
+\[
+ \tfrac23|\zeta(t)|^{3/2}=\left|\int_{t_0}^t\sqrt{|Q(s)|}\dd s\right|.
+\]
+Then $\zeta(\zeta')^2=Q$. Factoring out $|t-t_0|^{3/2}$
+in the integral gives uniform $C^4$ bounds and $|\zeta'|\ge c>0$.
+Use the two functions
+\[
+ (w_A,w_B)=\sqrt{\pi}\,\eta^{-1/6}|\zeta'|^{-1/2}
+   \big(\operatorname{Ai},\operatorname{Bi}\big)(\zeta/\eta^{2/3}),
+\]
+whose columns $(w,\eta w')\T$ have determinant $\sgn\zeta'$ and
+solve the equation
+with $Q$ replaced by $Q+\eta^2 R$, where
+$R=(|\zeta'|^{-1/2})''/|\zeta'|^{-1/2}$ is uniformly bounded.
+
+For $Q>0$ set $I=2\zeta^{3/2}/3$. Away from the zero the two columns,
+up to $O(\eta)$ after removal of their exponentials, are
+\[
+ \tfrac12\ce^{-I/\eta}\binom{Q^{-1/4}}{-\sgn(\zeta')Q^{1/4}},
+ \qquad \ce^{I/\eta}\binom{Q^{-1/4}}{\sgn(\zeta')Q^{1/4}} .
+\]
+For $Q<0$ set $\psi=2|\zeta|^{3/2}/(3\eta)+\pi/4$ and
+$s_0=\sgn\zeta'$. Away from the zero the column matrix is
+$M_{s_0}(\psi)+O(\eta)$, where
+\begin{equation}\label{eq:airymatrix}
+ M_{s_0}(\psi)=
+ \begin{pmatrix}
+ |Q|^{-1/4}\sin\psi& |Q|^{-1/4}\cos\psi\\
+ -s_0|Q|^{1/4}\cos\psi& s_0|Q|^{1/4}\sin\psi
+ \end{pmatrix}.
+\end{equation}
+These formulas follow by the chain rule from
+\cite[(9.7.5)--(9.7.12)]{Airy}. The same asymptotics and boundedness
+on compact argument sets give column bounds $C B(t)\ce^{\mp I(t)/\eta}$,
+with $I=0$ on the oscillatory side. In the determinant formula
+for propagation, $|I(t)-I(s)|\le\int_s^t\sqrt{Q_+}$ on each half.
+Hence the normalized propagator $W_0$ of the two columns has the
+claimed kernel bound.
+
+\step{Step 2. Error and multiplication}
+The first-order generator error is $O(\eta)$. In the integral
+equation divided by $B(t)B(s)$ the Gronwall exponent is at most
+$C\eta\int B^2=O(\eta)$ by simplicity of the zeros. Hence
+$\norm{W-W_0}\le C\eta B(t)B(s)$ on each half. The estimates
+compose at the midpoint where $B$ is bounded.
+
+At $l_0$ the $w_A$ column ($\zeta'<0$) grows forward with
+normalized initial coefficient $q_l^{1/2}(1,1/q_l)+O(\eta)$.
+At $r_0$ only $w_B$ contributes to leading order.
+Use \eqref{eq:airymatrix} at the midpoint with $s_0=-1$ on the
+left, $+1$ on the right. The coefficient of the right $w_B$ in
+the left $w_A$ is, up to $O(\eta)$,
+\[
+ e_2\T M_{+1}(\psi_r)^{-1}M_{-1}(\psi_l)e_1
+       =\sin(\psi_l+\psi_r)=\cos(\Theta/\eta).
+\]
+Multiplying by the right column $q_r^{-1/2}(1,q_r)\T$ gives
+\eqref{eq:air}, since the other endpoint exponentials are
+uniformly small.
+\end{proof}
+
+\subsection{Evaluation of the complex transport}\label{app:transport}
+The factor $2$ in \eqref{eq:cosshift} comes from the two
+Airy connections. To determine the remaining constant we need
+the phase of the transport up to each turning point.
+
+\begin{proof}[Proof of Corollary~\ref{cor:constantphase}]
+We continue the transport integral off the negative axis and then
+identify its boundary value with the first variation of the two
+real integrals in \eqref{eq:window}.
+
+\step{Step 1. Transport on the slit plane}
+For the root $l_G$ in Step~1 of the proof of
+Lemma~\ref{lem:twoactions}, set
+\[
+ g_i=l_G-td_i(c),\quad \Sigma=\sum_i g_i^{-1},\quad
+ f_i=\prod_{j<i}g_j,\quad \widehat f_i=(\Sigma g_i f_i)^{-1}.
+\]
+Since $\Sigma=p_t'(l_G)/G\ne0$, the cyclic equations give a
+right column $f$ and dual $\widehat f$. Their transport $P_G$
+in \eqref{eq:ptran} is invariant under $f\mapsto a f$,
+$\widehat f\mapsto a^{-1}\widehat f$ for smooth nonzero $a$,
+by integration of $a'/a$.
+The limit $C(G)=\lim_{X,Y\to\infty}e_k\T P_G(Y,-X)e_1$
+is holomorphic on the slit plane. Indeed, on the left the
+product relation gives $f_i=O(|t|^{i-1-k})$ for $i>1$,
+$\widehat f_i=O(|t|^{1-i})$ and $\widehat f_1=1+O(|t|^{-k})$.
+The simple-root expansion after scaling by $|t|$ gives one more
+inverse power on differentiation. Hence $\widehat f f'=O(|t|^{-k-1})$.
+On the right the same product argument with column $f/f_k$ and
+dual $f_k\widehat f$ gives this bound on the integrand. The tail
+estimates are locally uniform even near the chosen negative $G$,
+with truncation error $O(X^{-k}+Y^{-k})$.
+
+For real $G>0$ let $h_i=\widehat f_i f_i$ and
+$\xi_i=(i-(k+1)/2)/k$. With primes denoting $t$ derivatives,
+\begin{equation}\label{eq:positivefactor}
+ \mathcal E=\Sigma^{-1/2}\prod_i g_i^{\xi_i}
+ \quad\text{satisfies}\quad \mathcal E'/\mathcal E=-\widehat f f'.
+\end{equation} In fact $\prod_i g_i=G$ gives
+$0=\sum_i g_i'/g_i$ and $t g_i'=g_i+t l_G'-l_G$.
+Consequently $t g_i'/g_i=1-kh_i$, whence
+\[
+ t \widehat f f'=\sum_i(i-1)h_i-\frac k2\left(1-\sum_i h_i^2\right),
+ \qquad t\Sigma'/\Sigma=-1+k\sum_i h_i^2 .
+\]
+These identities give the logarithmic derivative, including at
+zero by continuity.
+
+For $r=f/\norm f$ we therefore have
+$-\ell r'=(\log(\norm f\mathcal E))'$. As $t\to-\infty$,
+$g_{i+1}\sim |t|D_i^-$ and $g_1=G/\prod_{j>1}g_j$.
+As $t\to+\infty$, $g_i\sim tD_i^+$ for $i<k$ and
+$g_k=G/\prod_{j<k}g_j$. Thus $\norm f\sim1$ on the left and
+$\norm f\sim f_k=G/g_k$ on the right. Substitution gives
+\begin{align*}
+ \lim_{t\to-\infty}\norm f\mathcal E&=
+ G^{1/(2k)}\prod_{i=1}^{k-1}(D_i^-)^{i/k-1/2},\\
+ \lim_{t\to+\infty}\norm f\mathcal E&=
+ G^{1-1/(2k)}\prod_{i=1}^{k-1}(D_i^+)^{i/k-1/2}.
+\end{align*}
+Taking the ratio gives $C(G)=(G/|\omega|)^{1-1/k}C_+$.
+For positive $\omega$ the finite-end error is
+$O(\alpha^k)=O(\eta)$, proving the assertion in that case.
+For negative $\omega$ the upper boundary value of $C(G)$ at
+$\omega$ equals $C_+\exp(i\psi_k)$ by analytic continuation.
+
+\step{Step 2. Passage to the real integrals}
+On $[l_0,r_0]$ choose the smooth pair frame analytically in $G$
+near $\omega$ by projection, with the same first coordinate as in
+Construction~\ref{con:window}. Write
+$a=a_0+\eta a_1+O(\eta^2)$, $b_0=b_{00}+\eta b_{01}+O(\eta^2)$,
+$Q=Q_0+\eta Q_1+O(\eta^2)$ there. For the complex simple root
+$l_G=a_0/2+\sqrt{Q_0}$, the following identity holds away from
+the zeros of $Q_0$.
+\begin{equation}\label{eq:complextransport}
+ -\widehat f f'=\frac{a_1}2+\frac{Q_1}{2\sqrt{Q_0}}
+                          -\frac{Q_0'}{4Q_0}.
+\end{equation}
+Indeed, insert $\exp(\eta^{-1}\int l_G)\varphi(f+\eta v)$
+formally. At first order, left multiplication by $\widehat f$
+gives $\varphi'/\varphi=-\widehat f f'$. The first reduced
+coordinate after removal of the exponential is $\varphi+O(\eta)$
+since the frame correction starts at order $\eta$. In the scalar
+equation the coefficient of the unknown correction vanishes by
+$l_G^2=a_0l_G+b_{00}$. Thus
+$(2l_G-a_0)\varphi'/\varphi=-l_G'+a_1l_G+b_{01}$.
+Substituting $Q_1=b_{01}+a_0a_1/2-a_0'/2$ gives
+\eqref{eq:complextransport}, an identity of coefficients valid
+without a uniform simple-root approximation.
+
+As $G$ approaches $\omega$ vertically from above, $\sqrt{Q_0}$
+tends to the positive root outside the turns and to $i\sqrt{-Q_0}$
+between them. Indeed $\partial_G Q_0=2/p_t''(l)>0$ at each turn
+by the double-root expansion. Thus $|Q_0|^{-1/2}$ is bounded by
+a constant times the inverse square root of the distance to the
+nearest turn. Both passages near zero are on the upper side, so
+the net change of argument of $Q_0$ tends to zero. The integral of
+$-Q_0'/(4Q_0)$ in \eqref{eq:complextransport} therefore gives
+the factor $(Q_0(l_0)/Q_0(r_0))^{1/4}$ at the boundary. The real
+and imaginary parts of the remaining integral are
+\[
+ \int\frac{a_1}2+\int_{Q_0>0}\frac{Q_1}{2\sqrt{Q_0}},
+ \qquad -\int_{Q_0<0}\frac{Q_1}{2\sqrt{-Q_0}},
+\]
+with integration over $[l_0,r_0]$ at $G=\omega$.
+These are the constant term of $\mathcal H_\e$ and the coefficient of
+$\eta$ in $\Theta_\e$. The integrals of $\sqrt{(\pm Q)_+}$
+are smooth in $\eta$ here. Near a simple zero use $Q$ as coordinate,
+and differentiate the smooth Jacobian with the zero endpoint
+fixed. Thus the remainders in $\mathcal H_\e,\Theta_\e$ are respectively
+$O(\eta),O(\eta^2)$. The exterior factors are exactly the endpoint
+conversions in \eqref{eq:windowcoef} with the first component
+normalized to one. Their finite-section error is
+$O(\alpha^k)=O(\eta)$ by Step~1. Consequently
+\[
+ \mathcal B_\e\exp(i(\Theta_\e-\Theta_0)/\eta)
+              =C_+\exp(i\psi_k)+O(\eta).
+\]
+Taking the real part after multiplication by $2\exp(i\Theta_0/\eta)$
+proves \eqref{eq:cosshift}.
+\end{proof}
+
+
+\subsection{Two corrections on a uniformly gapped interval}\label{app:corrected}
+In the real gapped case the interval in $\tau$ still grows as
+$\alpha^{-2}$. We bound the integrated effect of the error using
+the variation of the eigenvector.
+
+\begin{proof}[Proof of Proposition~\ref{prop:corrected}]
+We first estimate the error of \eqref{eq:Jtransport} and then
+evaluate its limit.
+
+\step{Step 1. Accuracy in the scaled frame}
+Use the smooth unit column of $H$ obtained by projecting
+$r_0(\phi)$ and normalizing, with the corresponding dual.
+By the angular extension in the proof of
+Corollary~\ref{cor:windows} (Section~\ref{app:windows}), $H$ is
+smooth in $\phi,x,\alpha$ on a compact set after shortening the
+interval. Along the solution
+\[
+ \partial=\cos^3\phi\,\partial_\phi+\alpha\cos\phi\,\partial_x .
+\]
+Both coefficients have bounded integrals in $\tau$ by monotonicity.
+They and their fixed-order derivatives are bounded and are
+$O(\alpha^2)$ on fixed strips about the physical cuts where
+$\cos\phi=O(\alpha)$. Hence $X_1,X_2$ and their derivatives are
+bounded and $O(\alpha^2)$ there. Apply $\ell G^{-1}=-\ell$ in
+\eqref{eq:Jtransport}. Differentiating $\ell r=1$ gives
+$\ell X_1=0$, and differentiating this pairing gives $\ell X_2=0$.
+
+For $\eta\partial Z=(H-\Lambda\Id)Z$ write $a=\ell Z$, $w=Z-Xa$.
+Then $\ell w=0$ and
+\begin{align*}
+ \partial a&=((\partial\ell)X)a+(\partial\ell)w,\\
+ \partial w&=(G/\eta-X(\partial\ell))w+
+   \big((H-\Lambda\Id)X/\eta-\partial X-X((\partial\ell)X)\big)a .
+\end{align*}
+In $\partial w$ the coefficient of $a$ is $O(\eta^2)$ by
+\eqref{eq:Jtransport}. Uniform stability of $G$ and
+\eqref{eq:metric} give, for any initial $\tau_0$,
+\[
+ \norm{w(\tau)}\le C\ce^{-\xi(\tau-\tau_0)/\eta}\norm{w(\tau_0)}
+               +C\eta^3\sup_{[\tau_0,\tau]}|a|.
+\]
+Since $\int\norm{\partial\ell}\dd\tau\le C$, integration gives
+$\sup|a|\le C(|a(\tau_0)|+\sup\norm w)$, hence a uniform bound
+on each subinterval. On the full interval the initial transient
+contributes $O(\e)\norm{Z(t_u)}$ to $a$. Indeed $\partial\ell$
+is $O(\alpha^2)$ on the first unit of $\tau$, $\eta\alpha^2=\e$,
+and thereafter the transient is exponentially small. The remaining
+error is $O(\eta^3)\norm{Z(t_u)}=O(\e)\norm{Z(t_u)}$ since $k\ge3$.
+Also $X(t_v)=r(t_v)+O(\e)$. Thus the $(n_c,1)$ entry is
+$B_\e^{\rm reg}+O(\e)$. Conjugation by $D_\alpha$ gives the
+stated subinterval bound and multiplies this entry by
+$\alpha^{k-1}$. Lemma~\ref{lem:ends} and \eqref{eq:duhamel}
+restore the full matrix as in Step~3 of the proof of
+Theorem~\ref{thm:negative}, now with relative error $O(\e)$.
+
+\step{Step 2. The limiting transport}
+Replacing $X$ by $r$ costs $O(\eta)=O(\alpha)$ in the exponent.
+At the two angle endpoints the leading columns and rows are
+signed coordinates for all $x,\alpha$ by \eqref{eq:graded}.
+Thus the product of endpoint factors is $\sigma_0+O(\alpha)$.
+Write
+\[
+ \int(\partial\ell)r\dd\tau
+       =-\int\ell r_\phi\dd\phi-\int\ell r_x\dd x .
+\]
+We may replace $\ell$ by $\ell-r\T$ in both integrands since
+$r$ has unit norm. At $\phi=\pm\pi/2$, $\ell-r\T=0$ and $r_x=0$.
+Thus $\ell r_x=O(\cos^2\phi)$ and its integral is $O(\alpha)$
+by $\dd x=\alpha\sec^2\phi\dd\phi$. The $x,\alpha$ derivatives of
+$\ell r_\phi$ are $O(\cos\phi)$. Since $x-c=\alpha\tan\phi$,
+freezing $x,\alpha$ at $c,0$ in the angle integral costs $O(\alpha)$.
+Extending to the full angle interval gives \eqref{eq:corrected}.
+For one positive corner the limiting transport was evaluated
+in Step~1 of the proof of Corollary~\ref{cor:constantphase}.
+
+For diagonal $D_0(c)$ and irreducible $\mathsf P\ge0$, shift the
+matrix at each interior angle by a scalar to get $M\ge0$ with
+positive diagonal. Then $M^{n_c}>0$ by connectivity. Maximize
+$s$ with $Mv\ge sv$, $v\ge0$, $\sum v_i=1$, possible by
+compactness and the column sum bound on $s$. Equality holds
+in every component, since otherwise $M^{n_c}v$ after normalization
+would allow larger $s$. Hence $v>0$. Scaling by $v$ gives row sums
+$s$, so all eigenvalues have modulus at most $s$. For a real
+eigenvector at $s$ a maximal component is a weighted average of
+its neighbors with positive weights. Every such neighbor also
+attains the maximum, hence all components agree by connectivity.
+The powers of $M/s$ are bounded, excluding a Jordan chain.
+Thus the leading line is simple and positive, with
+$\sigma_0=1$ by continuity. Each row of $tD_0(c)+\mathsf P$
+on its positive eigenvector gives a leading eigenvalue strictly
+above the corresponding diagonal entry, so $\mathcal J>0$.
+\end{proof}

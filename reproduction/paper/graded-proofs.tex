@@ -1,0 +1,210 @@
+\section{Estimates for a group with several Jordan levels}\label{app:graded}
+On the scale \eqref{eq:unfoldscale} we estimate growth by the
+spectral abscissa, retaining the full equation for projections
+as even a flat coupling can matter.
+
+\subsection{Integrability of the change of growth}\label{app:tailaction}
+We compare the two rates first on bounded $t$ intervals and then
+after the change \eqref{eq:tailframe}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:tailaction}]
+On compact $t$ intervals $F_0,F_\e$ differ from $P_0,P_1$,
+respectively, by $o(1)$ with any fixed number of $t$ derivatives.
+The Taylor remainder for $b_{ij}>0$ is $(x-c)^{b_{ij}}$ times
+a smooth function of order $O(\norm\xi+\e)$, including fixed
+$x$ derivatives of that function. Terms of $E$ with $b_{ij}\le0$
+are small after scaling. The changes for $q=1,2$ are $O(\eta)$.
+The polynomial coefficients are uniformly bounded.
+
+On the tails we have
+\begin{equation}\label{eq:Hexpanded}
+ H_e=\varsigma D_0(x)+U(a,x)+
+    \left[\sum_l\varsigma^l r^{-q}\alpha^{-q}c_{ijl}(e)\right]_{ij}
+       +O(\norm\xi+\e).
+\end{equation}
+The last bound holds with any fixed number of $a$ derivatives,
+and the remainder changes by $O(\e)$ between $0,\e$.
+The first two terms are triangular by levels with uniformly
+gapped leading eigenvalue $\varsigma d_{j_*}(x)$, leading
+column $e_1$ on the left and row $e_{n_c}\T$ on the right.
+The sum is $O(r^{-1})$, proving the gap assertion.
+For the polynomials the triangular part is
+$\varsigma D_0(c)+U(0,c)$.
+
+Simple eigenvalue perturbation in \eqref{eq:Hexpanded} gives
+\[
+ |f_\e-f_0|\le C\left(r^{-2}+\e r+
+           \frac{\e}{\alpha}+\frac{\e}{\alpha^2r}\right).
+\]
+Indeed the terms $q\ge3$ cost $O(r^{-2})$ after multiplication by
+$r$. The last three terms integrate to
+$O(\eta(1+|\log\alpha|))=o(1)$ on the physical tails.
+For the polynomials only the first bound $Cr^{-2}$ is needed.
+Since $\lambda_\xi=\lambda_c+\alpha f_0$ on this short interval,
+spectral continuity on bounded sets and $\chi_\eta=o(1)$ now give
+\eqref{eq:wgrowth} by first cutting at a large fixed radius.
+Also $\lambda_\e^*-\lambda_\xi\to0$ uniformly by spectral
+continuity in physical coordinates. The difference is $O(\e)$
+at the fixed regular ends.
+\end{proof}
+
+\subsection{Control of the signed projection}\label{app:weights}
+To obtain an absolute error with an arbitrary exponent, we use
+the decay of the second singular value on each side of the center.
+
+\begin{proof}[Proof of Theorem~\ref{thm:weights}]
+We triangularize on central subintervals, estimate the exterior
+square on the tails, then compute the projection.
+Write $\gamma,\gamma_1>0$ for decay rates.
+
+\step{Step 1. A bound without an interior gap}
+On $[-R_0,R_0]$ first use only $F_\e$ in the group. Write
+$d=(\eta\log(1/\eta))^{1/(n_c+1)}$. Partition into intervals of
+length $d^{n_c}$ and a possibly shorter last one. At the left end
+of each interval take a unitary triangularization and then
+scale by $\diag(d^{i-1})$. In these coordinates the strictly
+upper triangular entries at that end are $O(d)$.
+The uniform $C^1$ bound gives variation $O(d^{n_c} d^{1-n_c})=O(d)$.
+Also $f_\e$ varies by $O(d)$, since the characteristic polynomials
+vary by $O(d^{n_c})$ on bounded sets. At each root of one, some
+linear factor of the other has modulus at most $Cd$, in either
+direction. Thus the Hermitian part of the scaled matrix is
+at most $(f_\e+Cd)\Id$.
+
+Each change costs at most $d^{1-n_c}$. Thus on a subinterval of
+length $L$, \eqref{eq:wnorm} gives the bound
+\[
+ d^{(1-n_c)(2+L/d^{n_c})}\ce^{(C-C_0)d L/\eta}
+ \le d^{2(1-n_c)}\le\eta^{-2}
+\]
+for large $C_0$, since $d^{n_c+1}/\eta=\log(1/\eta)$.
+The separated block decays uniformly by \eqref{eq:metric}
+using $A_{\rm low}-\lambda_c\Id$ for the reduced lower block
+$A_{\rm low}$ and $\lambda_\e^*-\lambda_c=o(1)$ here.
+The scaled remainder is $O(\e^{J+1}\alpha^{-k})$.
+Even after multiplication by $\eta^{-5}$ (two propagators and
+division by $\eta$) it is $o(1)$ by the choice of $J$.
+Variation of constants thus preserves the bound up to a constant.
+
+\step{Step 2. Regular tails}
+The $\tau$ derivatives $p',l'$ are bounded in $L^1\cap L^\infty$
+by smoothness in $a,1/r$ in \eqref{eq:Hexpanded}, with the scaled
+coefficients fixed. On each tail $a$ and $1/r$ are monotone
+with bounded derivatives and total variation. Also $r^{-2}$ is
+bounded in $L^2(\dd\tau)$ but its integral grows logarithmically.
+Since $G e_1=0$ on the left and $e_{n_c}\T G=0$ on the right,
+the triangular part gives
+$|l Gp|\le C r^{-2}(r^{-1}+\norm\xi+\e)$,
+uniformly integrable since $\norm\xi=O(\alpha)$ and $r\le C/\alpha$.
+The first test in \eqref{eq:wB} tends uniformly to one.
+Indeed $r_-=e_1+o(1)$, $D(u)^{-1}e_1=e_1$ and $p(t_u)=e_1+o(1)$.
+For the second, $\ell_+=e_{n_c}\T+o(1)$ and
+$\alpha^{1-k}e_{n_c}\T D(v)=e_{n_c}\T$. The last component of
+$p(t_v)$ stays bounded away from zero since the limiting left row
+is a positive multiple of $e_{n_c}\T$ and pairs to one with the
+unit column. All these estimates are uniform on compact sets
+of regular ends. This proves the bounds on $B_\e$.
+
+In these tail coordinates the full generator after division by
+$\eta$ has the block for $H_\e-f_\e\Id/r$ divided by $\eta$, the
+term $G$, the separated block, and a remainder of norm
+$O(\e^{J+1}\alpha^{-k}/\eta)=O(\eta^2 r^{-2})$.
+For the last comparison use $r\le C/\alpha$.
+The lower generator $(A_{\rm low}-\lambda_\e^*\Id)/(a\eta)$
+gives decay at rate at least $\gamma/\eta$ in $\tau$.
+Use the metric of Step~1, with bounded derivative. The scalar
+shift from $\lambda_c$ is uniformly small on shortening $[u,v]$.
+
+Split the solution as $p b+z$, adjoining zeros to $p,l$ for the
+lower group, with $lz=0$. Use a smooth bounded frame of the
+complement obtained from the gapped projections. It can be taken
+with derivative bounded by $C(\norm{p'}+\norm{l'})$, using
+$R'=[P',P]R$ in \eqref{eq:frame} for $P=\Id-p l$. With
+$F=\norm{p'}+\norm{l'}+r^{-2}$ and $b_0=l(Gp-p')$ the equations
+on any tail interval starting at $\tau_0$ give
+\begin{align}
+ |b'-b_0 b|&\le C F\norm z+C\eta^2 r^{-2}|b|,\notag\\
+ \norm{z(\tau)}&\le C\ce^{-\gamma(\tau-\tau_0)/\eta}\norm{z(\tau_0)}
+ +C\int_{\tau_0}^\tau\ce^{-\gamma(\tau-s)/\eta}F(s)|b(s)|\dd s .
+ \label{eq:wtailbound}
+\end{align}
+Here the complementary block in the group has a uniform spectral
+gap and bounded derivative. Its Lyapunov metric and the one for
+the separated block give the second estimate even with bounded
+additional coefficients, by decreasing $\gamma$. The first estimate
+follows by differentiating $b=lU$ for the full tail state $U$.
+
+Since $F$ has bounded $L^\infty$ and $L^2$ norms, the integral
+of $F\norm z$ is at most $C\eta(\norm{z(\tau_0)}+\sup |b|)$.
+For the double integral use $2F(s)F(\tau)\le F(s)^2+F(\tau)^2$.
+Also $\eta^2\int r^{-2}\dd\tau=O(\eta)$. As $\int|b_0|$ is bounded,
+absorption in \eqref{eq:wtailbound} proves bounded propagation
+on every tail subinterval. Over lengths in $\tau$ bounded below
+the leading map from $\tau_0$ to $\tau_1$ is
+\begin{equation}\label{eq:wout}
+ p(\tau_1)\exp\left(\int_{\tau_0}^{\tau_1} b_0\dd\tau\right)
+              l(\tau_0)+O(\eta).
+\end{equation}
+The exterior square has norm $\le C\exp(-\gamma_1(\tau_1-\tau_0)/\eta)$.
+Indeed for $E=\R p$ and $E_c=\ker l$ we have
+$\bigwedge^2(E\oplus E_c)=(E\wedge E_c)\oplus\bigwedge^2 E_c$.
+In the product metrics induced by the scalar and the two stable
+metrics, the unperturbed block diagonal equation contracts on
+both summands at rate at least $\gamma/\eta$.
+All couplings between the factors and derivatives of the metrics
+are bounded, which proves the estimate with smaller $\gamma_1$.
+
+The changes at $\pm R_0$ are bounded with bounded inverses.
+By \eqref{eq:tailframe} both $D(x)$ and the central $D_\alpha$
+are bounded with inverses $O(\alpha^{1-k})$. The two physical
+end changes thus cost $O(\alpha^{1-k})$ in total on any
+subinterval, proving \eqref{eq:poly}.
+
+\step{Step 3. The signed projection}
+Choose $R_*$ so large that $\gamma_1(R_*^2-R_0^2)/2>K+2$.
+From $-R_*$ to $-R_0$ and from $R_0$ to $R_*$ the two normalized
+propagators in tail coordinates have leading singular values
+bounded away from zero by \eqref{eq:wout}. Thus the next singular
+values are $O(\exp(-(K+2)/\eta))$ by the exterior square estimate.
+As in Lemma~\ref{lem:ends}, multiplying through the middle and
+testing at $-R_*$ with $p$ and at $R_*$ with $l$ gives the scalar
+for a rank-one map with outer factors $p(R_*)+O(\eta)$ and
+$l(-R_*)+O(\eta)$. In fact if $W$ denotes propagation between the outer cuts in
+tail coordinates and $\kappa=l(R_*)Wp(-R_*)$, this gives
+\[
+ W=\kappa\big(p(R_*)l(-R_*)+O(\eta)\big)+
+       O(\exp(-(K+1)/\eta)).
+\]
+The loss of one unit in the exponent absorbs the polynomial
+bound in the middle, since $\eta\mathcal L=o(1)$. In particular changing
+the incident direction within $O(\eta)$ of the tested direction
+has only relative cost $O(\eta)$ plus this absolute error.
+The two exterior transports in \eqref{eq:wout} therefore supply
+precisely the factors of \eqref{eq:wB} to this accuracy.
+
+In \eqref{eq:wseries}, $\norm{B(t)}\le C_{R_*}$ by compact
+convergence in Section~\ref{app:tailaction}, the Step~1 remainder
+and the $O((\alpha+\norm\xi+\e)/\alpha)$ variation from the
+constant lower block. Since $L_s$ is stable, $\norm{P(t,s)}\le C$
+for $t\ge s$, so $\norm{U_j}\le C(C'_{R_*}/\eta)^j/j!$.
+Using $j!\ge(j/\ce)^j$, the omitted sum is $O(\exp(-(K+1)/\eta))$
+for large fixed $C_K$. The tail tests in the central frame are
+those of \eqref{eq:wtest}. Thus $C_\e$ inherits the polynomial
+bound of Steps~1 and~2.
+
+At the physical sections $D(u)$ and $\alpha^{1-k}D(v)$ are
+bounded with bounded inverses. Use the full reduction frame
+to insert $r_-$ at $u$ and test with $\ell_+$ at $v$, with
+zero lower coordinates in both tests. Then the conversions
+are exactly $D(u)^{-1}r_-$ and $\ell_+D(v)$, yielding the two
+factors of \eqref{eq:wB} and $\alpha^{k-1}$. The full frame
+differs from its order-zero value by $O(\e)$. By
+\eqref{eq:endfilter} in physical coordinates these changes of
+test affect $D_\e^*$ only by a relative $O(\e)$ and an
+exponentially small absolute error on the $1/\e$ scale.
+This order of testing avoids dividing an error in a lower
+coordinate by $\alpha^{k-1}$. Applying \eqref{eq:endfilter}
+with the normalization of \eqref{eq:Jmap} restores the full map.
+Since $\eta/\e\to\infty$ and $\alpha$ is bounded below by a power,
+the remaining errors fit in \eqref{eq:warbitrary}.
+\end{proof}

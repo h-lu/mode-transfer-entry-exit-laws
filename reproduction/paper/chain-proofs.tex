@@ -1,0 +1,295 @@
+\section{From the roots of a Jordan chain to a physical transfer}\label{app:chains}
+For \eqref{eq:chainweight} we first follow the leading root as the
+corner changes sign. The only interval where a single leading
+line may fail is bounded in $t$. There we use the scalar estimate
+of Lemma~\ref{lem:air}, proved in Appendix~\ref{sec:airy}.
+
+\subsection{Continuation of the action}\label{app:twoactions}
+The negative corner is approached from the upper half-plane,
+which selects the root with positive imaginary part between the turns.
+
+\begin{proof}[Proof of Lemma~\ref{lem:twoactions}]
+The geometry of the roots allows us to continue the integral
+from positive to negative coupling. We then estimate the effect
+of the other entries in \eqref{eq:chainweight}.
+
+\step{Step 1. Leading roots}
+For fixed real part the modulus of $p_t$ increases strictly with
+the absolute imaginary part. Thus distinct roots with the same real
+part must be conjugate. For $t\ne0$ the critical points of $p_t$ are
+real and simple by interlacing. The minimum in the gap between the
+two largest diagonal entries equals $-a_\pm|t|^k$, $a_\pm>0$,
+according to the sign of $t$. Starting at either infinity, the two
+largest real roots meet at $|t|=(|\omega|/a_\pm)^{1/k}$. The minimum
+has nonzero derivative there and $\partial_z^2p_t>0$. The local
+quadratic factor therefore has a simple discriminant zero.
+We identify the leading roots between these turns by continuation.
+For $G\in\mathbb C\setminus(-\infty,0]$ the rightmost root $l_G(t)$
+of $p_t(z)=G$ is simple and unique. For nonreal $G$ this follows
+from the modulus observation and the reality of the critical points,
+and for positive $G$ from the real root above $q$. Hence it is
+holomorphic in $G$. For $\Im G>0$ its imaginary part is positive
+by continuation from the positive axis. In the upper half-plane
+the sum of the arguments of $l_G-td_i(c)$, each in $(0,\pi)$,
+equals $\arg G$ by continuity. At the upper boundary value on the
+negative ray this sum tends to $\pi$. A real limiting root must
+therefore lie in the top gap. In that gap the larger real root
+continues from $G>0$, up to the minimum. Below the minimum the
+leading pair is nonreal. At $t=0$ the result follows directly from
+$z^k=G$.
+
+\step{Step 2. The integral}
+For large $|t|$, $l_G=q+O(|t|^{1-k})$ uniformly for bounded $G$,
+by simple-root perturbation after division by $|t|$. Thus
+$\int_\R(l_G-q)$ is holomorphic on the slit plane. For $G>0$
+scaling $t,z$ by $G^{1/k}$ gives $G^{2/k}$ times its value at $1$.
+The identity theorem and dominated convergence give
+\eqref{eq:rotatedaction}. A real quadrature is
+\begin{equation}\label{eq:Jquad}
+ J_+=\frac{|\omega|^{2/k}}2\sum_{\pm}\int_0^\infty
+  \left(y\prod_{i=1}^{k-1}(y+D_i^\pm)\right)^{-2/k}\dd y .
+\end{equation}
+Indeed $r=|t|$, $y=(l_+-q)/r$ satisfy
+$r^k y\prod_i(y+D_i^\pm)=|\omega|$ on the two half-lines.
+Thus $y$ decreases from infinity to zero with increasing $r$.
+Integration by parts gives $\int_0^\infty ry\dd r
+=\tfrac12\int_0^\infty r^2\dd y$ since $r^2y$ vanishes at both ends.
+
+\step{Step 3. The physical interval}
+On compact $t$ intervals \eqref{eq:negF} gives convergence of
+$(\lambda_\e^*-\lambda)/\alpha$ to $\Re l-q$. For $|t|$ large
+use $D$ with $a_0=|x-c|$ in place of $\alpha$ as in \eqref{eq:wtail}.
+After division by $a_0$ the triangular part has a uniformly
+simple leading eigenvalue. Perturbation by the scaled $E$ gives
+\[
+ \frac{|\lambda_\e^*-\lambda|}{\alpha}\le C\left(
+ \frac{\e}{\alpha}+|t|^{1-k}+
+ \sum_{\substack{i>j\\(i,j)\ne(k,1)}}
+ \e^{p_{ij}}\alpha^{-(i-j+1)}|t|^{j-i}\right).
+\]
+The first term integrates in $t$ to $O(\eta)$ and the sum to $o(1)$
+by the strict powers in \eqref{eq:chainweight}, even with one logarithm.
+This proves both estimates.
+\end{proof}
+
+\subsection{Matching the real transports to the leading pair}\label{app:negative}
+A bounded angle coordinate allows uniform estimates on the two
+exterior intervals up to the physical cuts.
+
+\begin{proof}[Proof of Theorem~\ref{thm:negative}]
+We estimate the two exterior transports and the pair separately,
+and then recover the small factor in the original coordinates.
+
+\step{Step 1. Exterior transports}
+With $\dd\tau=\langle t\rangle\dd t$,
+$\langle t\rangle=\sqrt{1+t^2}$, the matrix for $\eta\partial_\tau$
+before normalization is $F_\e/\langle t\rangle$. This is smooth
+on a compact set in $\phi=\arctan t,x,\e^{1/k}$. Indeed
+$E_{ij}$ contributes $\cos\phi\,\alpha^{j-i-1}E_{ij}$,
+with nonnegative powers by \eqref{eq:chainweight}. At $x=c,\e=0$
+we obtain $F_\circ(t)/\langle t\rangle$, including the limits at infinity.
+Its leading eigenvalue has a uniform gap on the exterior angle
+intervals, and for $\omega>0$ on the whole interval. The gap
+persists for $[u,v]$ short and $\e$ small. Since $x,\phi$ are
+monotone with bounded variation and derivatives, $\partial_\tau r$
+and $\partial_\tau\ell$ are bounded in $L^1\cap L^\infty$.
+After normalization write $Z=ra+w$, $\ell w=0$. By \eqref{eq:metric},
+$\norm w\le C\exp(-\xi(\tau-\tau_0)/\eta)\norm{w(\tau_0)}
++C\eta\sup|a|$. Substitution into
+$\partial_\tau a=(\partial_\tau\ell)(ra+w)$ bounds the normalized
+propagator on every subinterval and gives $P+O(\eta)$ across
+each exterior interval, since the lengths in $\tau$ are bounded
+below. This also proves the positive case in scaled coordinates.
+The endpoint vectors tend to $e_1,e_k$ at the respective angle
+ends with the chosen orientation. Indeed the eigenvector of $F_\circ$
+with first entry one has $i$th entry
+$\prod_{j<i}(l-td_j(c))$ where the leading root is simple and real.
+On the right this product is positive. Smoothness in the angle gives
+the bounds on the exterior factors in \eqref{eq:windowcoef}.
+
+\step{Step 2. The pair}
+On $[l_0,r_0]$, $Q$ differs in $C^6$ by $O(\eta)$ from a quarter
+of the pair discriminant of $F_\e$. The zeros remain simple.
+The functions $\sqrt{(\pm Q)_+}$ in \eqref{eq:window} change
+in $L^1$ by $O(\eta)$. Indeed the pointwise change is $O(\sqrt\eta)$
+within $O(\eta)$ of the zeros and otherwise bounded by $C\eta$
+divided by the square root of the distance to the nearest zero.
+Hence $\mathcal H_\e$ and its restrictions to subintervals are
+bounded. For the limiting quarter-discriminant $Q_{\rm lim}$,
+$\Theta_\e\to\int\sqrt{(-Q_{\rm lim})_+}=\int_\R\Im l$.
+Use \eqref{eq:rotatedaction} for this last integral.
+
+For $\eta^2w''=Qw$ let $W(t,s)$ propagate $(w,\eta w')\T$
+after normalization by $\exp(-\eta^{-1}\int_s^t\sqrt{Q_+})$.
+By Lemma~\ref{lem:air} and \eqref{eq:air},
+\[
+ \begin{aligned}
+ \norm{W(t,s)}&\le
+ C(|Q(t)|+\eta^{2/3})^{-1/4}(|Q(s)|+\eta^{2/3})^{-1/4},\\
+ W(r_0,l_0)&=2\sqrt{q_l/q_r}\cos(\Theta_\e/\eta)
+              (1,q_r)\T(1,1/q_l)/2+O(\eta).
+ \end{aligned}
+\]
+Apart from the scalar exponential the coordinate changes and
+their inverses are bounded. For the other modes apply \eqref{eq:metric}
+with a smooth minorant of the limiting spectral abscissa within
+a quarter of their uniform gap. Removing the remaining positive
+scalar growth gives decay relative to $f_\e$ even at the turns.
+The reduced propagator is thus $O(\eta^{-1/3})$ on all subintervals.
+An $O(\eta^4)$ matrix residual costs $O(\eta^{3-2/3})$
+by \eqref{eq:duhamel}. The near-identity transformations at
+$l_0,r_0$ cost $O(\eta)$ in the endpoint estimate
+\eqref{eq:air}. In particular, on the incident leading vector
+the first component at $l_0$ is $e_1\T r(l_0)$ and the corresponding
+slope after scalar removal is $q_l$ times this value, up to
+$O(\eta)$. The right column in \eqref{eq:air} gives
+$r(r_0)/(e_1\T r(r_0))$ to the same accuracy. After multiplication
+with the exterior maps the $(k,1)$ entry in scaled coordinates is
+$\mathcal B_\e D_\e+O(\eta)$.
+
+\step{Step 3. Original coordinates}
+Conjugation by $D$ costs at most $\alpha^{1-k}$ on subintervals.
+For the $(k,1)$ entry it multiplies the result by $\alpha^{k-1}$.
+Apply Lemma~\ref{lem:ends} to the group $A_*$ itself. At its ends
+the leading column on the left and row on the right are $e_1$
+and $e_k\T$ at order zero. Thus the entry just computed is exactly
+the scalar required in \eqref{eq:endfilter}. The full group map
+follows with error $O(\eta\alpha^{k-1})$.
+The separated group decays since $\lambda_\e^*$ converges uniformly
+to $\lambda$ by spectral continuity. A smooth minorant as in Step~2
+suffices here too. Finally $J-2M>r_*(k-1)+1$, so
+\eqref{eq:duhamel} absorbs the matrix residual. The remaining
+changes of frame are $\Id+O(\e)$ in the block coordinates.
+This proves \eqref{eq:fullneg}.
+\end{proof}
+
+\subsection{Composition through several pairs}\label{app:windows}
+On each pair the rows $p_j,p_jF$ must be independent.
+The intervening pieces all use \eqref{eq:ptran}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:windows}]
+In \eqref{eq:unfoldpoly}, $P_0$ is upper triangular in levels with
+diagonal blocks from $tD_0(c)$. Only $q=k$ contributes to the
+limit of $P_1-P_0$. Apply dominated convergence using the
+integrable tail bound in Lemma~\ref{lem:tailaction}. Removing
+$\chi_\eta$ costs $o(1)$ in scaled units.
+
+As in Step~1 of the proof of Theorem~\ref{thm:negative},
+$\cos\phi\,F_\e$ extends smoothly in $\phi=\arctan t,x,\alpha$,
+since the perturbation entries have factors
+$\cos\phi\,\alpha^{k-b_{ij}}$. At $x=c,\alpha=0$ it is
+$\sin\phi\,D_0(c)+\cos\phi\,\mathsf P$. Its limiting eigenlines at the
+two angle endpoints are $\R e_1,\R e_{n_c}$. On each regular
+piece the gap persists after shortening $[u,v]$, and the length
+in $\tau$ is bounded below. Step~1 of the proof of
+Theorem~\ref{thm:negative} gives the transports with error $O(\eta)$.
+
+On each extended interval the row independence persists for $F_\e$.
+In particular $p_j$ is nonzero on the leading line at each cut,
+since otherwise $p_j F_\e$ would vanish on it too. Applying
+Step~2 of the proof of Theorem~\ref{thm:negative} with this first
+coordinate gives the stated map times $2\cos(\Theta_{\e,j}/\eta)$,
+with each conversion factor bounded above and away from zero in
+modulus. The singular weights in Lemma~\ref{lem:air} can occur only
+at the two ends of a subinterval since all internal cuts are regular. This costs
+at most $C\eta^{-1/3}$, regardless of the number of complete
+pairs. In original group coordinates $Ue_1=0$ and $e_{n_c}\T U=0$,
+so $r_-=e_1$ and $\ell_+=e_{n_c}\T$ in \eqref{eq:Jmap}.
+Conjugation by $D_\alpha$ contributes $\alpha^{k-1}$ to the tested
+entry. Step~3 of the proof of Theorem~\ref{thm:negative} applies
+since $J-2M>(k-1)/k+1$. This proves \eqref{eq:severalcos}.
+\end{proof}
+
+\subsection{Transmission due to a flat corner}\label{app:flatloop}
+In \eqref{eq:flatloop} an insertion of the flat entry is necessary
+to reach the last coordinate. A single insertion suffices for a
+relative estimate.
+
+\begin{proof}[Proof of Proposition~\ref{prop:flatloop}]
+We first locate the change of leading block. We then calculate
+the amplitude generated by the flat coupling and use it at exit.
+
+\step{Step 1. Leading blocks}
+The differences of the matrices have distinct diagonal entries
+and the full cycle excludes any proper nonempty invariant set
+of coordinates. The last perturbation is smooth and flat.
+Write $\alpha=\eta=\e^{1/3}$.
+In \eqref{eq:Fgeneral} the first three coordinates form the
+diagonal block with corner $+1$. The other diagonal block is $2t$. Let $l(t)$ be the
+largest root of $\prod_{i=1}^3(l-td_i)=1$. Then
+$l>\max_{i\le3}td_i$ and $l'$ is a weighted average of the
+first three slopes with positive weights $(l-td_i)^{-1}$.
+Thus $l$ meets $2t$ transversely at the unique positive solution
+of $(2t)(4t/3)(2t/3)=1$, namely $t_0$, and
+$f_{\rm lim}:=\mathfrak a(F_{\rm lim})=\max(l,2t)$. In particular $\mathcal J>0$.
+
+\step{Step 2. The flat coupling}
+Use the normalization $-1+\alpha f_{\rm lim}(t)$ on the interval from
+$-2$ to a fixed $v>b$ close to $b$. With the flat term omitted
+the normalized propagator is polynomially bounded on all
+subintervals. Indeed this holds in the first three coordinates
+by Step~1 of the proof of Theorem~\ref{thm:negative} (constant
+slopes, positive corner) and in the last by scalar comparison.
+The upper off-diagonal block requires one integral with factor $1/\e$.
+Restoring the flat term by variation of constants costs
+$O(\e^{-M}\exp(-2D/\eta))$ for all terms with at least two
+insertions combined, for some $M$. Write $\widehat V$ for the
+full propagator with the normalization of this step.
+In $e_4\T\widehat V(v,-2)e_1$ the term without insertions
+vanishes and the term with one insertion is
+\begin{equation}\label{eq:oneflat}
+ \sigma\alpha\ce^{-D/\eta}
+ \int_{-1/\alpha}^{(v+1)/\alpha}
+       a_\eta(t)\exp\left(-\frac1\eta
+                \int_{t_0}^t(2z-l(z))\dd z\right)\dd t ,
+\end{equation}
+where $a_\eta$ is the first component propagated from $e_1$
+by the scaled three-dimensional equation with $l$ subtracted.
+Step~1 of the proof of Theorem~\ref{thm:negative} gives
+$a_\eta=O(1)$ uniformly. The inner integral is comparable to
+$(t-t_0)^2$ since $0<l'<4/3$. Put
+\[
+ g_i=l-td_i,\qquad \Sigma=\sum_{i=1}^3 g_i^{-1},\qquad
+ \mathcal E=\Sigma^{-1/2}(g_3/g_1)^{1/3}.
+\]
+By \eqref{eq:positivefactor} in Section~\ref{app:transport},
+$\mathcal E(-\infty)=2^{1/6}$. For any fixed initial cut $u<-1$,
+the first component of the transport to $t$ near $t_0$ is
+$\mathcal E(t)/\mathcal E(-\infty)+O(\alpha^3)$ by the
+$O(|t_u|^{-3})$ tail bound there. Thus
+$a_\eta(t)=\mathcal E(t)/\mathcal E(-\infty)+O(\eta)$ near $t_0$,
+where $g_i(t_0)=(2-d_i)t_0$.
+In \eqref{eq:oneflat} the signed square root of twice the
+inner integral gives a Gaussian variable. The linear Taylor term
+is odd and the quadratic remainder contributes a relative $O(\eta)$.
+Since $2-l'(t_0)=3/(t_0\Sigma(t_0))$, including the higher insertions gives
+\begin{equation}\label{eq:flattest}
+ e_4\T\widehat V(v,-2)e_1
+ =\sigma C_*\sqrt\e\exp(-D/\eta)(1+O(\eta)).
+\end{equation}
+The estimate holds for any fixed cuts straddling $c=-1$ by
+the left transport bound and Gaussian decay on the right.
+In \eqref{eq:wnorm}, $A_*$ omits only the
+flat term. Thus the additional factor in the test is $\exp(-I_\chi/\eta)$
+as in \eqref{eq:renorm}. Since $I_\chi=o(1)$ and
+$\eta\mathcal L=o(1)$, \eqref{eq:loss} gives $\mathfrak d_\e\to D$.
+
+\step{Step 3. The first return}
+For $x$ near $b$ the integral of $-1+\alpha f_{\rm lim}(t)$ is
+$x^2+x-1+\alpha^2\mathcal J-9\e/8+O(\e^2)$.
+Indeed, on the left $l(l-2t/3)(l-4t/3)=1$ with
+$l=O(|t|^{-2})$. The excess vanishes on the far right and is
+$9/(8t^2)+O(|t|^{-5})$ on the far left. In \eqref{eq:oneflat}
+and \eqref{eq:flattest} take upper cut $x$ in place of $v$.
+Lemma~\ref{lem:ends} restores the norm by multiplication by
+$\norm{r_+(x)}(1+O(\e))$ up to an exponentially small error.
+At entry the symmetric part is strictly negative definite
+on a short fixed interval by diagonal dominance, for all small
+$\e$. From there to any fixed point before $b$ the polynomial
+bound and strict negativity of $S$ exclude a return. At a fixed
+section just past $b$ the positive $S$ dominates the loss
+$D/\eta$ in the exponent, so the first return tends to $b$.
+Taking logarithms at that return gives $x_\ext-b=O(\e^{2/3})$,
+then \eqref{eq:flatswitch} by Taylor expansion of $S$ at $b$.
+The last component has sign $\sigma$ by \eqref{eq:flattest}.
+\end{proof}

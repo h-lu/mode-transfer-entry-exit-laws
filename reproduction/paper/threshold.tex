@@ -1,0 +1,226 @@
+\subsection{The unstable equilibrium after an even contact}
+At even contact the relative error in \eqref{eq:ntune} can
+exceed the separation of heights giving two fixed positive delays.
+To distinguish them we compute the derivative of the height and
+its leading coefficient. We use $m=\ell_\e y$ as graph
+coordinate for the variation and the clock. In $\e(\log(jM^p/m^{p+1}))'$ both the linear
+rate and the leading $m^p$ term cancel by \eqref{eq:ncone}.
+We need the next term.
+
+Fix the orientation. The reduction in the proof of
+Lemma~\ref{lem:height} gives expansions of $F,L$ in
+\eqref{eq:heightpair} to arbitrary order in every fixed $C^k$
+norm in $x$. By \eqref{eq:contactin} the remainder in
+\eqref{eq:heightdecomp} stays exponentially small after division
+by $D$. Thus $r_\e,\ell_\e$ in \eqref{eq:unitline}--\eqref{eq:heightrow}
+also admit expansions and $\lambda_*=\lambda+\e\mathfrak c+O(\e^2)$.
+This requires no
+differentiability of the input in $\e$.
+
+\begin{lemma}\label{lem:graph}
+After decreasing $T_1$ and the upper bound on $\delta$ if needed,
+there is a locally invariant graph $y=Y_\e(x,m)$ in
+\eqref{eq:ncontact} with $\ell_\e Y_\e=m$, $Y_\e(x,0)=0$.
+Define
+\begin{equation}\label{eq:graphfield}
+ \begin{gathered}
+ C_\e(x,m)=m^{-p-1}\ell_\e N(x,Y_\e(x,m),\e),\\
+ f_\e=m(\lambda_*+m^p C_\e),\qquad h_\e=m^{p+1}\partial_m C_\e .
+ \end{gathered}
+\end{equation}
+The quotient is extended by continuity. The graph and the three
+functions admit expansions of the form $F_\e=F_0+\e F_1+O(\e^2)$
+in $C^2$ on a fixed neighborhood, including $m=0$. For $C_\e$
+the expansion holds in $C^3$ as well. Here $Y_0=m r_0(x)+O(m^{p+1})$ and $C_0(b,0)=c$.
+On the interval of Lemma~\ref{lem:ncone} through the hit,
+if any, for some $\xi>0$,
+\begin{align}
+ y&=Y_\e(x,m)+O(m\,\ce^{-\xi(x-x_-)/\e}),\notag\\
+ \partial_{\log d} y&=j\big(\partial_m Y_\e(x,m)
+                          +O(\ce^{-\xi(x-x_-)/\e})\big),\notag\\
+ \e m'&=f_\e(x,m)+O(m\ce^{-\xi/\e}),\notag\\
+ \e\left(\log\frac{j M^p}{m^{p+1}}\right)'&=
+                         h_\e(x,m)+O(\ce^{-\xi/\e}).
+ \label{eq:graphtrack}
+\end{align}
+\end{lemma}
+Section~\ref{app:graph} constructs a center manifold in extended
+phase space.
+
+Assume now that $n$ is even and $c>0$. For $x>b$ close to $b$
+the linear rate is negative again. The frozen field
+$\mathcal F_x(y)=A(x,0)y+N(x,y,0)$ has a small equilibrium on
+the positive side $\ell_0(x)y>0$. Put
+\[
+ m_*(x)^p C_0(x,m_*(x))=-\lambda(x),\qquad
+ y_*(x)=Y_0(x,m_*(x))\qquad (x>b)
+\]
+with $m_*>0$, and extend both functions by zero for $x\le b$.
+Every small frozen equilibrium lies on the graph since its
+constant orbit stays near the origin for all negative time
+(Step~1 of the proof of Lemma~\ref{lem:graph}).
+The positive one is unique by strict increase of $m^p C_0$
+for small $m>0$. Its eigenvalue along the graph is
+$\Lambda_*(x)=\partial_m f_0(x,m_*(x))>0$ and all other eigenvalues
+have negative real part by the gap. The rate $\lambda_*=\e M'/M$
+refers to the linear solution. In fact,
+\begin{equation}\label{eq:starbranch}
+ m_*\sim (|\lambda|/c)^{1/p},\qquad
+ \Lambda_*=-p\lambda+h_0(x,m_*)\sim p|\lambda|
+                      \qquad(x\downarrow b).
+\end{equation}
+In particular $m_*\asymp(x-b)^\theta$ and
+$m_*'\asymp(x-b)^{\theta-1}$ on the right by differentiation.
+Shorten $T_0$ so that $m_*\le\delta/8$.
+Write $x_t=X(t)$ and let $m_\delta(x)$ solve
+$\norm{Y_0(x,m_\delta)}=\delta$ on the positive side. This is
+a $C^2$ function since $\partial_m\norm{Y_0}=1+O(m^p)$.
+Define
+\[
+ I(t)=\int_b^{x_t}\Lambda_*(x)\dd x,\qquad
+ \Delta(t)=\frac{d_t-d_{T_0}}{d_{T_0}}\qquad(0\le t\le T_0).
+\]
+Then $I$ is strictly increasing, with
+$I(t)=p|\alpha|t^n+O(t^{n+\theta})$, and $\Delta$ decreases
+strictly to zero.
+
+\subsection{The separation of nearly critical heights}
+Two fixed positive delays can arise from heights with exponentially
+small relative difference. We compute the width of this range of
+heights from the rate $\Lambda_*$ on the nonzero branch.
+
+\begin{theorem}\label{thm:late}
+Under Theorem~\ref{thm:nmass}\textup{(2)} with $c>0$ and even
+$n$, for sufficiently small fixed $T_0$
+there is a continuous $B(t)>0$, independent of $\e$, given in
+\eqref{eq:latefactor} below, with $B(0)=1/p$. Uniformly on
+$[0,T_0]$ we have
+\begin{equation}\label{eq:logder}
+ -\frac{\dd\log d_t}{\dd t}
+ =\frac{B(t)+o(1)}{w J(t/w)}\ce^{-I(t)/\e}.
+\end{equation}
+Consequently, uniformly for $0\le t<T_0$,
+\begin{align}
+ \log(1+\Delta(t))&=(1+o(1))\int_t^{T_0}
+        \frac{B(s)}{w J(s/w)}\ce^{-I(s)/\e}\dd s,\label{eq:lateinner}\\
+ \Delta(t)&\asymp \ce^{-I(t)/\e}
+        \min\{(1+t/w)^{1-n},(T_0-t)/w\}.\label{eq:lateouter}
+\end{align}
+For $d\in[d_{T_0},d_0]$, where $d_0$ gives first hit at $b$,
+let $A_\e(t)$ denote the integral in \eqref{eq:lateinner}
+without the factor $1+o(1)$. Define $\hat t$ by
+$A_\e(\hat t)=\log(d/d_{T_0})$ if $\log(d/d_{T_0})\le A_\e(0)$
+and put $\hat t=0$ otherwise. Then for $d>d_{T_0}$,
+\[
+ |\hat t-t_\ext|=
+ o\left(\min\{w(1+t_\ext/w)^{1-n},T_0-t_\ext\}\right).
+\]
+At $d=d_{T_0}$ we have $\hat t=t_\ext=T_0$.
+
+In particular if $\Delta=d/d_{T_0}-1\to0$ from above and
+$-\e\log\Delta\to h_*\in[0,\infty]$, then
+\begin{equation}\label{eq:lateexit}
+ t_\ext\to I^{-1}(\min\{h_*,I(T_0)\}).
+\end{equation}
+If $h_*=0$ there is the sharper equivalent
+$t_\ext\sim w(\log(1/\Delta)/(p|\alpha|))^{1/n}$.
+At $\Delta=0$ the hit is at $X(T_0)$ and for $\Delta<0$ in
+the enlarged range there is no hit through this section.
+\end{theorem}
+
+In Section~\ref{app:heightder} we integrate the last line of
+\eqref{eq:graphtrack} along the solution of height $d_t$.
+Since $h_0=O(m^{p+1})$, the quotient
+$(h_0(x,m)-h_0(x,m_*))/f_0(x,m)$ in \eqref{eq:gquot}
+gives an integrable correction in \eqref{eq:latefactor}.
+Restoring $M$ cancels the linear action, leaving $I(t)$ in
+\eqref{eq:logder}.
+
+\subsection{Exit state and elapsed time}
+At a late exit the time on the nonzero branch contributes to
+the leading physical time. Even after including this branch a
+diverging correction can remain. We give this correction for a
+smooth clock $\e T'=k(x,y,\e)>0$.
+
+\begin{corollary}\label{cor:nclock}
+Suppose there is a return through $X(T_0)$ under
+Theorem~\ref{thm:nmass}. With $w,l,\theta$ as in \eqref{eq:nmass},
+put $q=l+\max(t_\ext,0)$ and $x_e=X(t_\ext)$. Then
+\begin{align}
+ y(x_e)&=Y_0(x_e,m_\delta(x_e))+O(\e),\notag\\
+ \e(T_\ext-T(x_-))&=\int_{x_-}^{x_e}k(x,0,\e)\dd x
+                         +O(q^{1+\theta}).\label{eq:ngtime}
+\end{align}
+Here $\norm{Y_0(x,m_\delta(x))}=\delta$ with $m_\delta(x)>0$,
+also to the left of $b$ and for odd $n$. The time error is zero
+for $k$ independent of $y$.
+
+For even $n$ and $t=t_\ext\in[0,T_0]$, set
+\begin{equation}\label{eq:latetime}
+ \begin{aligned}
+ T_*={}&\frac1\e\int_{x_-}^{x_t}k(x,0,\e)\dd x\\
+       &+\frac1\e\int_b^{x_t}\big(k(x,y_*(x),0)-k(x,0,0)\big)\dd x,
+ \qquad k_r(x)=D_y k(x,0,0)r_0(x).
+ \end{aligned}
+\end{equation}
+For $p=1$ we have uniformly
+\begin{equation}\label{eq:clocklatep}
+ T_\ext-T(x_-)-T_*=
+   \theta\frac{k_r(b)}{c}\log(1/w)+O(1).
+\end{equation}
+Formula~\eqref{eq:clockconstant} below evaluates the left side
+to $o(1)$. For $p>1$, along any sequence with $t/w\to\tau\in[0,\infty]$,
+\begin{align}
+ \frac{\e}{w^{1+\theta}}(T_\ext-T(x_-)-T_*)
+ &\longrightarrow k_r(b)
+   \int_{-\infty}^\tau
+    \left(V_\tau(s)-(n|\alpha|/c)^{1/p}s_+^\theta\right)\dd s,
+ \label{eq:clocklatehigher}\\
+ V_\tau(s)&=\frac{\ce^{\alpha s^n}}
+       {(p c(J(\tau)-J(s)))^{1/p}},\qquad s<\tau .\notag
+\end{align}
+Here $s_+=\max(s,0)$ and $J(\infty)=J_\infty$.
+\end{corollary}
+
+Section~\ref{app:clock} gives the proof. Compare the leading term
+$p|\alpha|t^n$ at zero with $I(t)$ for
+$x=t$, $b=0$, $n=2$, $p=1$, $\alpha=-1$ and
+\begin{equation}\label{eq:numbranch}
+ \e u'=-2xu+u^2+0.8uz,\qquad \e z'=-z+u^2 .
+\end{equation}
+On the positive equilibrium branch $u_*+0.8u_*^2=2x$,
+$z_*=u_*^2$. The Jacobian has rows $(u_*,0.8u_*)$ and
+$(2u_*,-1)$, so
+\[
+ \Lambda_*=\tfrac12\big(u_*-1+\sqrt{(1+u_*)^2+6.4u_*^2}\big).
+\]
+Figure~\ref{fig:threshold}(a) shows $GJ(s)$ for
+$GJ_\infty=1.4,1,0.7$, with a circle at the crossing of one.
+Panel (b) and the following values are floating-point comparisons
+at $t=0.06$, $\delta=1/4$. Here $m_*(t)=u_*(t)>\delta/8$,
+outside the sufficient range used in the proof. The data give
+no bound on the admissible radius in Lemma~\ref{lem:ncone}.
+The plotted orbits start on the positive $u$ axis at $x_-=-0.15$
+with $w=\sqrt\e$ equal to $1/40$ (dashes) and $1/160$ (solid).
+We compute $d_t$ by collocation with the radius $\delta$ imposed
+at $t$. Forward integration can amplify small errors in the decimal
+value of $d_t$, so the terminal norm need not agree with $\delta$
+to the same precision.
+
+At this $t$, $t^2=0.0036$ and $I(t)\simeq0.003768$. In a separate
+calculation at $w=1/1600$, $-\e\log(-\partial_t\log d_t)\simeq0.003765$.
+The scaled variation $-wJ(t/w)\exp(I(t)/\e)\,\partial_t\log d_t$
+is $0.541409$, compared with $B(t)\simeq0.540895$ from
+\eqref{eq:latefactor}. For $k=1+u$ the excess time
+$T_\ext-T(x_-)-T_*$ is $6.27116$. Evaluating \eqref{eq:clockconstant}
+without its remainder at the collocation value of $d_t$ gives
+$6.26955$ (Section~\ref{app:shoot}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/delay.pdf}
+\caption{$GJ(s)$ and numerical orbits of \eqref{eq:numbranch}
+near the nonzero equilibrium branch (circles) before a prescribed hit.}
+\label{fig:threshold}
+\end{figure}
+

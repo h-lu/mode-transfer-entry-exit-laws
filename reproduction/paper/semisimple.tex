@@ -1,0 +1,354 @@
+\section{Algebraic orders at a fixed semisimple crossing}\label{sec:semi}
+
+At a fixed semisimple meeting with simple extreme slopes the
+absolute bounds of Theorem~\ref{thm:ordered} may miss the first
+nonzero power. We compute it by pairing two solutions at the
+meeting. Intermediate slopes may have Jordan blocks.
+
+\subsection{Two one-sided equations}\label{app:halves}
+On a short fixed interval $[u,v]$ about $c$ suppose a group of
+$k\ge2$ modes is separated in real part from the lower spectrum.
+Let $A_0(c)$ restrict to $\lambda(c)\Id$ on this group.
+Suppose the compression of $A_0'(c)$ to the group has simple
+real eigenvalues $d_p<d_q$ and all other real parts strictly
+between them. The compression represents the derivative in any
+smooth frame of the group since frame derivatives cancel at a
+scalar matrix.
+
+Write $t=x-c$ and divide the restriction of
+$A_0(c+t)-\lambda(c)\Id$ by $t$ to obtain a smooth $D(t)$.
+Using \eqref{eq:frame} for the two extreme spectral projections
+of $D(t)$, choose $R,L$ in this frame before reduction.
+The resulting matrix is
+\begin{equation}\label{eq:Sform}
+ \lambda(c)\Id+tD(t)+\e B(t,\e),\qquad
+ D(t)=\diag\big(d_p(t),D_*(t),d_q(t)\big).
+\end{equation}
+The middle block may be absent. The first and last basis vectors
+are denoted by $e_p,e_q$, and $d_i(0)=d_i$ for $i=p,q$. We use the formal coefficients of $B$ fixed by \eqref{eq:sylvester},
+truncating only above the orders used in each calculation and
+estimating the discarded terms separately.
+
+For a matrix $B$ and an index $i$, a bar denotes deletion of that index.
+For $w\in\R^{k-1}$ write $\iota_i w$ for its extension with zero
+$i$th component, and set
+\begin{equation}\label{eq:riccati}
+ f_i(B,w)= B_{\bar i i}+ B_{\bar i\bar i}w
+                 - w(B_{ii}+B_{i\bar i}w).
+\end{equation}
+The last term results from division by the $i$th component.
+For $s\geq0$ define
+\begin{align}
+ G_-(s)&= D_{\bar p\bar p}(-s)-d_p(-s)\Id,
+ & F_-(s,\e,w)&= f_p(B(-s,\e),w),\notag\\
+ G_+(s)&= d_q(s)\Id-D_{\bar q\bar q}(s)\T,
+ & F_+(s,\e,w)&= f_q(B(s,\e)\T,w).\label{eq:halves}
+\end{align}
+Both $G_\pm(0)$ have spectrum in the open right half-plane.
+
+For the matrix $A_{\rm group}$ in \eqref{eq:Sform} propagate
+$e_p$ from $u$ to $c$ and solve $\e Y'=-A_{\rm group}\T Y$
+from $e_q$ at $v$ backwards to $c$. Divide by components $p,q$,
+respectively. With $z=|t|/h$ both remaining vectors satisfy
+\begin{equation}\label{eq:rZ}
+ w_z=zG(hz)w-h F(hz,h^2,w),\qquad w(d/h)=0 ,
+\end{equation}
+using \eqref{eq:halves} with $d=c-u$ for $w_-$ and $d=v-c$
+for $w_+$. Their expansions at zero are independent of $d$.
+
+\begin{construction}\label{con:pair}
+For either side put $W_{<j}(z)=\sum_{i=1}^{j-1}h^i W_i(z)$. In increasing
+order $j\geq1$ let
+\begin{align}
+ H_j(z)&=[h^j]\left(h F(hz,h^2,W_{<j})
+       -z\big(G(hz)-G(0)\big)W_{<j}\right),\notag\\
+ W_j(z)&=\int_z^\infty
+    \exp\!\left(-\tfrac12(s^2-z^2)G(0)\right)H_j(s)\dd s.
+ \label{eq:recS}
+\end{align}
+Here $[h^j]$ takes a Taylor coefficient, including the factorial
+denominator. The two sequences give the scalar series
+\begin{equation}\label{eq:pair}
+ \sum_{j\ge1}C_j h^j =
+ \left(e_q+\iota_q\sum_{j\ge1}h^j W_{+,j}(0)\right)\T
+ \left(e_p+\iota_p\sum_{j\ge1}h^j W_{-,j}(0)\right).
+\end{equation}
+\end{construction}
+
+The first coefficient has the simple form
+\begin{equation}\label{eq:C1}
+ C_1=B_{qp}(0,0)\sqrt{\frac{2\pi}{d_q-d_p}} .
+\end{equation}
+Indeed the $q$th component on the left and the $p$th on the right
+each contribute the integral of the same half Gaussian. In particular
+$B_{qp}(0,0)$ includes $-(LR')_{qp}$ by \eqref{eq:frame}.
+
+\subsection{Uniformity of the pairing}
+Cancellations in \eqref{eq:pair} require estimates at $z=0$
+to arbitrary finite order.
+
+\begin{lemma}\label{lem:half}
+For every sufficiently short fixed half-interval and all small $\e$,
+\eqref{eq:rZ} has a solution on $[0,d/h]$ with
+$\norm{w(z)}\leq Ch/(1+z)$. For each fixed $J\geq1$,
+\[
+ w(0)=\sum_{j=1}^J h^j W_j(0)+O(h^{J+1}).
+\]
+\end{lemma}
+\begin{proof}
+For $Q=Q_{-G(0)}$ in \eqref{eq:metric} we have
+$G(hz)\T Q+QG(hz)\ge\Id/2$ for small $d$.
+Hence the backward propagator of $w_z=zG(hz)w$ for $z\le s$
+has norm at most $C\ce^{-\omega(s^2-z^2)}$, $\omega>0$.
+Its integral in $s$ is at most $C/(1+z)$. Since $F$ is bounded
+on the unit ball, variation of constants gives the stated bound
+and continuation to zero. The omitted component satisfies a
+scalar homogeneous equation with nonzero initial value, justifying
+division.
+
+By \eqref{eq:recS} all $W_j$ grow at most polynomially. Thus
+$W_{<J+1}=o(1)$ uniformly up to $Z=\log(1/h)$. Differentiating
+\eqref{eq:recS} and using Taylor's formula bounds its residual
+in \eqref{eq:rZ} by $C_J h^{J+1}(1+z)^{N_J}$ for some $N_J$.
+The error equation has matrix $zG(hz)+O(h)$, adding a factor
+$\exp(Ch(s-z))$ to the propagator bound. At zero the data
+at $Z$ contribute $O(\exp(-\omega Z^2+ChZ))$ and the integrated
+residual $O(h^{J+1})$.
+\end{proof}
+
+We can now recover the amplitude in the original coordinates.
+For a first nonzero $C_m$ define
+\begin{align}
+ T_c(v,u)&=C_m \exp\left(\int_u^c B_{pp}(x-c,0)\dd x
+           +\int_c^v B_{qq}(x-c,0)\dd x\right)\notag\\
+          &\hspace{18mm}{}\cdot R(v)e_q e_p\T L(u).
+ \label{eq:Smap}
+\end{align}
+For the logarithmic correction abbreviate $b_{ij}=B_{ij}(0,0)$,
+also using block indices, and set
+\begin{equation}\label{eq:Slog}
+ \gamma_c=\tfrac12\left(
+ b_{p\bar p}G_-(0)^{-1} b_{\bar p p}
+ +b_{q\bar q}G_+(0)^{-\mathsf T} b_{\bar q q}\right).
+\end{equation}
+
+\begin{proposition}\label{prop:S}
+Under the hypotheses of Section~\ref{app:halves}, the bound
+\eqref{eq:poly} holds with $M=0$ and $\lambda_\e^*=\lambda$.
+If $C_m$ is the first nonzero coefficient in \eqref{eq:pair},
+then with $\kappa_c=C_{m+1}/C_m$,
+\begin{equation}\label{eq:product}
+ V_\e(v,u)=h^m
+ \left((1+h\kappa_c+\e\mathcal L\gamma_c)T_c(v,u)+O(\e)\right).
+\end{equation}
+If all $C_j$ vanish, $V_\e(v,u)=O(\e^N)$ for every $N$.
+The estimates are uniform for the two sections in compact regular
+subintervals on the indicated sides.
+\end{proposition}
+\begin{proof}
+We first factor the maps on the two half-intervals, then evaluate
+the logarithmic contributions and the pairing.
+
+\step{Step 1. The two factors}
+In the group \eqref{eq:Sform} we remove the exponential in
+\eqref{eq:phase}. On the left write the normalized solution as
+$(a,wa+\xi)$, displaying component $p$ first. Here $w$ is the solution
+of \eqref{eq:rZ} in the original variable. Direct subtraction gives
+\begin{align*}
+ a'&=(B_{pp}+B_{p\bar p}w)a+B_{p\bar p}\xi,\\
+ \xi'&=\big(-|t|G_-(-t)/\e+B_{\bar p\bar p}
+                        -wB_{p\bar p}\big)\xi.
+\end{align*}
+The propagator for $\xi$ between $t_0\le t\le0$ is bounded by
+$C\exp(-\omega(t_0^2-t^2)/\e)$, by the metric used in
+Lemma~\ref{lem:half}. Its integral from a fixed $t_0<0$ to zero is
+$O(\e)$, since $t_0^2-t^2\ge |t_0|(t-t_0)$.
+Thus the normalized map to $c$ equals, for some $\omega_0>0$,
+\[
+ (e_p+\iota_p w_-(0))
+ \exp\left(\int_u^c (B_{pp}+B_{p\bar p}w)\dd x\right)
+ \big(e_p\T+O(\e)\big)+O(\ce^{-\omega_0/\e}).
+\]
+For the adjoint in decreasing $t$ the same calculation applies with
+$B\T,q$ in place of $B,p$. Transposing gives the map from $c$ to $v$,
+\[
+ \big(e_q+O(\e)\big)
+ \exp\left(\int_c^v(B_{qq}+w_+\T B_{\bar q q})\dd x\right)
+ (e_q+\iota_q w_+(0))\T+O(\ce^{-\omega_0/\e}),
+\]
+where $w_+$ in the integral is evaluated at $(x-c)/h$.
+The two triangular systems also give uniform bounds on all
+subintervals of each half.
+
+\step{Step 2. The logarithmic terms and the pairing}
+Consider the contribution of $w$ to the left exponent. For
+$0\le z\le1$ it is $O(h^2)$ by Lemma~\ref{lem:half}. For
+$1\le z\le d/h$ set $D_1(z)=B_{p\bar p}(-hz,h^2)G_-(hz)^{-1}$.
+By \eqref{eq:rZ} the remaining contribution is
+\[
+ h\int_1^{d/h}\frac{D_1(z)}{z}\big(w_z+h F_-(hz,h^2,w)\big)\dd z
+ =\tfrac12\e\mathcal L\,b_{p\bar p}G_-(0)^{-1}b_{\bar p p}+O(\e).
+\]
+Indeed integration by parts in the $w_z$ term gives $O(h^2)$,
+since $D_1'=O(h)$ and $w=O(h/z)$. In the second term we may
+replace $D_1 F_-$ by $b_{p\bar p}G_-(0)^{-1}b_{\bar p p}$ with
+pointwise error $O(hz)$. Applying the same argument to the adjoint
+on the right gives
+\[
+ \int_c^v w_+\T B_{\bar q q}\dd x
+  =\tfrac12\e\mathcal L\, b_{q\bar q}G_+(0)^{-\mathsf T}
+ b_{\bar q q}+O(\e).
+\]
+
+The two factors at $c$ pair exactly as in \eqref{eq:pair}, up to
+any chosen Taylor remainder by Lemma~\ref{lem:half}. In particular
+the errors in the endpoint row and column multiply the pairing.
+Taking $J=m+1$ and expanding the two scalar exponentials proves
+\eqref{eq:product} with $\kappa_c=C_{m+1}/C_m$ and $\gamma_c$
+as in \eqref{eq:Slog}.
+If all $C_j$ vanish we may take $J$ arbitrarily large.
+The lower block decays exponentially over fixed distances
+by \eqref{eq:metric}, applied after subtracting $\lambda$.
+Thus both normalized blocks have $M=0$ in \eqref{eq:poly}.
+By \eqref{eq:duhamel}, reduction through order $m+2$ suffices
+for \eqref{eq:product}, and arbitrary orders are available for
+flat pairings. Restoring $R(v)+O(\e)$ and $L(u)+O(\e)$ from
+\eqref{eq:frame}--\eqref{eq:sylvester} gives \eqref{eq:product}
+with $T_c$ as in \eqref{eq:Smap}.
+\end{proof}
+
+\subsection{Transfer through an intermediate direction}\label{sec:relay}
+The second coefficient measures transfer through intermediate
+directions, whether or not the first coefficient vanishes. We denote
+the middle indices in \eqref{eq:Sform} by $*$. For a real matrix $H$
+with spectrum in the open right half-plane we use
+\[
+ H^{-1/2}=(2\pi)^{-1/2}\int_{\R}\exp(-s^2H/2)\dd s .
+\]
+This is the inverse of the principal square root, as can be seen by
+differentiating the scalar Gaussian integral on each Jordan block.
+
+\begin{corollary}\label{cor:two}
+For $H=D_*(0)-d_p\Id$ and $J=d_q\Id-D_*(0)$,
+\begin{equation}\label{eq:Cmiddle}
+ C_2=\pi b_{q*} H^{-1/2}J^{-1/2} b_{*p},
+\end{equation}
+interpreted as zero for an empty middle block.
+For diagonal $D(0)$ with real entries $d_j=D(0)_{jj}$ this reads
+\begin{equation}\label{eq:C2}
+ C_2=\pi\sum_{j\ne p,q}
+ \frac{b_{qj}b_{jp}}{\sqrt{(d_j-d_p)(d_q-d_j)}} .
+\end{equation}
+\end{corollary}
+\begin{proof}
+The first-order $q$ component on the left and $p$ component on the
+right coincide, say with value $W(z)$. Writing
+$\Delta(t)=d_q(t)-d_p(t)$, their second-order forcings in
+\eqref{eq:recS} contain, respectively, the expression
+\[
+ -z\partial_t B_{qp}(0,0)
+       +\big(b_{qq}-b_{pp}+z^2\Delta'(0)\big)W(z)
+\]
+and its negative. The kernels for these two components agree.
+After cancellation only the intermediate directions remain.
+The two second-order terms and the product of the first-order terms in
+\eqref{eq:pair} give the integral of
+$b_{q*}\exp(-(s^2H+t^2J)/2)b_{*p}$ over $s<t$.
+Indeed on $s<t<0$ the two kernels are $\exp(-t^2(H+J)/2)$
+and $\exp(-(s^2-t^2)H/2)$. On $0<s<t$ they are
+$\exp(-s^2(H+J)/2)$ and $\exp(-(t^2-s^2)J/2)$ after transposing
+the adjoint factors. On $s<0<t$ the integrals separate.
+Since $H$ and $J$ commute and central reflection bisects the full
+integral, we obtain \eqref{eq:Cmiddle}.
+\end{proof}
+
+\subsection{The first possible order from coupling paths}\label{sec:paths}
+If all slopes are distinct and real, take the frame in
+\eqref{eq:Sform} diagonal in $D(t)$, and number the slopes
+$d_1<\cdots<d_k$, so $p=1$ and $q=k$.
+For $i\ne j$ draw an edge $j\to i$ if
+$hB_{ij}(h z,h^2)$ has a nonzero Taylor series in $h$ with polynomial
+coefficients in $z$. Its first term defines the weight $w_{ij}$
+and polynomial $P_{ij}$ by
+\[
+ h B_{ij}(h z,h^2)=h^{w_{ij}}P_{ij}(z)+O(h^{w_{ij}+1}),
+ \qquad P_{ij}\not\equiv0 .
+\]
+In particular a term $t^r\e^l$ in $B$ has weight $1+r+2l$.
+This graph uses the matrix after elimination of the separated spectrum.
+
+\begin{proposition}\label{prop:paths}
+Let $m$ be the minimum total weight of a path from $1$ to $k$,
+with $m=\infty$ if there is no path. Then $C_j=0$ for $j<m$.
+For finite $m$, $C_m$ is the sum over paths $1=i_0,\ldots,i_r=k$
+of weight $m$ of the integrals
+\begin{equation}\label{eq:paths}
+ \int_{s_1<\cdots<s_r}
+ \prod_{l=1}^r \left(
+ P_{i_l i_{l-1}}(s_l)
+ \exp\big(-\tfrac12(d_{i_l}-d_{i_{l-1}})s_l^2\big)\right)
+                   \dd s_1\cdots\dd s_r .
+\end{equation}
+These integrals converge absolutely, including for paths that
+decrease in slope at some steps.
+\end{proposition}
+\begin{proof}
+Let $p_i$ and $q_i$ be the minimum weights from $1$ to $i$ and
+from $i$ to $k$, so $p_1=q_k=0$. Include the constant component
+one in each vector in \eqref{eq:pair}. For the left vector the
+coefficients in component $i$ vanish below order $p_i$. Indeed in
+\eqref{eq:recS} an off-diagonal entry multiplying component $j$
+adds at least $w_{ij}$, and $p_j+w_{ij}\ge p_i$. The varying gap,
+diagonal terms and the scalar normalization in \eqref{eq:riccati}
+each multiply component $i$ by a series with zero constant term.
+This proves the assertion by induction, including when $p_i=\infty$.
+At order $p_i<\infty$ only the leading edge terms with
+$p_j+w_{ij}=p_i$ occur for $i\ne1$. For the right vector the transpose
+gives the same statements with reversed edges and $q_i$.
+As $p_i+q_i\ge m$, this proves the vanishing assertion.
+
+Suppose now $m<\infty$. At order $m$ the pairing joins minimum
+paths at a vertex $i$ with $p_i+q_i=m$. Iterating \eqref{eq:recS}
+gives ordered negative times
+$s_l=-z_l$ up to $i$ and ordered positive times $s_l=z_l$ after it.
+For $i=i_a$ the exponent from the negative times is
+\[
+ -\tfrac12\sum_{l=1}^a
+ (d_{i_l}-d_1)(s_l^2-s_{l+1}^2),\qquad s_{a+1}=0
+ \quad\text{in this sum}.
+\]
+On the positive side it is
+$-\tfrac12\sum_{l=a+1}^r(d_k-d_{i_{l-1}})(s_l^2-s_{l-1}^2)$,
+with $s_a=0$ in that sum. Each sum telescopes to the corresponding
+part of the exponent in \eqref{eq:paths}. All edge weights are
+positive, so a minimum path has no repeated vertex. The gaps in
+both sums are therefore positive, and the product of exponentials
+is bounded by $\exp(-\eta\max_l s_l^2)$ for some $\eta>0$.
+Every split of each minimum path occurs once,
+partitioning $s_1<\cdots<s_r$ up to null sets.
+\end{proof}
+
+For example, take tridiagonal $B$ with $B_{i+1,i}(0,0)\ne0$
+and equally spaced slopes $d_{i+1}-d_i=D>0$. The unique minimum
+path uses $k-1$ edges, and symmetry of the integrand gives
+\begin{equation}\label{eq:pathchain}
+ C_{k-1}=\frac{(2\pi/D)^{(k-1)/2}}{(k-1)!}
+             \prod_{i=1}^{k-1}B_{i+1,i}(0,0),\qquad
+ m=k-1 .
+\end{equation}
+The reverse entries are unrestricted. When the sum in
+\eqref{eq:paths} vanishes, Construction~\ref{con:pair} is needed to
+decide subsequent orders.
+
+
+For a single such tridiagonal crossing and $E_a\ne0$ the
+power in \eqref{eq:shift} is $(k-1)/2$ in the linear setting
+of that formula. For finitely many fixed separated meetings
+with finite orders $m_c$, \eqref{eq:product} and \eqref{eq:gapped}
+give a leading operator $h^{\sum_c m_c}\cT_0$, where $\cT_0$ is
+the product of the $T_c$ and regular factors. The product is
+nonzero since each $T_c$ maps onto the outgoing leading line
+and has kernel equal to that of the incident dual row.
+The relative scalar corrections and the $O(\e)$ operator
+remainder combine as in \eqref{eq:combined}. If some pairing
+vanishes to all orders, Corollary~\ref{cor:weak} applies.

@@ -1,0 +1,154 @@
+\section{How nonlinear terms change the threshold for return}\label{sec:feedback}
+
+At a multiple zero the time near the neutral line can diverge.
+We determine how the first nonlinear term changes the threshold
+for return and, at even contact, the delay for exponentially
+close heights.
+
+\subsection{A scalar amplitude and its variation}
+Use $X,\alpha,n$ and a linear solution from
+Lemma~\ref{lem:height} under \eqref{eq:contactin}.
+Fix the sign of $D$ and write $r_0=(\sgn D)r$,
+$\ell_0=(\sgn D)\ell$. On a short fixed interval
+$[X(-T_1),X(T_1)]\subset(u,v)$ consider the equation
+\begin{equation}\label{eq:ncontact}
+ \e y'=A(x,\e)y+N(x,y,\e),\qquad
+ N=N_{p+1}(x,y,\e)+O(\norm y^{p+2}),\quad p\ge1 .
+\end{equation}
+Here $p$ is integral, $N$ is smooth and $N_{p+1}$ is a homogeneous
+polynomial of degree $p+1$ in $y$. The terms of degrees $2,\ldots,p$
+vanish throughout the interval. Assume
+\begin{equation}\label{eq:feedbacksign}
+ c=\ell_0(b)N_{p+1}(b,r_0(b),0)\ne0 .
+\end{equation}
+The terminal equation has no additional evolving slow variable.
+At $x_-=X(-T_1)$ vary only the height $d>0$ on the ray
+\begin{equation}\label{eq:ray}
+ M(X(t))=\delta d R_\e(t)\ce^{\alpha t^n/\e},\qquad
+ y(x_-)=M(x_-)r_\e(x_-).
+\end{equation}
+Keep $R_\e,r_\e,\ell_\e$ fixed and suppose there is no earlier
+hit. For $d=d_\e$ the input is $Y(x_-)$. Corollary~\ref{cor:actualinput}
+treats shooting from $u$. Given any $\omega_\e\ge0$ tending to
+zero, the estimates are uniform under
+\begin{equation}\label{eq:heights}
+ |\e\log d|\le\omega_\e .
+\end{equation}
+For threshold comparisons we also use the enlarged range with
+right side $\omega_\e+2\e\mathcal L$.
+
+Set $\lambda_*=\e M'/M=\lambda+O(\e)$ and write
+\[
+ m=\ell_\e y,\quad z=y-mr_\e,\qquad
+ j=\ell_\e\partial_{\log d} y,\quad
+ z_1=\partial_{\log d}y-j r_\e .
+\]
+By \eqref{eq:unitline} and \eqref{eq:heightrow},
+$\e r_\e'=A r_\e-\lambda_* r_\e$ and
+$\e\ell_\e'=-\ell_\e A+\lambda_*\ell_\e$. Hence with
+$\Pi_\e=\Id-r_\e\ell_\e$,
+\begin{equation}\label{eq:nproject}
+ \e m'=\lambda_*m+\ell_\e N,\qquad \e z'=A z+\Pi_\e N .
+\end{equation}
+To locate a hit and vary its height we need $m$ and $j$ to
+relative accuracy. Put $c_\e(x)=\ell_\e N_{p+1}(x,r_\e,\e)$.
+
+\begin{lemma}\label{lem:ncone}
+Take $T_1$ sufficiently small and then $\delta>0$ sufficiently
+small and fixed. For sufficiently small $\e$, from $x_-$ through
+the earlier of the first hit and $X(T_1)$,
+\begin{align}
+ &m,j>0,\qquad z=O(m^{p+1}),\qquad z_1=O(m^p j),\notag\\
+ &\e(\log m)'=\lambda_*+(c_\e+O(m))m^p,\notag\\
+ &\e(\log j)'=\lambda_*+((p+1)c_\e+O(m))m^p .
+ \label{eq:ncone}
+\end{align}
+For every sufficiently small fixed $T_0\in(0,T_1/2)$ and all
+sufficiently small $\e$ there is no hit through $X(-T_0)$. If $c<0$ there is no hit
+through $X(T_0)$ either. If $c>0$, every first hit in
+$[-T_0,T_0]$ in the $t$ coordinate satisfies
+\begin{equation}\label{eq:nhit}
+ \partial_t\norm{y(X(t))}\asymp 1/\e,\qquad
+ \partial_{\log d}\norm{y(X(t))}\asymp j(X(t)).
+\end{equation}
+The constants in these positive comparisons may depend on $\delta$.
+\end{lemma}
+In Section~\ref{app:ncone} one further term of $z$ determines
+the sign of the radial derivative at a hit.
+
+\subsection{The threshold and the local scale}
+Suppose $c>0$ and choose $T_1$ small enough that $c_\e\ge 3c/4$.
+Set $W=(M/m)^p$. Then $W(x_-)=1$ and by \eqref{eq:nproject}
+and $\e M'=\lambda_*M$,
+\begin{equation}\label{eq:nidentity}
+ W'=-\frac p\e M^p C(x),\qquad
+ C(x)=\frac{\ell_\e N(x,y,\e)}{m^{p+1}}
+       =c+O(|x-b|+\e+m).
+\end{equation}
+By Lemma~\ref{lem:ncone} we thus have $W'<0$. We integrate
+on scale $w$ and truncate the decaying tails at a large multiple
+of $l$, where
+\begin{equation}\label{eq:nmass}
+ \begin{gathered}
+ w=\e^{1/n},\qquad l=(\e(\mathcal L+|\log d|))^{1/n},\qquad
+ \theta=(n-1)/p,\\
+ G=p c\delta^p d^p w/\e,\qquad
+ J(s)=\int_{-\infty}^s\ce^{p\alpha z^n}\dd z,\qquad
+ E=l+l^\theta(1+\mathbf 1_{\{p=1\}}|\log l|).
+ \end{gathered}
+\end{equation}
+Set $J_\infty=J(+\infty)$, finite exactly for even $n$, and use
+$E_0$ for $E$ with $l=(\e\mathcal L)^{1/n}$.
+When $G\asymp1$ we have $d\asymp\e^{(n-1)/(np)}$. For even $n$
+near $G=1/J_\infty$ we will need the exact height giving a hit
+at the observation endpoint.
+
+\begin{theorem}\label{thm:nmass}
+Assume \eqref{eq:ncontact}--\eqref{eq:feedbacksign} with $c>0$.
+Use the oriented ray \eqref{eq:ray} with no earlier hit.
+As in Lemma~\ref{lem:ncone} choose successively $T_1$, $\delta$
+and $T_0$ sufficiently small and fixed. The conclusions hold for
+all sufficiently small $\e$ under \eqref{eq:heights}.
+
+\textup{(1)} For odd $n$, and for even $n$ with
+$G J_\infty\ge1+\kappa$ for any fixed $\kappa>0$, there is a return
+through $X(T_0)$. Let $s$ solve $GJ(s)=1$. Uniformly in these ranges,
+\begin{equation}\label{eq:nroot}
+ t_\ext=w\left(s+O\left(\frac{E}{1+|s|^{n-1}}\right)\right).
+\end{equation}
+If $G\to\infty$, $s\to-\infty$. If $n$ is odd and $G\to0$,
+$s\to+\infty$. In both limits
+\begin{equation}\label{eq:nmills}
+ \log G+p\alpha s^n-\log(np|\alpha||s|^{n-1})
+       = O(|s|^{-n}).
+\end{equation}
+For even $n$ with $G J_\infty\le1-\kappa$ there is no return
+through $X(T_0)$.
+
+\textup{(2)} For even $n$ and every $0\le t\le T_0$ there is a unique
+height $d_t$ in $|\e\log d|\le\omega_\e+2\e\mathcal L$ giving first
+return at $X(t)$. It is smooth and strictly decreasing in $t$, and
+\begin{equation}\label{eq:ntune}
+ d_t^p=\frac{\e^{1-1/n}}{p c\delta^p J(t/w)}(1+O(E_0))
+\end{equation}
+uniformly in $t$. Throughout the enlarged range there is a return
+through $X(T_0)$ exactly for $d\ge d_{T_0}$. If $G J_\infty\to1$
+and a return occurs through this section, then
+$t_\ext/w\to+\infty$.
+\end{theorem}
+Integrating \eqref{eq:nidentity} gives \eqref{eq:nacc},
+$W(X(t))=1-GJ(t/w)+O(E)$ for $|t|\le Bl$ up to a hit, with
+$B$ large and fixed. A negative upper bound would contradict
+$W>0$, so a hit must then occur earlier. Positivity of both
+derivatives in \eqref{eq:nhit} gives uniqueness of the shooting height.
+
+For $d\sim C\e^\beta$, $C>0$, set $\beta_*=(n-1)/(np)$.
+If $\beta<\beta_*$, then $G\to\infty$ and the hit is early.
+If $\beta>\beta_*$, then $G\to0$, giving delay for odd $n$ and
+no local hit for even $n$. At equality the prefactor enters
+through $G\to pc\delta^p C^p$. For even $n$ with $GJ_\infty\to1$
+one still needs the exact comparison with $d_{T_0}$.
+For linear exit the dividing power in
+Theorem~\ref{thm:contact} is zero. Thus when $n$ is odd and
+$0<\beta<\beta_*$, positive feedback reverses the linear delay.
+

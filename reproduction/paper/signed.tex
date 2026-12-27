@@ -1,0 +1,321 @@
+\section{When a Jordan chain produces a rotating leading pair}\label{sec:signed}
+
+For a Jordan chain closed by a dominant bottom left entry,
+its sign determines whether a real line leads throughout or a
+conjugate pair takes the lead between two turning points. One
+complex integral gives the growth correction and leading phase.
+
+\subsection{The two actions}
+Use the single group \eqref{eq:Jgroup} with $k\ge3$, $\xi=0$.
+For $\lambda_c\Id+N+\e \mathsf E_1(c)$ the leading shifts of the eigenvalues
+are the $k$th roots of $(\mathsf E_1(c))_{k1}$ times $\e^{1/k}$ if this
+entry is nonzero \cite[Theorem~2.1 and following remark]{MBO}.
+For propagation across the interval we allow a higher order
+closing term. For an integer $m\ge1$ with $2m<k$, set
+\begin{equation}\label{eq:negscale}
+ r_*=\frac{m}{k},\qquad \alpha=\e^{r_*},\qquad
+ \eta=\frac{\e}{\alpha^2},\qquad t=\frac{x-c}{\alpha},\qquad
+ D=\diag(\alpha^{i-1})_{i=1}^k .
+\end{equation}
+On a fixed short interval $u<c<v$ take the reduction of
+\eqref{eq:frame}--\eqref{eq:sylvester} through order $J=6(k+m+1)$. Write
+\begin{equation}\label{eq:chainweight}
+ \begin{gathered}
+ A_*=\diag(\mu_i(x))+N+E(x,\e),\qquad E=O(\e),\\
+ E_{k1}=\e^m(\omega(x)+O(\e)),\qquad \omega=\omega(c)\ne0,\\
+ E_{ij}=O(\e^{p_{ij}}),\quad p_{ij}>r_*(i-j+1)
+ \quad(i>j,\ (i,j)\ne(k,1)).
+ \end{gathered}
+\end{equation}
+The $p_{ij}$ can be integers. The last line is automatic for $m=1$.
+For $m>1$ we require a frame with these Taylor bounds throughout
+the interval.
+
+For this section take $\lambda_\e^*=\mathfrak a(A_*)$ without
+the extra term in \eqref{eq:wnorm}. After subtraction
+of $\lambda_c\Id$ and scaling by $D$, the polynomial $A_*$ gives
+\begin{equation}\label{eq:negF}
+ \eta Z_t=F_\e(t) Z,\quad
+ F_\e=\alpha^{-1}D^{-1}(A_*-\lambda_c\Id)D,\quad
+ F_\circ=t\diag(d_i(c))+N+\omega e_ke_1\T .
+\end{equation}
+By \eqref{eq:chainweight}, $F_\e\to F_\circ$ locally in every
+$C^j$. Setting $e=0$ in \eqref{eq:scaled} first would omit the
+corner. Put $q(t)=\max_i td_i(c)$, $p_t(z)=\prod_i(z-td_i(c))$
+and let $l_+(t)$ be the unique real root of
+$p_t(l_+)=|\omega|$ above $q(t)$. Define
+\begin{equation}\label{eq:Jaction}
+ \begin{gathered}
+ J_+=\int_\R(l_+-q)\dd t,\\
+ D_i^-=d_{i+1}(c)-d_1(c),\qquad D_i^+=d_k(c)-d_i(c)
+ \quad(1\le i<k).
+ \end{gathered}
+\end{equation}
+The root exists by strict increase above $q(t)$. The real
+quadrature \eqref{eq:Jquad} gives $0<J_+<\infty$.
+
+\begin{lemma}\label{lem:twoactions}
+If $\omega<0$, the rightmost roots of $p_t(z)=\omega$ form
+a simple nonreal conjugate pair on an interval $(t_-,t_+)$
+containing zero. At each endpoint there is a double root with
+a simple zero of the pair discriminant. Elsewhere the rightmost
+root is real and simple. Let $l$ be the rightmost root with
+nonnegative imaginary part. Then
+\begin{align}
+ \int_\R(l(t)-q(t))\dd t&=\exp(2\pi i/k)J_+,\label{eq:rotatedaction}\\
+ \int_u^v(\lambda_\e^*-\lambda)\dd x
+   &=\alpha^2\big(J_+\cos(2\pi/k)+o(1)\big).\label{eq:signedaction}
+\end{align}
+The integral of the absolute rate difference is $O(\alpha^2)$.
+For $\omega>0$ the leading root $l=l_+$ is real and simple everywhere.
+The identities \eqref{eq:rotatedaction}--\eqref{eq:signedaction}
+hold with angle zero, again with absolute integral $O(\alpha^2)$
+for the rate difference.
+\end{lemma}
+Section~\ref{app:twoactions} proves the identity by continuation
+in the corner and gives a real quadrature for $J_+$.
+
+\subsection{The signed map in the original coordinates}
+For $\omega<0$ the transfer contains $2\cos(\Theta_\e/\eta)$,
+where $\Theta_\e$ tends to the imaginary part of
+\eqref{eq:rotatedaction}. Since an $o(1)$ error in $\Theta_\e$ may
+change the sign, we use the current matrix $F_\e$ with
+$f_\e=\mathfrak a(F_\e)$. By Lemma~\ref{lem:twoactions} and
+compactness we can fix $l_0<t_-<t_+<r_0$ just outside the turns
+so the pair stays separated in real part from all other roots
+throughout $[l_0,r_0]$.
+
+\begin{construction}\label{con:window}
+For $\omega<0$ separate the pair in \eqref{eq:negF} on $[l_0,r_0]$ through order
+three in $\eta$ by \eqref{eq:frame}--\eqref{eq:sylvester}, treating $F_\e$ as the
+order-zero matrix. In the pair frame at order zero take the restriction of $e_1\T$
+as first coordinate. On the limiting pair $e_1\T$ and $e_1\T F_\circ$
+are independent. Otherwise their common kernel would contain an
+eigenvector with first entry zero. Successive rows of $F_\circ$
+then give zero in every entry. Independence persists for $F_\e$.
+
+Write $M$ for the reduced $2\times2$ matrix, $p=(1,0)$, and $z$
+for the reduced vector. In the coordinates
+$(u_1,\eta u_1')=(pz,pMz)$ the second row is determined by
+\[
+ \eta^2 u_1''=a\eta u_1'+b_0u_1,\qquad
+ (b_0,a)=(p M^2+\eta pM')\binom{p}{pM}^{-1}.
+\]
+The substitution $u_1=\exp(\int a/(2\eta))w$ gives the potential
+and the integrals determining phase and amplitude
+\begin{equation}\label{eq:window}
+ \begin{aligned}
+ Q&=b_0+a^2/4-\eta a'/2,\qquad
+ \Theta_\e=\int_{l_0}^{r_0}\sqrt{(-Q)_+}\dd t,\\
+ \mathcal H_\e&=\eta^{-1}\int_{l_0}^{r_0}
+      \big(a/2+\sqrt{Q_+}-f_\e\big)\dd t .
+ \end{aligned}
+\end{equation}
+Here primes denote $t$ derivatives. At $\eta=0$ with $F_\e$
+held fixed, $a/2$ is half the trace of the pair and $Q$ one
+quarter of its discriminant. We use smooth frames, with bounded
+derivatives, obtained by projection from the limiting pair.
+\end{construction}
+
+On each exterior interval in $t$, take a unit right vector $r$
+and dual $\ell$ for $f_\e$. Choose $r$ positive in its first
+entry at the inner ends $l_0,r_0$. Write $t_x=(x-c)/\alpha$ and
+\begin{equation}\label{eq:ptran}
+ P(y,x)=r(y)\exp\left(-\int_x^y\ell r'\dd t\right)\ell(x)
+\end{equation}
+for transport within such an interval. Put $q_l=\sqrt{Q(l_0)}$, $q_r=\sqrt{Q(r_0)}$ and set
+\begin{equation}\label{eq:windowcoef}
+ \mathcal B_\e=\ce^{\mathcal H_\e}\sqrt{q_l/q_r}
+ \,\frac{e_k\T P(t_v,r_0)r(r_0)}{e_1\T r(r_0)}
+ \,e_1\T P(l_0,t_u)e_1 .
+\end{equation}
+In \eqref{eq:windowcoef}, $e_1\T P(l_0,t_u)e_1$ gives the
+incident first coordinate at $l_0$. The quotient with denominator
+$e_1\T r(r_0)$ converts the first coordinate at $r_0$ to the
+last at $t_v$ along the outgoing line.
+For $\omega>0$ use $P$ on the whole interval and take
+$\mathcal B_\e=e_k\T P(t_v,t_u)e_1$. The power $\alpha^{k-1}$
+below comes from the two end conversions.
+
+\begin{theorem}\label{thm:negative}
+Under \eqref{eq:chainweight} and $2m<k$, the normalized propagator satisfies
+\eqref{eq:poly} on $[u,v]$ with $M=r_*(k-1)+(1-2r_*)/3$.
+There are constants $0<b_1<b_2$ with $b_1\le \mathcal B_\e\le b_2$.
+For the original equation, with $r_+(v),\ell_-(u)$ as in
+\eqref{eq:Jmap}, we have
+\begin{equation}\label{eq:fullneg}
+ \begin{aligned}
+ V^*(v,u)&=\alpha^{k-1}
+   \big(\mathcal B_\e D_\e R(v)r_+(v)\ell_-(u)L(u)+O(\eta)\big),\\
+ D_\e&=\begin{cases}
+ 1,&\omega>0,\\
+ 2\cos(\Theta_\e/\eta),&\omega<0 .
+ \end{cases}
+ \end{aligned}
+\end{equation}
+For $\omega<0$, $\Theta_\e\to J_+\sin(2\pi/k)>0$.
+The error in the parentheses is absolute, uniformly for endpoints
+in compact subsets on opposite sides of $c$. For unit inputs $z$
+with $|\ell_-(u)L(u)z|\ge c_0>0$, if $|D_\e|\gg\eta$ then,
+with $T_*$ as in \eqref{eq:Jmap},
+\[
+ \frac{\norm{V^*(v,u)z}}
+      {\norm{\alpha^{k-1}\mathcal B_\e D_\e T_*z}}
+ =1+O(\eta/|D_\e|).
+\]
+\end{theorem}
+Section~\ref{app:negative} matches \eqref{eq:ptran} to the scalar
+equation $\eta^2 w''=Qw$. Its normalized propagator across
+the turns contains the factor $2\cos(\Theta_\e/\eta)$
+by \eqref{eq:air} in Lemma~\ref{lem:air}.
+Testing the $(k,1)$ entry before applying Lemma~\ref{lem:ends}
+recovers the power $\alpha^{k-1}$ even in the error term.
+
+\subsection{The phase correction and the first hit}
+When the scaled equation itself has constant coefficients apart
+from the linear diagonal, one can evaluate the order-one phase
+shift. Set
+\begin{equation}\label{eq:homdata}
+ \begin{gathered}
+ C_+=|\omega|^{1-1/k}\prod_{i=1}^{k-1}
+        (D_i^+/D_i^-)^{i/k-1/2},\\
+ \Theta_0=J_+\sin(2\pi/k),\qquad \psi_k=\pi(1-1/k).
+ \end{gathered}
+\end{equation}
+
+\begin{corollary}\label{cor:constantphase}
+Suppose $F_\e=F_\circ$ in \eqref{eq:negF}.
+For $\omega<0$ the coefficient $\mathcal B_\e D_\e$ in \eqref{eq:fullneg}
+may be replaced by
+\begin{equation}\label{eq:cosshift}
+ 2C_+\cos(\Theta_0/\eta+\psi_k)
+\end{equation}
+with the same absolute $O(\eta)$ error. For $\omega>0$ the
+corresponding replacement is $C_+$.
+\end{corollary}
+
+The proof in Section~\ref{app:transport} computes the transport
+for a positive corner and follows its argument under continuation.
+In particular omitting $\psi_k$ changes the leading coefficient
+along some sequences.
+
+The case $k=4$, $d_i(c)=2(i-1)/3$, $\omega=-1$ distinguishes the
+two parts of \eqref{eq:rotatedaction}. Here
+\[
+ l=t+\sqrt{5t^2/9+\sqrt{16t^4/81-1}}
+\]
+with the principal square roots. For the curves of Figure~\ref{fig:oscillation}(a),
+$\int_\R(\Re l-q)=0$ but $\int_\R\Im l=J_+\simeq1.61739$
+by \eqref{eq:rotatedaction} and \eqref{eq:Jquad}. For panel (b)
+we use \eqref{eq:negF} with $F_\e=F_\circ$, $Z(-4)=e_1$.
+For the simple rightmost root at complex corner $G$ take
+the transport $P_G$ of \eqref{eq:ptran} from the upper half-plane
+(Section~\ref{app:transport}, Step~1). At these cuts the analogue
+of $C_+$ is $C_4=|e_4\T P_{-1+i0}(4,-4)e_1|\simeq0.58025$.
+We subtract the two real tails from the rotated action and the
+logarithm of the transport, preserving the phase. The absolute and
+relative quadrature tolerances were $2\cdot10^{-12}$. We compare
+$Z_4(4)\exp(-\eta^{-1}\int_{-4}^4\Re l)/(2C_4)$ with the cosine
+in \eqref{eq:cosshift} for $1/\eta=8,8.25,\ldots,20$.
+
+We used DOP853 for the direction and log norm. With relative
+and absolute tolerance pairs $(2\cdot10^{-12},8\cdot10^{-14})$
+and $(6\cdot10^{-10},3\cdot10^{-12})$, the two ratios differed
+by less than $2.48\cdot10^{-10}$ at all 49 points.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/oscillation.pdf}
+\caption{The two turning points for $k=4$ and the predicted
+phase compared with numerical transmission (circles).}
+\label{fig:oscillation}
+\end{figure}
+
+Suppose \eqref{eq:chainweight} is the only leading crossing in
+Theorem~\ref{thm:return}, with finite entrance order as in
+Corollary~\ref{cor:weak}. Write
+$\lambda_b=\lambda(b)$. For negative $\omega$, on
+$|\cos(\Theta_\e/\eta)|\ge c_0>0$, \eqref{eq:signedaction}
+and \eqref{eq:fullneg} give
+\begin{equation}\label{eq:negmove}
+ x_\ext=b-\frac{J_+\cos(2\pi/k)}{\lambda_b}\alpha^2+o(\alpha^2).
+\end{equation}
+Indeed the logarithm of the nonzero factor costs
+$O(\e\mathcal L)=o(\alpha^2)$ in \eqref{eq:joinroot}.
+Positive $\omega$ gives the same displacement with the cosine
+of $2\pi/k$ replaced by one. For $\omega<0$ we get delay for $k=3$ and advance for $k\ge5$.
+For $\omega<0$ and $k=4$, necessarily $m=1$ and the leading
+integral cancels.
+With constant slopes and only $\e\omega$ in the corner of $E$
+(all other entries zero), the tails omitted from
+\eqref{eq:rotatedaction} cost $O(\alpha^4)=O(\e)$ in $S^*$.
+Thus for entrance order zero and $|\cos(\Theta_\e/\eta)|\ge c_0>0$,
+the delay is $3\e\mathcal L/(4\lambda_b)+O(\e)$.
+For variable coefficients the full integral in \eqref{eq:joinroot}
+determines the shift, including terms that may exceed $\e\mathcal L$.
+
+For a fixed system, cancellation can invalidate \eqref{eq:negmove}
+along other sequences. We now prove the existence of zeros of the exact amplitude
+$\mathcal A_{\e,v_T}$ of \eqref{eq:amplitude}, with $v_T$ the
+observation endpoint.
+\begin{corollary}\label{cor:reszeros}
+Fix the system and the input of Theorem~\ref{thm:return}, with
+terminal interval $[u_T,v_T]$ satisfying \eqref{eq:delay}--\eqref{eq:budget}.
+Assume finite entrance order as in Corollary~\ref{cor:weak} and a
+single leading crossing \eqref{eq:chainweight} with $\omega<0$,
+$2m<k$ on $[u,v]\subset(a,u_T)$. Along one sequence
+$\e\downarrow0$ there is no return through $v_T$. For every
+$b'\in[b,v_T)$ there is another sequence along which $x_\ext\to b'$.
+\end{corollary}
+\begin{proof}
+Projection from the limiting pair gives smooth frames for
+$\e>0$. Thus $Q$ varies continuously and
+$\Theta_\e/\eta\to+\infty$ continuously. Select decreasing
+parameters at successive increasing multiples of $\pi$.
+With orientations fixed, \eqref{eq:fullneg} and \eqref{eq:matchflat}
+give alternating signs of $\mathcal A_\e$ and a power lower
+bound on its modulus. The amplitude is continuous for $\e>0$ by
+continuous dependence and the contraction in
+Lemma~\ref{lem:reference}. Its zeros exclude return through $v_T$
+by Theorem~\ref{thm:return}\textup{(2)}.
+The multiples themselves give the limit $b$. For $b'>b$ use
+continuity between a zero and an adjacent multiple to obtain
+$|\mathcal A_\e|=\exp(-S^*(b')/\e)$. By \eqref{eq:joinroot}, $p=b'+O(\e)$ in
+Theorem~\ref{thm:return}\textup{(2)} with $b'<h_0<v_T$, giving
+the stated limit.
+\end{proof}
+
+\input{windows}%
+\subsection{A loss invisible to the Taylor series}
+Small transfer can also arise without oscillation. A coupling
+flat in $\e$ permits any prescribed positive limit in \eqref{eq:loss},
+with the same Taylor coefficients. The two normalizations of
+\eqref{eq:renorm} give the same limit.
+
+\begin{proposition}\label{prop:flatloop}
+Let $s=x+1$, $d=(0,2/3,4/3,2)$ and use $\dot x=\e$,
+$y(-2)=e_1$. Use $N$ from \eqref{eq:Jgroup} with $k=4$.
+For $D>0$ and $\sigma=\pm1$ take the linear matrix
+\begin{equation}\label{eq:flatloop}
+ A=-\Id+s\diag(d)+N+\e e_3 e_1\T+
+          \sigma\e\exp(-D/\e^{1/3})e_4 e_1\T.
+\end{equation}
+All these matrices have the same Taylor series in $\e$ and no
+common proper nonzero invariant subspace as $x$ varies for fixed
+$\e>0$. Here $\rho=1/3$, $\mathcal J>0$, $\mathfrak d_\e\to D$, and with
+$b=(\sqrt5-1)/2$ and $t_0=(9/16)^{1/3}$,
+\begin{equation}\label{eq:flatswitch}
+ \begin{aligned}
+ x_\ext&=b+\frac{D-\mathcal J}{\sqrt5}\e^{2/3}
+      +\frac{\e}{\sqrt5}\left(\tfrac12\mathcal L+\tfrac98
+                  -\log(C_*\norm{r_+(b)})\right)+O(\e^{4/3}),\\
+ C_*&=\sqrt{2\pi t_0/3}\;3^{-1/3}2^{-1/6}.
+ \end{aligned}
+\end{equation}
+Here $r_+(b)$ is the leading eigenvector of $A(b,0)$ normalized
+to have last entry one.
+The last component at return has sign $\sigma$.
+\end{proposition}
+The proof in Section~\ref{app:flatloop} uses a single transfer
+from the first three coordinates to the last. In particular the
+leading displacement in \eqref{eq:flatswitch} can have either sign.
+
