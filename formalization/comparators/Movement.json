@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Movement",
+  "solution_module": "Solution.Movement",
+  "theorem_names": [
+    "ReturnLaws.nonresonantMotion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

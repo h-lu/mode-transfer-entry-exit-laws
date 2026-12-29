@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.GradedExit",
+  "solution_module": "Solution.GradedExit",
+  "theorem_names": [
+    "ReturnLaws.gradedExit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: Mode transfer and entry–exit laws for coupled slow–fast systems with spectral
+    crossings
+  description: Exact statement-aligned Lean formalization of 30 selected principal
+    and supporting mathematical statements of the 77-page paper. Local proof-side
+    replay complete; independent official verification pending.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DS
+  - math.OC
+  msc2020:
+  - 34E15
+  - 34D15
+  - 37G10
+sources:
+- title: Mode transfer and entry–exit laws for coupled slow–fast systems with spectral
+    crossings
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/mode-transfer-entry-exit-laws/blob/65742a252ece76ec9cb77ddd75e8af5b7cb8fa9a/reproduction/paper/first-return.pdf
+  note: 77-page article; PDF SHA-256 ee598e11f9328f53ea4f39b3376ab892f9f02565f96776e3c075a1e6e400f619.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0, pinned Mathlib and local LeanChecker
+  notes: AI-assisted statement transcription and proof development; independent statement
+    review and exact local replay.
+review:
+  status: Local exact proof replay complete; official independent verification pending.
+  notes: 30 targets, 17 separate Challenge/Solution modules; no official Comparator/Con-Ron/NanoDa
+    result or registry acceptance claimed.
+status:
+  scope: The specified proof-side targets only; reference Challenges contain intentional
+    placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: Local exact types and proof replay passed. Official protected verification
+    pending.
+  main_results:
+  - declaration: ReturnLaws.leaderWidth
+    file: Solution/Ordered.lean
+    sorry_count: 0
+    comparator_config: comparators/Ordered.json
+  - declaration: ReturnLaws.manyMeetings
+    file: Solution/Ordered.lean
+    sorry_count: 0
+    comparator_config: comparators/Ordered.json
+  - declaration: ReturnLaws.orderedPaths
+    file: Solution/Ordered.lean
+    sorry_count: 0
+    comparator_config: comparators/Ordered.json
+alignment:
+  namespace: ReturnLaws
+  statements:
+  - source: Proposition 4.2
+    lean: ReturnLaws.leaderWidth
+    module: Solution.Ordered
+    status: proved
+  - source: (4.5)
+    lean: ReturnLaws.manyMeetings
+    module: Solution.Ordered
+    status: proved
+  - source: Theorem 4.3
+    lean: ReturnLaws.orderedPaths
+    module: Solution.Ordered
+    status: proved

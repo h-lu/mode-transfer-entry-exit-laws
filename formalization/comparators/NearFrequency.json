@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.NearFrequency",
+  "solution_module": "Solution.NearFrequency",
+  "theorem_names": [
+    "ReturnLaws.nearFrequency"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

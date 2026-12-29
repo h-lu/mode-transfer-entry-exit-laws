@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Return",
+  "solution_module": "Solution.Return",
+  "theorem_names": [
+    "ReturnLaws.firstReturn",
+    "ReturnLaws.finiteEntrance"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Bridge",
+  "solution_module": "Solution.Bridge",
+  "theorem_names": [
+    "ReturnLaws.joinedHeight"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

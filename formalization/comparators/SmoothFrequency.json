@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SmoothFrequency",
+  "solution_module": "Solution.SmoothFrequency",
+  "theorem_names": [
+    "ReturnLaws.smoothFrequency"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

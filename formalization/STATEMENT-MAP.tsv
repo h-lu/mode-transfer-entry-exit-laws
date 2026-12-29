@@ -1,0 +1,31 @@
+paper	page	theorem	statement	challenge	solution	exact_type	local_replay	axioms
+Theorem 2.5	7	ReturnLaws.firstReturn	ReturnLaws.ReturnSpec	Challenges.Return	Solution.Return	exact	pass	Classical.choice,Quot.sound,propext
+Corollary 3.7	13	ReturnLaws.finiteEntrance	ReturnLaws.WeakSpec	Challenges.Return	Solution.Return	exact	pass	Classical.choice,Quot.sound,propext
+Proposition 4.2	16	ReturnLaws.leaderWidth	ReturnLaws.WidthSpec	Challenges.Ordered	Solution.Ordered	exact	pass	Classical.choice,Quot.sound,propext
+(4.5)	16	ReturnLaws.manyMeetings	ReturnLaws.ManySpec	Challenges.Ordered	Solution.Ordered	exact	pass	Classical.choice,Quot.sound,propext
+Theorem 4.3	17	ReturnLaws.orderedPaths	ReturnLaws.OrderedSpec	Challenges.Ordered	Solution.Ordered	exact	pass	Classical.choice,Quot.sound,propext
+Proposition 4.4	17	ReturnLaws.tripleTransfer	ReturnLaws.Triple.TransferSpec	Challenges.Triple	Solution.Triple	exact	pass	Classical.choice,Quot.sound,propext
+Corollary 4.5	18	ReturnLaws.tripleHit	ReturnLaws.Triple.HitSpec	Challenges.Triple	Solution.Triple	exact	pass	Classical.choice,Quot.sound,propext
+Proposition 5.1	20	ReturnLaws.nearFrequency	ReturnLaws.Oscillation.NearSpec	Challenges.NearFrequency	Solution.NearFrequency	exact	pass	Classical.choice,Quot.sound,propext
+Lemma 5.3	22	ReturnLaws.terminalPlanes	ReturnLaws.Oscillator.TestSpec	Challenges.Frequency	Solution.Frequency	exact	pass	Classical.choice,Quot.sound,propext
+Theorem 5.2	21	ReturnLaws.frequencySelection	ReturnLaws.Oscillator.FrequencySpec	Challenges.Frequency	Solution.Frequency	exact	pass	Classical.choice,Quot.sound,propext
+Corollary 5.4	22	ReturnLaws.complexZeros	ReturnLaws.Oscillator.ZeroSpec	Challenges.Frequency	Solution.Frequency	exact	pass	Classical.choice,Quot.sound,propext
+Proposition 5.5	23	ReturnLaws.smoothFrequency	ReturnLaws.Oscillator.SmoothSpec	Challenges.SmoothFrequency	Solution.SmoothFrequency	exact	pass	Classical.choice,Quot.sound,propext
+Definition 6.1	23	ReturnLaws.localReduction	ReturnLaws.LocalSpec	Challenges.Graded	Solution.Graded	exact	pass	Classical.choice,Quot.sound,propext
+Theorem 6.5	25	ReturnLaws.gradedTransfer	ReturnLaws.GradedSpec	Challenges.Graded	Solution.Graded	exact	pass	Classical.choice,Quot.sound,propext
+Corollary 6.6	26	ReturnLaws.gradedExit	ReturnLaws.GradedExitSpec	Challenges.GradedExit	Solution.GradedExit	exact	pass	Classical.choice,Quot.sound,propext
+Lemma G.1	57	ReturnLaws.twoTurns	ReturnLaws.Airy.Spec	Challenges.Airy	Solution.Airy	exact	pass	Classical.choice,Quot.sound,propext
+Lemma 7.1	27	ReturnLaws.signedAction	ReturnLaws.SignedActionSpec	Challenges.Signed	Solution.Signed	exact	pass	Classical.choice,Quot.sound,propext
+Theorem 7.3	28	ReturnLaws.signedMap	ReturnLaws.SignedSpec	Challenges.Signed	Solution.Signed	exact	pass	Classical.choice,Quot.sound,propext
+Corollary 7.4	29	ReturnLaws.constantPhase	ReturnLaws.ConstantPhaseSpec	Challenges.Signed	Solution.Signed	exact	pass	Classical.choice,Quot.sound,propext
+Corollary 7.5	30	ReturnLaws.resonanceZeros	ReturnLaws.ResonanceSpec	Challenges.Resonance	Solution.Resonance	exact	pass	Classical.choice,Quot.sound,propext
+(7.13)	30	ReturnLaws.nonresonantMotion	ReturnLaws.MotionSpec	Challenges.Movement	Solution.Movement	exact	pass	Classical.choice,Quot.sound,propext
+Corollary 7.6	30	ReturnLaws.windows	ReturnLaws.WindowsSpec	Challenges.Windows	Solution.Windows	exact	pass	Classical.choice,Quot.sound,propext
+Lemma 8.1	33	ReturnLaws.linearHeight	ReturnLaws.HeightSpec	Challenges.Contact	Solution.Contact	exact	pass	Classical.choice,Quot.sound,propext
+Theorem 8.2	33	ReturnLaws.linearContact	ReturnLaws.ContactSpec	Challenges.Contact	Solution.Contact	exact	pass	Classical.choice,Quot.sound,propext
+Lemma 9.1	36	ReturnLaws.nonlinearEntry	ReturnLaws.ConeSpec	Challenges.Mass	Solution.Mass	exact	pass	Classical.choice,Quot.sound,propext
+Theorem 9.2	36	ReturnLaws.nonlinearMass	ReturnLaws.MassSpec	Challenges.Mass	Solution.Mass	exact	pass	Classical.choice,Quot.sound,propext
+Lemma 9.3	37	ReturnLaws.invariantGraph	ReturnLaws.GraphSpec	Challenges.Late	Solution.Late	exact	pass	Classical.choice,Quot.sound,propext
+Theorem 9.4	38	ReturnLaws.lateReturn	ReturnLaws.LateSpec	Challenges.Late	Solution.Late	exact	pass	Classical.choice,Quot.sound,propext
+Corollary 9.5	38	ReturnLaws.exitClock	ReturnLaws.ClockSpec	Challenges.Late	Solution.Late	exact	pass	Classical.choice,Quot.sound,propext
+(8.9)	33	ReturnLaws.joinedHeight	ReturnLaws.BridgeSpec	Challenges.Bridge	Solution.Bridge	exact	pass	Classical.choice,Quot.sound,propext

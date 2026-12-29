@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Contact",
+  "solution_module": "Solution.Contact",
+  "theorem_names": [
+    "ReturnLaws.linearHeight",
+    "ReturnLaws.linearContact"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

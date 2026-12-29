@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenges.Ordered",
+  "solution_module": "Solution.Ordered",
+  "theorem_names": [
+    "ReturnLaws.leaderWidth",
+    "ReturnLaws.manyMeetings",
+    "ReturnLaws.orderedPaths"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

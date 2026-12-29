@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Windows",
+  "solution_module": "Solution.Windows",
+  "theorem_names": [
+    "ReturnLaws.windows"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Mass",
+  "solution_module": "Solution.Mass",
+  "theorem_names": [
+    "ReturnLaws.nonlinearEntry",
+    "ReturnLaws.nonlinearMass"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

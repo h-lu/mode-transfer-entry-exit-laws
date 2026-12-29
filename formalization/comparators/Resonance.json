@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Resonance",
+  "solution_module": "Solution.Resonance",
+  "theorem_names": [
+    "ReturnLaws.resonanceZeros"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

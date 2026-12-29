@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenges.Signed",
+  "solution_module": "Solution.Signed",
+  "theorem_names": [
+    "ReturnLaws.signedAction",
+    "ReturnLaws.signedMap",
+    "ReturnLaws.constantPhase"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

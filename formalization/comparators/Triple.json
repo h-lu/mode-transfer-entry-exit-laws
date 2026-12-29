@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Triple",
+  "solution_module": "Solution.Triple",
+  "theorem_names": [
+    "ReturnLaws.tripleTransfer",
+    "ReturnLaws.tripleHit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

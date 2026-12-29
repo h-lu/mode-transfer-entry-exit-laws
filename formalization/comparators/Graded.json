@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Graded",
+  "solution_module": "Solution.Graded",
+  "theorem_names": [
+    "ReturnLaws.localReduction",
+    "ReturnLaws.gradedTransfer"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

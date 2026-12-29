@@ -173,4 +173,12 @@ Haibo Lu. *Mode transfer and entry–exit laws for coupled slow–fast systems w
 
 ## License
 
-The manuscript and its LaTeX source are distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). See [LICENSE.md](LICENSE.md) for scope and attribution.
+The manuscript and its LaTeX source are distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). See [PAPER-LICENSE.md](PAPER-LICENSE.md) for scope and attribution.
+
+## Lean formalization
+
+[Lean source and reproducibility instructions](formalization/README.md) · [30-statement correspondence](formalization/STATEMENT-MAP.tsv) · [Official verification CI](https://github.com/h-lu/mode-transfer-entry-exit-laws/actions/workflows/lean.yml)
+
+All 30 selected statements passed exact local type comparison and proof-side LeanChecker replay; the 17-group independent CI is pending. This is not a registry acceptance. The original mathematical article is unchanged.
+
+Original Lean code: [Apache-2.0](LICENSE); paper and manuscript: [CC BY 4.0](PAPER-LICENSE.md).

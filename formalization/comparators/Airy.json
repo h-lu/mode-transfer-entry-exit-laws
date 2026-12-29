@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Airy",
+  "solution_module": "Solution.Airy",
+  "theorem_names": [
+    "ReturnLaws.twoTurns"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

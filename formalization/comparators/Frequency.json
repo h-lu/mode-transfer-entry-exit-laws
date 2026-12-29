@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenges.Frequency",
+  "solution_module": "Solution.Frequency",
+  "theorem_names": [
+    "ReturnLaws.terminalPlanes",
+    "ReturnLaws.frequencySelection",
+    "ReturnLaws.complexZeros"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenges.Late",
+  "solution_module": "Solution.Late",
+  "theorem_names": [
+    "ReturnLaws.invariantGraph",
+    "ReturnLaws.lateReturn",
+    "ReturnLaws.exitClock"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
