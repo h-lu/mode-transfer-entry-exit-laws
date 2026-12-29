@@ -25,7 +25,7 @@ Lemma 8.1	33	ReturnLaws.linearHeight	ReturnLaws.HeightSpec	Challenges.Contact	So
 Theorem 8.2	33	ReturnLaws.linearContact	ReturnLaws.ContactSpec	Challenges.Contact	Solution.Contact	exact	pass	Classical.choice,Quot.sound,propext
 Lemma 9.1	36	ReturnLaws.nonlinearEntry	ReturnLaws.ConeSpec	Challenges.Mass	Solution.Mass	exact	pass	Classical.choice,Quot.sound,propext
 Theorem 9.2	36	ReturnLaws.nonlinearMass	ReturnLaws.MassSpec	Challenges.Mass	Solution.Mass	exact	pass	Classical.choice,Quot.sound,propext
-Lemma 9.3	37	ReturnLaws.invariantGraph	ReturnLaws.GraphSpec	Challenges.Late	Solution.Late	exact	pass	Classical.choice,Quot.sound,propext
-Theorem 9.4	38	ReturnLaws.lateReturn	ReturnLaws.LateSpec	Challenges.Late	Solution.Late	exact	pass	Classical.choice,Quot.sound,propext
+Lemma 9.3	37	ReturnLaws.invariantGraph	ReturnLaws.GraphSpec	Challenges.LateGraph	Solution.Late	exact	pass	Classical.choice,Quot.sound,propext
+Theorem 9.4	38	ReturnLaws.lateReturn	ReturnLaws.LateSpec	Challenges.LateReturn	Solution.Late	exact	pass	Classical.choice,Quot.sound,propext
 Corollary 9.5	38	ReturnLaws.exitClock	ReturnLaws.ClockSpec	Challenges.Late	Solution.Late	exact	pass	Classical.choice,Quot.sound,propext
 (8.9)	33	ReturnLaws.joinedHeight	ReturnLaws.BridgeSpec	Challenges.Bridge	Solution.Bridge	exact	pass	Classical.choice,Quot.sound,propext

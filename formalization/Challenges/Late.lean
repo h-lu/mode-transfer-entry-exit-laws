@@ -872,12 +872,6 @@ def ClockSpec : Prop :=
 
 /-! The following are the only intentional holes in this module. -/
 
-/-- Lemma 9.3. Unproved statement for review. -/
-theorem invariantGraph : GraphSpec := by sorry
-
-/-- Theorem 9.4, including Corollary 9.6. Unproved statement for review. -/
-theorem lateReturn : LateSpec := by sorry
-
 /-- Corollaries 9.5 and 9.6, including (J.7). Unproved statement for review. -/
 theorem exitClock : ClockSpec := by sorry
 

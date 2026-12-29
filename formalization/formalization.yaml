@@ -37,7 +37,7 @@ automation:
     review and exact local replay.
 review:
   status: Local exact proof replay complete; official independent verification pending.
-  notes: 30 targets, 17 separate Challenge/Solution modules; no official Comparator/Con-Ron/NanoDa
+  notes: 30 targets, 19 Challenge groups and 17 Solution modules; no official Comparator/Con-Ron/NanoDa
     result or registry acceptance claimed.
 status:
   scope: The specified proof-side targets only; reference Challenges contain intentional
@@ -94,11 +94,11 @@ status:
   - declaration: ReturnLaws.invariantGraph
     file: Solution/Late.lean
     sorry_count: 0
-    comparator_config: comparators/Late.json
+    comparator_config: comparators/LateGraph.json
   - declaration: ReturnLaws.lateReturn
     file: Solution/Late.lean
     sorry_count: 0
-    comparator_config: comparators/Late.json
+    comparator_config: comparators/LateReturn.json
   - declaration: ReturnLaws.exitClock
     file: Solution/Late.lean
     sorry_count: 0

@@ -84,6 +84,53 @@ def UnitLine (A : Op n) (l : ℝ) (r : Vec n) (w : Row n) :=
 def Below (A : Op n) (l : ℝ) := ∀ z : ℂ, (cp A).eval z = 0 → z.re < l
 end
 
+/-! ## Physical system and the canonical reduced coordinates, §2.1 -/
+
+/-- Physical coefficients, entrance, sections, spectral choices, cuts and normalization.
+The last field may depend on ε without smoothness. The curves need only be valid locally. -/
+structure Passage (n d m : ℕ) where
+  g : ℝ → Vec d → Vec n → ℝ → ℝ
+  H : ℝ → Vec d → Vec n → ℝ → Vec d
+  Q : ℝ → Vec d → Vec n → ℝ → Vec n
+  a : ℝ
+  w₀ : Vec d
+  θ : Vec n
+  z₀ : ℝ → Vec d
+  u : ℝ
+  b : ℝ
+  v : ℝ
+  r : ℝ → Vec n
+  l : ℝ → Row n
+  ν : ℝ → ℝ
+  left : Fin m → ℝ
+  right : Fin m → ℝ
+  rate : ℝ → ℝ → ℝ
+
+namespace Passage
+variable {n d m q : ℕ} (P : Passage n d m)
+/-- Physical reduced velocity, using x as time. -/
+def reduced (x : ℝ) (z : Vec d) (e : ℝ) := (P.g x z 0 e)⁻¹ • P.H x z 0 e
+/-- Leading-order linearization computed directly on the supplied reduced orbit. -/
+def A₀ (x : ℝ) : Op n :=
+  fderiv ℝ (fun y => (P.g x (P.z₀ x) y 0)⁻¹ • P.Q x (P.z₀ x) y 0) 0
+/-- Unperturbed leading real part and its accumulated growth. -/
+def lam (x : ℝ) := absc (P.A₀ x)
+/-- Integral of the unperturbed rate. -/
+def S (x : ℝ) := ∫ t in P.a..x, P.lam t
+/-- Complement of the open cut interiors. Both endpoints must be regular. -/
+def regularSet := {x ∈ Icc P.a P.v | ∀ i, x ∉ Ioo (P.left i) (P.right i)}
+/-- Common initial and regular-piece assumptions. The upstream use stops at v = u. -/
+def EntrySide (γ : ℝ) : Prop :=
+  0 < n ∧ P.a < P.u ∧ P.u ≤ P.v ∧ ‖P.θ‖ = 1 ∧
+  P.z₀ P.a = P.w₀ ∧ (∀ x ∈ Icc P.a P.v, HasDerivAt P.z₀ (P.reduced x (P.z₀ x) 0) x) ∧
+  (∀ i, P.a < P.left i ∧ P.left i < P.right i ∧ P.right i < P.u) ∧
+  (∀ i j, i < j → P.right i < P.left j) ∧
+  SmoothNear P.r P.regularSet ∧ SmoothNear P.l P.regularSet ∧
+  (∀ x ∈ P.regularSet, Leader (P.A₀ x) (P.lam x) γ ∧ UnitLine (P.A₀ x) (P.lam x) (P.r x) (P.l x)) ∧
+  P.lam P.a < 0 ∧ (∀ x ∈ Ioc P.a P.u, P.S x < 0) ∧
+  ⟪P.θ, P.A₀ P.a P.θ⟫ < 0 ∧ (∀ s : ℝ, s > 0 → ‖NormedSpace.exp (s • P.A₀ P.a) P.θ‖ < 1)
+end Passage
+
 /-! ## Coefficients of actual smooth functions -/
 section
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]

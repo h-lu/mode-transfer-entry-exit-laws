@@ -40,6 +40,8 @@ section
 variable {n : ℕ}
 /-- Ordinary matrix in the orthonormal basis. -/
 def mat (A : Op n) : Matrix (Fin n) (Fin n) ℝ := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).symm A
+/-- Outer product of a column and a row. -/
+def outer (v : Vec n) (l : Row n) : Op n := l.smulRight v
 /-- Picard summands for ε U' = A U, integrated in chronological order. -/
 def picard (A : ℝ → Op n) (e s : ℝ) : ℕ → ℝ → Op n
   | 0, _ => 1
@@ -91,6 +93,155 @@ def First (y : ℝ → E) (δ a x : ℝ) : Prop :=
 def LocalHit (y : ℝ → E) (δ u x : ℝ) :=
   u < x ∧ ‖y x‖ = δ ∧ ∀ s ∈ Ico u x, ‖y s‖ < δ
 end
+
+/-! ## Physical system and the canonical reduced coordinates, §2.1 -/
+
+/-- Physical coefficients, entrance, sections, spectral choices, cuts and normalization.
+The last field may depend on ε without smoothness. The curves need only be valid locally. -/
+structure Passage (n d m : ℕ) where
+  g : ℝ → Vec d → Vec n → ℝ → ℝ
+  H : ℝ → Vec d → Vec n → ℝ → Vec d
+  Q : ℝ → Vec d → Vec n → ℝ → Vec n
+  a : ℝ
+  w₀ : Vec d
+  θ : Vec n
+  z₀ : ℝ → Vec d
+  u : ℝ
+  b : ℝ
+  v : ℝ
+  r : ℝ → Vec n
+  l : ℝ → Row n
+  ν : ℝ → ℝ
+  left : Fin m → ℝ
+  right : Fin m → ℝ
+  rate : ℝ → ℝ → ℝ
+
+namespace Passage
+variable {n d m q : ℕ} (P : Passage n d m)
+/-- Physical reduced velocity, using x as time. -/
+def reduced (x : ℝ) (z : Vec d) (e : ℝ) := (P.g x z 0 e)⁻¹ • P.H x z 0 e
+/-- The IVP defining a reduced chart, including the portion back to entry. -/
+def ChartPath (w : Vec d) (e x : ℝ) (z : ℝ → Vec d) : Prop :=
+  z P.a = w ∧ ∀ t ∈ uIcc P.a x, 0 < P.g t (z t) 0 e ∧ HasDerivAt z (P.reduced t (z t) e) t
+/-- The flow value Z, selected from the reduced IVP. Its validity is a conclusion. -/
+def Z (x : ℝ) (w : Vec d) (e : ℝ) :=
+  (Classical.epsilon (P.ChartPath w e x)) x
+/-- Inverse slow speed in straightened coordinates. -/
+def k (x : ℝ) (w : Vec d) (y : Vec n) (e : ℝ) := (P.g x (P.Z x w e) y e)⁻¹
+/-- The fast vector field per unit slow displacement. -/
+def F (x : ℝ) (w : Vec d) (y : Vec n) (e : ℝ) := P.k x w y e • P.Q x (P.Z x w e) y e
+/-- The nontrivial slow displacement after straightening the zero section. -/
+def G (x : ℝ) (w : Vec d) (y : Vec n) (e : ℝ) : Vec d :=
+  (fderiv ℝ (fun z => P.Z x z e) w).inverse
+    (P.k x w y e • P.H x (P.Z x w e) y e - P.reduced x (P.Z x w e) e)
+/-- Linearization at the indicated displaced slow coordinate. -/
+def lin (x : ℝ) (w : Vec d) (e : ℝ) := fderiv ℝ (fun y => P.F x w y e) 0
+/-- Leading-order linearization computed directly on the supplied reduced orbit. -/
+def A₀ (x : ℝ) : Op n :=
+  fderiv ℝ (fun y => (P.g x (P.z₀ x) y 0)⁻¹ • P.Q x (P.z₀ x) y 0) 0
+/-- Unperturbed leading real part and its accumulated growth. -/
+def lam (x : ℝ) := absc (P.A₀ x)
+/-- Integral of the unperturbed rate. -/
+def S (x : ℝ) := ∫ t in P.a..x, P.lam t
+/-- Complement of the open cut interiors. Both endpoints must be regular. -/
+def regularSet := {x ∈ Icc P.a P.v | ∀ i, x ∉ Ioo (P.left i) (P.right i)}
+/-- Common initial and regular-piece assumptions. The upstream use stops at v = u. -/
+def EntrySide (γ : ℝ) : Prop :=
+  0 < n ∧ P.a < P.u ∧ P.u ≤ P.v ∧ ‖P.θ‖ = 1 ∧
+  P.z₀ P.a = P.w₀ ∧ (∀ x ∈ Icc P.a P.v, HasDerivAt P.z₀ (P.reduced x (P.z₀ x) 0) x) ∧
+  (∀ i, P.a < P.left i ∧ P.left i < P.right i ∧ P.right i < P.u) ∧
+  (∀ i j, i < j → P.right i < P.left j) ∧
+  SmoothNear P.r P.regularSet ∧ SmoothNear P.l P.regularSet ∧
+  (∀ x ∈ P.regularSet, Leader (P.A₀ x) (P.lam x) γ ∧ UnitLine (P.A₀ x) (P.lam x) (P.r x) (P.l x)) ∧
+  P.lam P.a < 0 ∧ (∀ x ∈ Ioc P.a P.u, P.S x < 0) ∧
+  ⟪P.θ, P.A₀ P.a P.θ⟫ < 0 ∧ (∀ s : ℝ, s > 0 → ‖NormedSpace.exp (s • P.A₀ P.a) P.θ‖ < 1)
+end Passage
+
+/-! ## Trajectories in x and in elapsed physical time -/
+
+/-- A trajectory in the straightened chart, with an elapsed clock fixed at entry. -/
+structure Track (n d : ℕ) where
+  w : ℝ → Vec d
+  y : ℝ → Vec n
+  T : ℝ → ℝ
+deriving Inhabited
+
+namespace Passage
+variable {n d m : ℕ} (P : Passage n d m)
+/-- Physical z along a straightened solution. -/
+def z (e : ℝ) (Y : Track n d) (x : ℝ) := P.Z x (Y.w x) e
+/-- Equations in (2.2) without the clock. Used also in the mixed problem. -/
+def Straight (e a b : ℝ) (w : ℝ → Vec d) (y : ℝ → Vec n) :=
+  ∀ x ∈ Icc a b, HasDerivAt w (P.G x (w x) (y x) e) x ∧
+    HasDerivAt y ((1/e) • P.F x (w x) (y x) e) x
+/-- Both descriptions of the motion. The inverse clock obeys the original (2.1). -/
+def Travels (δ e b : ℝ) (Y : Track n d) : Prop :=
+  Y.w P.a = P.w₀ ∧ Y.y P.a = δ • P.θ ∧ Y.T P.a = 0 ∧
+  P.Straight e P.a b Y.w Y.y ∧ StrictMonoOn Y.T (Icc P.a b) ∧
+  (∀ x ∈ Icc P.a b, 0 < P.k x (Y.w x) (Y.y x) e ∧
+    HasDerivAt Y.T (P.k x (Y.w x) (Y.y x) e / e) x) ∧
+  ∃ X : ℝ → ℝ, (∀ x ∈ Icc P.a b, X (Y.T x) = x) ∧
+    ∀ t ∈ Icc 0 (Y.T b), let x := X t
+      let zt := P.z e Y x
+      x ∈ Icc P.a b ∧ Y.T x = t ∧ HasDerivAt X (e * P.g x zt (Y.y x) e) t ∧
+      HasDerivAt (P.z e Y ∘ X) (e • P.H x zt (Y.y x) e) t ∧
+      HasDerivAt (Y.y ∘ X) (P.Q x zt (Y.y x) e) t
+end Passage
+
+/-! ## The two nonlinear end layers, Construction 2.2 -/
+
+/-- Entrance path on the whole forward half-line. -/
+abbrev EntryPath (n d : ℕ) := (ℝ → Vec d) × (ℝ → Vec n)
+namespace Passage
+variable {n d m : ℕ} (P : Passage n d m)
+/-- The continuation from the prescribed incident vector, including e = 0. -/
+def EntryIVP (X : ℝ → ℝ) (δ e : ℝ) (Y : EntryPath n d) :=
+  Y.1 0 = P.w₀ ∧ Y.2 0 = δ • P.θ ∧ ∀ s ≥ 0, let x := P.a + X (e*s)
+    HasDerivAt Y.1 (e • P.G x (Y.1 s) (Y.2 s) e) s ∧ HasDerivAt Y.2 (P.F x (Y.1 s) (Y.2 s) e) s
+/-- Selected continued trajectory, checked in EntryData. -/
+def layer (X : ℝ → ℝ) (δ e : ℝ) := Classical.epsilon (P.EntryIVP X δ e)
+/-- The true displacement after exhaustion of the entry transient. -/
+def star (X : ℝ → ℝ) (δ e : ℝ) := limUnder atTop (P.layer X δ e).1
+/-- Full displaced linearization (2.7). -/
+def A (X : ℝ → ℝ) (δ e x : ℝ) := P.lin x (P.star X δ e) e
+end Passage
+
+/-! ## Coefficients of actual smooth functions -/
+section
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+/-- Right Taylor coefficient in ε, with the factorial included. -/
+def coeff (i : ℕ) (f : ℝ → E) := (i.factorial : ℝ)⁻¹ • iteratedDerivWithin i f (Ici 0) 0
+/-- Finite evaluation through degree j inclusive. -/
+def trunc (j : ℕ) (f : ℕ → E) (e : ℝ) := ∑ i ∈ Finset.range (j+1), e^i • f i
+end
+
+/-! ## Weak incidence, Construction 3.3 -/
+
+/-- Coefficients of the adjoint row and its scalar rate. -/
+structure DualSeries (n : ℕ) where
+  row : ℕ → ℝ → Row n
+  α : ℕ → ℝ → ℝ
+deriving Inhabited
+
+namespace Passage
+variable {n d m : ℕ} (P : Passage n d m)
+/-- The gauge and the formal row equation at every order on the stopped interval. -/
+def Dual (X : ℝ → ℝ) (δ : ℝ) (R : DualSeries n) :=
+  ∃ r > 0, MapsTo X (Ici 0) (Icc 0 r) ∧ Icc P.a (P.a+r) ⊆ P.regularSet ∧
+  ∀ j, SmoothNear (R.row j) (Icc P.a (P.a+r)) ∧ SmoothNear (R.α j) (Icc P.a (P.a+r)) ∧
+    ∀ x ∈ Icc P.a (P.a+r),
+      R.row 0 x = P.l x ∧ R.α 0 x = P.lam x ∧ (j > 0 → R.row j x (P.r x) = 0) ∧
+      let L := fun z e => trunc j (fun i => R.row i z) e
+      let B := trunc j (fun i => R.α i x)
+      coeff j (fun e => e • deriv (fun z => L z e) x + (L x e).comp (P.A X δ e x)
+        - B e • L x e) = 0
+end Passage
+
+/-! ## The three coupled modes, §4.4 -/
+namespace Triple
+/-- The zero after initial contraction. -/
+def b (d : ℝ) := (Real.sqrt (5-4*(max d 0)^2)-1)/2
+end Triple
 
 /-! ## Histories at a prescribed terminal input -/
 

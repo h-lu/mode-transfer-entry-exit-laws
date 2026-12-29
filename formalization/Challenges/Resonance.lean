@@ -38,8 +38,22 @@ def axis (i : Fin n) : Vec n := EuclideanSpace.single i 1
 def mat (A : Op n) : Matrix (Fin n) (Fin n) ℝ := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).symm A
 /-- Linear map associated with an array of entries. -/
 def op (f : Fin n → Fin n → ℝ) : Op n := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)) (Matrix.of f)
+/-- Outer product of a column and a row. -/
+def outer (v : Vec n) (l : Row n) : Op n := l.smulRight v
 /-- A matrix and a two-sided inverse. -/
 def InversePair (A B : Op n) := A * B = 1 ∧ B * A = 1
+/-- Picard summands for ε U' = A U, integrated in chronological order. -/
+def picard (A : ℝ → Op n) (e s : ℝ) : ℕ → ℝ → Op n
+  | 0, _ => 1
+  | j+1, x => (1/e) • ∫ t in s..x, A t * picard A e s j t
+/-- Fundamental matrix, defined from the coefficient by its integral series. -/
+def evol (A : ℝ → Op n) (e x s : ℝ) : Op n := ∑' j, picard A e s j x
+/-- Convergence, initial condition, genuine differential equation and composition law. -/
+def Evolves (A : ℝ → Op n) (e a b : ℝ) : Prop :=
+  ∀ s ∈ Icc a b, evol A e s s = 1 ∧ ∀ x ∈ Icc a b,
+    Summable (fun j => ‖picard A e s j x‖) ∧
+    HasDerivWithinAt (fun t => evol A e t s) ((1/e) • (A x * evol A e x s)) (Icc a b) x ∧
+    ∀ t ∈ Icc a b, evol A e x t * evol A e t s = evol A e x s
 end
 
 /-! ## Spectral tests -/
