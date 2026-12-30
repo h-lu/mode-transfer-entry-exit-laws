@@ -40,6 +40,8 @@ section
 variable {n : ℕ}
 /-- Ordinary matrix in the orthonormal basis. -/
 def mat (A : Op n) : Matrix (Fin n) (Fin n) ℝ := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).symm A
+/-- Outer product of a column and a row. -/
+def outer (v : Vec n) (l : Row n) : Op n := l.smulRight v
 /-- Picard summands for ε U' = A U, integrated in chronological order. -/
 def picard (A : ℝ → Op n) (e s : ℝ) : ℕ → ℝ → Op n
   | 0, _ => 1
@@ -91,6 +93,155 @@ def First (y : ℝ → E) (δ a x : ℝ) : Prop :=
 def LocalHit (y : ℝ → E) (δ u x : ℝ) :=
   u < x ∧ ‖y x‖ = δ ∧ ∀ s ∈ Ico u x, ‖y s‖ < δ
 end
+
+/-! ## Physical system and the canonical reduced coordinates, §2.1 -/
+
+/-- Physical coefficients, entrance, sections, spectral choices, cuts and normalization.
+The last field may depend on ε without smoothness. The curves need only be valid locally. -/
+structure Passage (n d m : ℕ) where
+  g : ℝ → Vec d → Vec n → ℝ → ℝ
+  H : ℝ → Vec d → Vec n → ℝ → Vec d
+  Q : ℝ → Vec d → Vec n → ℝ → Vec n
+  a : ℝ
+  w₀ : Vec d
+  θ : Vec n
+  z₀ : ℝ → Vec d
+  u : ℝ
+  b : ℝ
+  v : ℝ
+  r : ℝ → Vec n
+  l : ℝ → Row n
+  ν : ℝ → ℝ
+  left : Fin m → ℝ
+  right : Fin m → ℝ
+  rate : ℝ → ℝ → ℝ
+
+namespace Passage
+variable {n d m q : ℕ} (P : Passage n d m)
+/-- Physical reduced velocity, using x as time. -/
+def reduced (x : ℝ) (z : Vec d) (e : ℝ) := (P.g x z 0 e)⁻¹ • P.H x z 0 e
+/-- The IVP defining a reduced chart, including the portion back to entry. -/
+def ChartPath (w : Vec d) (e x : ℝ) (z : ℝ → Vec d) : Prop :=
+  z P.a = w ∧ ∀ t ∈ uIcc P.a x, 0 < P.g t (z t) 0 e ∧ HasDerivAt z (P.reduced t (z t) e) t
+/-- The flow value Z, selected from the reduced IVP. Its validity is a conclusion. -/
+def Z (x : ℝ) (w : Vec d) (e : ℝ) :=
+  (Classical.epsilon (P.ChartPath w e x)) x
+/-- Inverse slow speed in straightened coordinates. -/
+def k (x : ℝ) (w : Vec d) (y : Vec n) (e : ℝ) := (P.g x (P.Z x w e) y e)⁻¹
+/-- The fast vector field per unit slow displacement. -/
+def F (x : ℝ) (w : Vec d) (y : Vec n) (e : ℝ) := P.k x w y e • P.Q x (P.Z x w e) y e
+/-- The nontrivial slow displacement after straightening the zero section. -/
+def G (x : ℝ) (w : Vec d) (y : Vec n) (e : ℝ) : Vec d :=
+  (fderiv ℝ (fun z => P.Z x z e) w).inverse
+    (P.k x w y e • P.H x (P.Z x w e) y e - P.reduced x (P.Z x w e) e)
+/-- Linearization at the indicated displaced slow coordinate. -/
+def lin (x : ℝ) (w : Vec d) (e : ℝ) := fderiv ℝ (fun y => P.F x w y e) 0
+/-- Leading-order linearization computed directly on the supplied reduced orbit. -/
+def A₀ (x : ℝ) : Op n :=
+  fderiv ℝ (fun y => (P.g x (P.z₀ x) y 0)⁻¹ • P.Q x (P.z₀ x) y 0) 0
+/-- Unperturbed leading real part and its accumulated growth. -/
+def lam (x : ℝ) := absc (P.A₀ x)
+/-- Integral of the unperturbed rate. -/
+def S (x : ℝ) := ∫ t in P.a..x, P.lam t
+/-- Complement of the open cut interiors. Both endpoints must be regular. -/
+def regularSet := {x ∈ Icc P.a P.v | ∀ i, x ∉ Ioo (P.left i) (P.right i)}
+/-- Common initial and regular-piece assumptions. The upstream use stops at v = u. -/
+def EntrySide (γ : ℝ) : Prop :=
+  0 < n ∧ P.a < P.u ∧ P.u ≤ P.v ∧ ‖P.θ‖ = 1 ∧
+  P.z₀ P.a = P.w₀ ∧ (∀ x ∈ Icc P.a P.v, HasDerivAt P.z₀ (P.reduced x (P.z₀ x) 0) x) ∧
+  (∀ i, P.a < P.left i ∧ P.left i < P.right i ∧ P.right i < P.u) ∧
+  (∀ i j, i < j → P.right i < P.left j) ∧
+  SmoothNear P.r P.regularSet ∧ SmoothNear P.l P.regularSet ∧
+  (∀ x ∈ P.regularSet, Leader (P.A₀ x) (P.lam x) γ ∧ UnitLine (P.A₀ x) (P.lam x) (P.r x) (P.l x)) ∧
+  P.lam P.a < 0 ∧ (∀ x ∈ Ioc P.a P.u, P.S x < 0) ∧
+  ⟪P.θ, P.A₀ P.a P.θ⟫ < 0 ∧ (∀ s : ℝ, s > 0 → ‖NormedSpace.exp (s • P.A₀ P.a) P.θ‖ < 1)
+end Passage
+
+/-! ## Trajectories in x and in elapsed physical time -/
+
+/-- A trajectory in the straightened chart, with an elapsed clock fixed at entry. -/
+structure Track (n d : ℕ) where
+  w : ℝ → Vec d
+  y : ℝ → Vec n
+  T : ℝ → ℝ
+deriving Inhabited
+
+namespace Passage
+variable {n d m : ℕ} (P : Passage n d m)
+/-- Physical z along a straightened solution. -/
+def z (e : ℝ) (Y : Track n d) (x : ℝ) := P.Z x (Y.w x) e
+/-- Equations in (2.2) without the clock. Used also in the mixed problem. -/
+def Straight (e a b : ℝ) (w : ℝ → Vec d) (y : ℝ → Vec n) :=
+  ∀ x ∈ Icc a b, HasDerivAt w (P.G x (w x) (y x) e) x ∧
+    HasDerivAt y ((1/e) • P.F x (w x) (y x) e) x
+/-- Both descriptions of the motion. The inverse clock obeys the original (2.1). -/
+def Travels (δ e b : ℝ) (Y : Track n d) : Prop :=
+  Y.w P.a = P.w₀ ∧ Y.y P.a = δ • P.θ ∧ Y.T P.a = 0 ∧
+  P.Straight e P.a b Y.w Y.y ∧ StrictMonoOn Y.T (Icc P.a b) ∧
+  (∀ x ∈ Icc P.a b, 0 < P.k x (Y.w x) (Y.y x) e ∧
+    HasDerivAt Y.T (P.k x (Y.w x) (Y.y x) e / e) x) ∧
+  ∃ X : ℝ → ℝ, (∀ x ∈ Icc P.a b, X (Y.T x) = x) ∧
+    ∀ t ∈ Icc 0 (Y.T b), let x := X t
+      let zt := P.z e Y x
+      x ∈ Icc P.a b ∧ Y.T x = t ∧ HasDerivAt X (e * P.g x zt (Y.y x) e) t ∧
+      HasDerivAt (P.z e Y ∘ X) (e • P.H x zt (Y.y x) e) t ∧
+      HasDerivAt (Y.y ∘ X) (P.Q x zt (Y.y x) e) t
+end Passage
+
+/-! ## The two nonlinear end layers, Construction 2.2 -/
+
+/-- Entrance path on the whole forward half-line. -/
+abbrev EntryPath (n d : ℕ) := (ℝ → Vec d) × (ℝ → Vec n)
+namespace Passage
+variable {n d m : ℕ} (P : Passage n d m)
+/-- The continuation from the prescribed incident vector, including e = 0. -/
+def EntryIVP (X : ℝ → ℝ) (δ e : ℝ) (Y : EntryPath n d) :=
+  Y.1 0 = P.w₀ ∧ Y.2 0 = δ • P.θ ∧ ∀ s ≥ 0, let x := P.a + X (e*s)
+    HasDerivAt Y.1 (e • P.G x (Y.1 s) (Y.2 s) e) s ∧ HasDerivAt Y.2 (P.F x (Y.1 s) (Y.2 s) e) s
+/-- Selected continued trajectory, checked in EntryData. -/
+def layer (X : ℝ → ℝ) (δ e : ℝ) := Classical.epsilon (P.EntryIVP X δ e)
+/-- The true displacement after exhaustion of the entry transient. -/
+def star (X : ℝ → ℝ) (δ e : ℝ) := limUnder atTop (P.layer X δ e).1
+/-- Full displaced linearization (2.7). -/
+def A (X : ℝ → ℝ) (δ e x : ℝ) := P.lin x (P.star X δ e) e
+end Passage
+
+/-! ## Coefficients of actual smooth functions -/
+section
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+/-- Right Taylor coefficient in ε, with the factorial included. -/
+def coeff (i : ℕ) (f : ℝ → E) := (i.factorial : ℝ)⁻¹ • iteratedDerivWithin i f (Ici 0) 0
+/-- Finite evaluation through degree j inclusive. -/
+def trunc (j : ℕ) (f : ℕ → E) (e : ℝ) := ∑ i ∈ Finset.range (j+1), e^i • f i
+end
+
+/-! ## Weak incidence, Construction 3.3 -/
+
+/-- Coefficients of the adjoint row and its scalar rate. -/
+structure DualSeries (n : ℕ) where
+  row : ℕ → ℝ → Row n
+  α : ℕ → ℝ → ℝ
+deriving Inhabited
+
+namespace Passage
+variable {n d m : ℕ} (P : Passage n d m)
+/-- The gauge and the formal row equation at every order on the stopped interval. -/
+def Dual (X : ℝ → ℝ) (δ : ℝ) (R : DualSeries n) :=
+  ∃ r > 0, MapsTo X (Ici 0) (Icc 0 r) ∧ Icc P.a (P.a+r) ⊆ P.regularSet ∧
+  ∀ j, SmoothNear (R.row j) (Icc P.a (P.a+r)) ∧ SmoothNear (R.α j) (Icc P.a (P.a+r)) ∧
+    ∀ x ∈ Icc P.a (P.a+r),
+      R.row 0 x = P.l x ∧ R.α 0 x = P.lam x ∧ (j > 0 → R.row j x (P.r x) = 0) ∧
+      let L := fun z e => trunc j (fun i => R.row i z) e
+      let B := trunc j (fun i => R.α i x)
+      coeff j (fun e => e • deriv (fun z => L z e) x + (L x e).comp (P.A X δ e x)
+        - B e • L x e) = 0
+end Passage
+
+/-! ## The three coupled modes, §4.4 -/
+namespace Triple
+/-- The zero after initial contraction. -/
+def b (d : ℝ) := (Real.sqrt (5-4*(max d 0)^2)-1)/2
+end Triple
 
 /-! ## Histories at a prescribed terminal input -/
 
@@ -297,10 +448,7 @@ def j (e d x : ℝ) := S.D.P.dual e x (S.variation e d x)
 def z (e d x : ℝ) := S.y e d x - S.m e d x • S.D.P.unit e x
 /-- Complementary variation. -/
 def z₁ (e d x : ℝ) := S.variation e d x - S.j e d x • S.D.P.unit e x
-end Shot
 
-namespace Shot
-variable {s : ℕ} (S : Shot s)
 /-- Actual transported direction and dual, and the complete linear-size identity (9.3). -/
 def Ray (e C : ℝ) :=
   let P := S.D.P
@@ -348,11 +496,8 @@ def HitSigns (T e d C : ℝ) :=
     (0 < S.D.c → ∀ t ∈ Icc (-T) T, S.Hit e d t →
       Comparable C (deriv (fun z => ‖S.y e d (S.D.X z)‖) t) (1/e) ∧
       Comparable C (deriv (fun z => ‖S.y e (d*Real.exp z) (S.D.X t)‖) 0) (S.j e d (S.D.X t)))
-end Shot
 
 /-! ## Accumulated mass and the exact shooting height -/
-namespace Shot
-variable {s : ℕ} (S : Shot s)
 /-- Inner spatial scale w. -/
 def w (e : ℝ) := e ^ (1/(S.D.n : ℝ))
 /-- Tail localization length l. -/
@@ -396,10 +541,7 @@ def target (e t : ℝ) :=
   Classical.epsilon fun d => d ∈ Icc (e^2) (1/e^2) ∧ S.Hit e d t
 /-- Relative change from the height giving a hit at the observation endpoint. -/
 def excess (T e d : ℝ) := d/S.target e T - 1
-end Shot
 
-namespace Shot
-variable {s : ℕ} (S : Shot s)
 /-- Exact decreasing quantity when c is positive. -/
 def W (e d x : ℝ) := (S.M e d x / S.m e d x)^S.D.p
 /-- Nonlinearity projected along the actual trajectory. -/
@@ -418,10 +560,7 @@ def Identity (e d C ξ : ℝ) :=
 def Accumulation (e d B C : ℝ) :=
   B*S.length e d < S.T₁ ∧ ∀ t, |t| ≤ B*S.length e d → S.Hit e d t ∨ S.NoHit e d t →
     |S.W e d (S.D.X t) - (1 - S.G e d * S.J (t/S.w e))| ≤ C * S.E e d
-end Shot
 
-namespace Shot
-variable {s : ℕ} (S : Shot s)
 /-- The exact shooting comparisons, using the enlarged range and each actual observation time. -/
 def Thresholds (T : ℝ) (ω₀ : ℝ → ℝ) (e : ℝ) :=
   ContDiffOn ℝ ∞ (S.target e) (Icc 0 T) ∧ StrictAntiOn (S.target e) (Icc 0 T) ∧
@@ -436,10 +575,7 @@ def Tune (T e C : ℝ) :=
     let den := S.D.p * S.D.c * S.δ^S.D.p * S.J (t/S.w e)
     let approx := e^(1 - 1/(S.D.n : ℝ)) / den
     0 < den ∧ 0 < approx ∧ |S.target e t ^ S.D.p / approx - 1| ≤ C*S.E₀ e
-end Shot
 
-namespace Shot
-variable {s : ℕ} (S : Shot s)
 /-- Mass approximation for odd contact and even contact with a fixed positive margin. -/
 def MassRoot (T e d C : ℝ) :=
   let z := S.root e d
@@ -537,10 +673,7 @@ def Valid (r ρ C : ℝ) :=
   ∀ x ∈ Icc a b, ∀ m ∈ Icc (-r) r,
     ‖G.Y 0 x m - m • S.D.r₀ x‖ ≤ C * |m|^(S.D.p+1) ∧
     ∀ e ∈ Icc 0 ρ, G.Invariant S e x m
-end Graph
 
-namespace Graph
-variable {s : ℕ} (G : Graph s) (S : Shot s)
 /-- The variation after cancellation of the linear and leading nonlinear rates. -/
 def quotientJ (e d x : ℝ) :=
   S.j e d x * S.M e d x ^ S.D.p / S.m e d x ^ (S.D.p+1)
@@ -560,16 +693,8 @@ def Local (r : ℝ) :=
   0 < r ∧ (∃ ρ > 0, ∃ C > 0, G.Valid S r ρ C) ∧
   ∀ ω₀, Allowance ω₀ → ∃ C > 0, ∃ ξ > 0, Small fun e => S.Ray e C ∧
     ∀ d, Wide ω₀ e d → S.Cone e d C ξ ∧ G.Tracks S e d r C ξ
-end Graph
-
-/-- Lemma 9.3, with the initial estimates of Corollary 9.6 when starting at u. -/
-def GraphSpec : Prop :=
-  ∀ s : ℕ, ∀ D : Feedback s, ∀ fromU, D.Admissible fromU →
-    Shot.Outer D fromU fun S => ∃ G : Graph s, ∃ r, G.Local S r
 
 /-! ## Frozen outgoing state and the unstable positive branch -/
-namespace Graph
-variable {s : ℕ} (G : Graph s) (S : Shot s)
 /-- First positive coordinate on the graph with the prescribed radius. -/
 def Reaches (x m : ℝ) :=
   0 < m ∧ ‖G.Y 0 x m‖ = S.δ ∧ ∀ a ∈ Ico (0 : ℝ) m, ‖G.Y 0 x a‖ < S.δ
@@ -626,11 +751,8 @@ def Branch (r T : ℝ) :=
       ∀ y : Vec s, ‖y‖ < ρ → S.D.field x y 0 = 0 → 0 < S.D.l₀ x y → y = G.equilibrium S x) ∧
     ∀ t ∈ Icc (0 : ℝ) T,
       |a t - p * |S.D.α| * t^S.D.n| ≤ C * t^S.D.n * t^θ
-end Graph
 
 /-! ## The frozen division and the prefactor in (J.3)–(J.4) -/
-namespace Graph
-variable {s : ℕ} (G : Graph s) (S : Shot s)
 /-- Frozen difference quotient for h, also used for the clock correction g.
 Use the derivative ratio at m = m_* > 0. An isolated zero endpoint has no integral weight. -/
 def divided (F : Surface ℝ) (x m : ℝ) :=
@@ -727,10 +849,7 @@ def Inversion (T e tol : ℝ) :=
     (a 0 < v → h = 0) ∧ ∃ t ∈ Icc (0:ℝ) T, S.Hit e d t ∧
       (S.target e T < d → t < T ∧ |h-t| ≤ tol*S.width T e t) ∧
       (d = S.target e T → h = T ∧ t = T)
-end Graph
 
-namespace Graph
-variable {s : ℕ} (G : Graph s) (S : Shot s)
 /-- All positive approaches to the critical height. The inverse action is specified by
 its unique root, including equality with I(T), overshoot and infinite limiting cost. -/
 def Limits (T : ℝ) :=
@@ -758,12 +877,6 @@ def LateLaw (r T : ℝ) :=
     ∀ d, Wide ω₀ e d →
       (S.excess T e d = 0 → S.Hit e d T) ∧ (S.excess T e d < 0 → S.NoHit e d T)
 end Graph
-
-/-- Theorem 9.4, with the branch, its action, the exact prefactor and both shooting sections. -/
-def LateSpec : Prop :=
-  ∀ s : ℕ, ∀ D : Feedback s, ∀ fromU, D.Admissible fromU → 0 < D.c → Even D.n →
-    Shot.Outer D fromU fun S => ∃ G : Graph s, ∃ r, G.Local S r ∧
-      S.Inner fun T => G.Levels S r T ∧ G.LateLaw S r T
 
 /-! ## Physical elapsed time through a local nonlinear hit -/
 
@@ -820,10 +933,7 @@ def correction (e t : ℝ) :=
   G.L S (K.g S G) t - K.Q S G b * Real.log (S.δ * S.target e t) +
     K.Q S G x * (Real.log (G.level S x) - ∫ z in b..x, S.D.P.transport z) -
     ∫ z in b..x, K.interior S G z
-end Timer
 
-namespace Timer
-variable {s : ℕ} (K : Timer s) (S : Shot s) (G : Graph s)
 /-- Both the logarithmic term with bounded remainder and the uniform constant formula. -/
 def Quadratic (r T : ℝ) :=
   let b := S.D.P.b
