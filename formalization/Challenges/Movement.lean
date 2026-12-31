@@ -23,6 +23,8 @@ def logScale (e : ℝ) := Real.log (1/e)
 def SmoothNear {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (s : Set E) : Prop :=
   ∃ U, IsOpen U ∧ s ⊆ U ∧ ContDiffOn ℝ ∞ f U
+/-- All subintervals of a closed real interval, including points. -/
+def OnPairs (a b : ℝ) (P : ℝ → ℝ → Prop) := ∀ s ∈ Icc a b, ∀ t ∈ Icc s b, P s t
 /-- A real Euclidean column. -/
 abbrev Vec (n : ℕ) := EuclideanSpace ℝ (Fin n)
 /-- A matrix with its Euclidean operator norm and composition product. -/
@@ -42,6 +44,21 @@ def op (f : Fin n → Fin n → ℝ) : Op n := (Matrix.toEuclideanCLM (n := Fin 
 def outer (v : Vec n) (l : Row n) : Op n := l.smulRight v
 /-- A matrix and a two-sided inverse. -/
 def InversePair (A B : Op n) := A * B = 1 ∧ B * A = 1
+/-- Picard summands for ε U' = A U, integrated in chronological order. -/
+def picard (A : ℝ → Op n) (e s : ℝ) : ℕ → ℝ → Op n
+  | 0, _ => 1
+  | j+1, x => (1/e) • ∫ t in s..x, A t * picard A e s j t
+/-- Fundamental matrix, defined from the coefficient by its integral series. -/
+def evol (A : ℝ → Op n) (e x s : ℝ) : Op n := ∑' j, picard A e s j x
+/-- Convergence, initial condition, genuine differential equation and composition law. -/
+def Evolves (A : ℝ → Op n) (e a b : ℝ) : Prop :=
+  ∀ s ∈ Icc a b, evol A e s s = 1 ∧ ∀ x ∈ Icc a b,
+    Summable (fun j => ‖picard A e s j x‖) ∧
+    HasDerivWithinAt (fun t => evol A e t s) ((1/e) • (A x * evol A e x s)) (Icc a b) x ∧
+    ∀ t ∈ Icc a b, evol A e x t * evol A e t s = evol A e x s
+/-- Normalization by the actual rate integral, including nonsmooth rates. -/
+def normEvol (A : ℝ → Op n) (l : ℝ → ℝ) (e x s : ℝ) : Op n :=
+  Real.exp (-(∫ t in s..x, l t)/e) • evol A e x s
 end
 
 /-! ## Spectral tests -/
@@ -319,6 +336,93 @@ variable {n d m : ℕ} (P : Passage n d m)
 def Fixed := Family ({0} : Set (Vec 0)) (fun _ => P)
 end Passage
 
+/-! ## The bounded frames of (4.1) -/
+
+
+/-- Blocks are the nonempty fibers of a fixed coordinate labeling. -/
+structure Blocks (n k : ℕ) where
+  label : Fin n → Fin k
+  rate : Fin k → ℝ → ℝ
+  J : ℝ → Op n
+  B : ℝ → Op n
+
+/-! ## Chronological block paths, Construction 4.1 -/
+
+/-- Exact positive two-block example used in Appendix B. -/
+def excursion (g : ℝ → ℝ) : Blocks 2 2 where
+  label := id
+  rate := fun i x => if i = 0 then 0 else -g x
+  J := fun _ => 0
+  B := fun _ => op (fun i j => if i = j then 0 else 1)
+
+/-! ## The three coupled modes, §4.4 -/
+namespace Triple
+/-- The zero after initial contraction. -/
+def b (d : ℝ) := (Real.sqrt (5-4*(max d 0)^2)-1)/2
+end Triple
+
+/-! ## Two real planes represented in complex coordinates -/
+
+/-- The Hilbert norm, ℂ² identified isometrically with ℝ⁴. -/
+abbrev Planes := EuclideanSpace ℂ (Fin 2)
+/-- Two coordinates in the above space. -/
+def pair (z w : ℂ) : Planes := WithLp.toLp 2 (fun i => if i = 0 then z else w)
+
+namespace Planes
+/-- Time-dependent action of a real-linear coefficient on two complex planes. -/
+abbrev Field := ℝ → Planes → Planes
+/-- Successive ordered integral terms, allowing conjugate-linear couplings. -/
+def term (A : Field) (e s : ℝ) (z : Planes) : ℕ → ℝ → Planes :=
+  Nat.rec (motive := fun _ => ℝ → Planes) (fun _ => z)
+    (fun _ previous x => (1/e) • ∫ t in s..x, A t (previous t))
+/-- Actual solution series for the prescribed coefficient and initial vector. -/
+def flow (A : Field) (e s : ℝ) (z : Planes) (x : ℝ) := ∑' j, term A e s z j x
+end Planes
+
+/-! ## Real-linear coupling across a simple frequency crossing, §5.1 -/
+
+/-- All four pairs of direct and conjugate couplings. -/
+structure Oscillation where
+  μ : Fin 2 → ℝ → ℂ
+  b : Fin 2 → Fin 2 → ℝ → ℂ
+  c : Fin 2 → Fin 2 → ℝ → ℂ
+
+namespace Oscillation
+open Complex
+variable (D : Oscillation)
+/-- Signed complex gap. -/
+def g (x : ℝ) := D.μ 1 x - D.μ 0 x
+/-- Diagonal correction for the transfer coefficient. -/
+def H (x : ℝ) := D.b 1 0 x * exp (∫ t in (0 : ℝ)..x, D.b 0 0 t - D.b 1 1 t)
+/-- Gaussian moment integrand for a real crossing variable. -/
+def momentFn (ξ : ℝ) (j : ℕ) (t : ℝ) :=
+  (t : ℂ)^j * exp (I * ξ * t - deriv D.g 0 * (t : ℂ)^2 / 2)
+/-- Exact integral over the line. -/
+def moment (ξ : ℝ) (j : ℕ) := ∫ t, D.momentFn ξ j t
+/-- The two retained terms of (5.1) per unit complex input. -/
+def nearValue (h ξ : ℝ) :=
+  h * (D.H 0 * D.moment ξ 0 + h *
+    (deriv D.H 0 * D.moment ξ 1 - D.H 0 * iteratedDeriv 2 D.g 0 / 6 * D.moment ξ 3))
+end Oscillation
+
+/-! ## Exact two-oscillator equation (5.2) -/
+
+/-- Complex-valued coefficient functions in the variable s. -/
+structure Oscillator where
+  B : ℂ → ℂ
+  C : ℂ → ℂ
+
+namespace Oscillator
+open Complex
+variable (D : Oscillator)
+/-- Original system in x, with the full complex phase. -/
+def field (e ν : ℝ) : Planes.Field := fun x y =>
+  pair ((-1 + I*(1+ν)) * y 0 + e * D.B (x+1) * y 1)
+       (e * D.C (x+1) * y 0 + (x+I) * y 1)
+/-- Solution from −3. -/
+def Y (e ν : ℝ) := Planes.flow (D.field e ν) e (-3) (pair 1 0)
+end Oscillator
+
 /-! ## Full-frame reductions, (3.5)–(3.6) -/
 section
 variable {n : ℕ}
@@ -465,6 +569,34 @@ def Turns (Q : ℝ → ℝ) (a l r b : ℝ) :=
 /-- Phase integral including both current turns. -/
 def theta (Q : ℝ → ℝ) (a b : ℝ) :=
   ∫ t in a..b, Real.sqrt (max (-Q t) 0)
+/-- Positive growth for the scalar second-order equation. -/
+def positiveRoot (Q : ℝ → ℝ) (t : ℝ) := Real.sqrt (max (Q t) 0)
+
+namespace Airy
+/-- Compact family in the C⁶ topology on [a,b], by the sequential criterion. -/
+def Compact (a b : ℝ) (K : Set (ℝ → ℝ)) :=
+  (∀ Q ∈ K, ContDiffOn ℝ 6 Q (Icc a b) ∧ ∃ l r, Turns Q a l r b) ∧
+  ∀ f : ℕ → ℝ → ℝ, (∀ i, f i ∈ K) → ∃ Q ∈ K, ∃ φ : ℕ → ℕ, StrictMono φ ∧
+    ∀ j ≤ 6, ∀ tol > 0, ∀ᶠ i in atTop, ∀ x ∈ Icc a b,
+      |iteratedDerivWithin j (f (φ i)) (Icc a b) x - iteratedDerivWithin j Q (Icc a b) x| < tol
+/-- First-order system for the state (w,ηw′). -/
+def A (Q : ℝ → ℝ) (t : ℝ) : Op 2 :=
+  outer (axis 0) (coordinate 1) + Q t • outer (axis 1) (coordinate 0)
+/-- Scalar weight for each endpoint of a subinterval. -/
+def weight (Q : ℝ → ℝ) (η t : ℝ) := (|Q t| + η^(2/3 : ℝ)) ^ (-1/4 : ℝ)
+/-- Rank-one Airy approximation with the factor of two. -/
+def bridge (Q : ℝ → ℝ) (a b η : ℝ) : Op 2 :=
+  let l := Real.sqrt (Q a)
+  let r := Real.sqrt (Q b)
+  (2 * Real.sqrt (l/r) * Real.cos (theta Q a b/η)) •
+    outer (axis 0 + r • axis 1) ((1/2 : ℝ) • (coordinate 0 + l⁻¹ • coordinate 1))
+/-- Lemma G.1 with the actual normalized evolution and weights on every subinterval. -/
+def Spec : Prop :=
+  ∀ a b : ℝ, a < b → ∀ K, Compact a b K → ∃ C > 0, Small fun η => ∀ Q ∈ K,
+    let W := normEvol (A Q) (positiveRoot Q) η
+    Evolves (A Q) η a b ∧ (OnPairs a b fun s t => ‖W t s‖ ≤ C * weight Q η t * weight Q η s) ∧
+      ‖W b a - bridge Q a b η‖ ≤ C*η
+end Airy
 
 /-! ## Isolated leading pairs, with the real row allowed to move -/
 

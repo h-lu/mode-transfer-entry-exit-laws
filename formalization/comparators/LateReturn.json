@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.LateReturn",
+  "solution_module": "Solution.Late",
+  "theorem_names": [
+    "ReturnLaws.lateReturn"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

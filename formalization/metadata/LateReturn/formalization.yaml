@@ -1,0 +1,64 @@
+alignment:
+  namespace: ReturnLaws
+  statements:
+  - lean: ReturnLaws.lateReturn
+    module: Solution.Late
+    source: Theorem 9.4
+    status: proved
+automation:
+  methods:
+  - framework: OpenAI Codex
+    method: agent
+    tool_setup: Lean 4.36.0, pinned Mathlib and local LeanChecker
+  notes: AI-assisted statement transcription and proof development; independent statement
+    review and exact local replay.
+classification:
+  arxiv:
+  - math.DS
+  - math.OC
+  msc2020:
+  - 34E15
+  - 34D15
+  - 37G10
+project:
+  authors:
+  - Haibo Lu
+  description: Exact statement-aligned Lean formalization of 30 selected principal
+    and supporting mathematical statements of the 77-page paper. Local proof-side
+    replay complete; independent official verification pending.
+  license: Apache-2.0
+  name: Mode transfer and entry–exit laws for coupled slow–fast systems with spectral
+    crossings
+  responsible_maintainers:
+  - Haibo Lu
+review:
+  notes: One unchanged target in the shared Solution.Late module; independent official
+    verification pending.
+  status: Local exact proof replay complete; official independent verification pending.
+sources:
+- authors:
+  - Haibo Lu
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/mode-transfer-entry-exit-laws/blob/65742a252ece76ec9cb77ddd75e8af5b7cb8fa9a/reproduction/paper/first-return.pdf
+  note: 77-page article; PDF SHA-256 ee598e11f9328f53ea4f39b3376ab892f9f02565f96776e3c075a1e6e400f619.
+  relationship: formalizes
+  title: Mode transfer and entry–exit laws for coupled slow–fast systems with spectral
+    crossings
+  type: paper
+status:
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - comparator_config: comparators/LateReturn.json
+    declaration: ReturnLaws.lateReturn
+    file: Solution/Late.lean
+    sorry_count: 0
+  notes: Local exact types and proof replay passed. Official protected verification
+    pending.
+  scope: The specified proof-side targets only; reference Challenges contain intentional
+    placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+version: v0.4

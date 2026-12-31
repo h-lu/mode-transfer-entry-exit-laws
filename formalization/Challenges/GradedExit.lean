@@ -52,6 +52,12 @@ def picard (A : ℝ → Op n) (e s : ℝ) : ℕ → ℝ → Op n
   | j+1, x => (1/e) • ∫ t in s..x, A t * picard A e s j t
 /-- Fundamental matrix, defined from the coefficient by its integral series. -/
 def evol (A : ℝ → Op n) (e x s : ℝ) : Op n := ∑' j, picard A e s j x
+/-- Convergence, initial condition, genuine differential equation and composition law. -/
+def Evolves (A : ℝ → Op n) (e a b : ℝ) : Prop :=
+  ∀ s ∈ Icc a b, evol A e s s = 1 ∧ ∀ x ∈ Icc a b,
+    Summable (fun j => ‖picard A e s j x‖) ∧
+    HasDerivWithinAt (fun t => evol A e t s) ((1/e) • (A x * evol A e x s)) (Icc a b) x ∧
+    ∀ t ∈ Icc a b, evol A e x t * evol A e t s = evol A e x s
 /-- Normalization by the actual rate integral, including nonsmooth rates. -/
 def normEvol (A : ℝ → Op n) (l : ℝ → ℝ) (e x s : ℝ) : Op n :=
   Real.exp (-(∫ t in s..x, l t)/e) • evol A e x s

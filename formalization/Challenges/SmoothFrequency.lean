@@ -21,6 +21,47 @@ def Small (P : ℝ → Prop) : Prop := ∀ᶠ e in 𝓝[>] (0 : ℝ), P e
 def SmoothNear {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (s : Set E) : Prop :=
   ∃ U, IsOpen U ∧ s ⊆ U ∧ ContDiffOn ℝ ∞ f U
+/-- A real Euclidean column. -/
+abbrev Vec (n : ℕ) := EuclideanSpace ℝ (Fin n)
+/-- A matrix with its Euclidean operator norm and composition product. -/
+abbrev Op (n : ℕ) := Vec n →L[ℝ] Vec n
+/-- Real linear row. -/
+abbrev Row (n : ℕ) := Vec n →L[ℝ] ℝ
+
+section
+variable {n : ℕ}
+/-- Ordinary matrix in the orthonormal basis. -/
+def mat (A : Op n) : Matrix (Fin n) (Fin n) ℝ := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).symm A
+/-- Linear map associated with an array of entries. -/
+def op (f : Fin n → Fin n → ℝ) : Op n := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)) (Matrix.of f)
+/-- Outer product of a column and a row. -/
+def outer (v : Vec n) (l : Row n) : Op n := l.smulRight v
+/-- Picard summands for ε U' = A U, integrated in chronological order. -/
+def picard (A : ℝ → Op n) (e s : ℝ) : ℕ → ℝ → Op n
+  | 0, _ => 1
+  | j+1, x => (1/e) • ∫ t in s..x, A t * picard A e s j t
+/-- Fundamental matrix, defined from the coefficient by its integral series. -/
+def evol (A : ℝ → Op n) (e x s : ℝ) : Op n := ∑' j, picard A e s j x
+end
+
+/-! ## Spectral tests -/
+section
+variable {n : ℕ}
+/-- Complex characteristic polynomial, so multiplicities include nonreal modes. -/
+def cp (A : Op n) := ((mat A).map (algebraMap ℝ ℂ)).charpoly
+/-- Spectral abscissa. Used on nonzero spaces. -/
+def absc (A : Op n) : ℝ := sSup {s : ℝ | ∃ z : ℂ, (cp A).eval z = 0 ∧ z.re = s}
+/-- A simple real eigenvalue at the top, with a specified strict gap to the rest. -/
+def Leader (A : Op n) (l gap : ℝ) : Prop :=
+  (cp A).rootMultiplicity (l : ℂ) = 1 ∧
+  ∀ z : ℂ, (cp A).eval z = 0 → z ≠ (l : ℂ) → z.re < l - gap
+/-- Normalized right column and dual left row on the same real line. -/
+def EigenLine (A : Op n) (l : ℝ) (r : Vec n) (w : Row n) : Prop :=
+  A r = l • r ∧ w.comp A = l • w ∧ w r = 1
+/-- Unit right eigenvector, never a unit-norm condition on the dual. -/
+def UnitLine (A : Op n) (l : ℝ) (r : Vec n) (w : Row n) :=
+  EigenLine A l r w ∧ ‖r‖ = 1
+end
 
 /-! ## First-hit conventions -/
 section
@@ -35,12 +76,84 @@ def First (y : ℝ → E) (δ a x : ℝ) : Prop :=
   Enters y a δ ∧ a < x ∧ ‖y x‖ = δ ∧ ∀ s ∈ Ioo a x, ‖y s‖ < δ
 end
 
+/-! ## Physical system and the canonical reduced coordinates, §2.1 -/
+
+/-- Physical coefficients, entrance, sections, spectral choices, cuts and normalization.
+The last field may depend on ε without smoothness. The curves need only be valid locally. -/
+structure Passage (n d m : ℕ) where
+  g : ℝ → Vec d → Vec n → ℝ → ℝ
+  H : ℝ → Vec d → Vec n → ℝ → Vec d
+  Q : ℝ → Vec d → Vec n → ℝ → Vec n
+  a : ℝ
+  w₀ : Vec d
+  θ : Vec n
+  z₀ : ℝ → Vec d
+  u : ℝ
+  b : ℝ
+  v : ℝ
+  r : ℝ → Vec n
+  l : ℝ → Row n
+  ν : ℝ → ℝ
+  left : Fin m → ℝ
+  right : Fin m → ℝ
+  rate : ℝ → ℝ → ℝ
+
+namespace Passage
+variable {n d m q : ℕ} (P : Passage n d m)
+/-- Physical reduced velocity, using x as time. -/
+def reduced (x : ℝ) (z : Vec d) (e : ℝ) := (P.g x z 0 e)⁻¹ • P.H x z 0 e
+/-- Leading-order linearization computed directly on the supplied reduced orbit. -/
+def A₀ (x : ℝ) : Op n :=
+  fderiv ℝ (fun y => (P.g x (P.z₀ x) y 0)⁻¹ • P.Q x (P.z₀ x) y 0) 0
+/-- Unperturbed leading real part and its accumulated growth. -/
+def lam (x : ℝ) := absc (P.A₀ x)
+/-- Integral of the unperturbed rate. -/
+def S (x : ℝ) := ∫ t in P.a..x, P.lam t
+/-- Complement of the open cut interiors. Both endpoints must be regular. -/
+def regularSet := {x ∈ Icc P.a P.v | ∀ i, x ∉ Ioo (P.left i) (P.right i)}
+/-- Common initial and regular-piece assumptions. The upstream use stops at v = u. -/
+def EntrySide (γ : ℝ) : Prop :=
+  0 < n ∧ P.a < P.u ∧ P.u ≤ P.v ∧ ‖P.θ‖ = 1 ∧
+  P.z₀ P.a = P.w₀ ∧ (∀ x ∈ Icc P.a P.v, HasDerivAt P.z₀ (P.reduced x (P.z₀ x) 0) x) ∧
+  (∀ i, P.a < P.left i ∧ P.left i < P.right i ∧ P.right i < P.u) ∧
+  (∀ i j, i < j → P.right i < P.left j) ∧
+  SmoothNear P.r P.regularSet ∧ SmoothNear P.l P.regularSet ∧
+  (∀ x ∈ P.regularSet, Leader (P.A₀ x) (P.lam x) γ ∧ UnitLine (P.A₀ x) (P.lam x) (P.r x) (P.l x)) ∧
+  P.lam P.a < 0 ∧ (∀ x ∈ Ioc P.a P.u, P.S x < 0) ∧
+  ⟪P.θ, P.A₀ P.a P.θ⟫ < 0 ∧ (∀ s : ℝ, s > 0 → ‖NormedSpace.exp (s • P.A₀ P.a) P.θ‖ < 1)
+end Passage
+
 /-! ## Coefficients of actual smooth functions -/
 section
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- Right Taylor coefficient in ε, with the factorial included. -/
 def coeff (i : ℕ) (f : ℝ → E) := (i.factorial : ℝ)⁻¹ • iteratedDerivWithin i f (Ici 0) 0
 end
+
+/-! ## The bounded frames of (4.1) -/
+
+
+/-- Blocks are the nonempty fibers of a fixed coordinate labeling. -/
+structure Blocks (n k : ℕ) where
+  label : Fin n → Fin k
+  rate : Fin k → ℝ → ℝ
+  J : ℝ → Op n
+  B : ℝ → Op n
+
+/-! ## Chronological block paths, Construction 4.1 -/
+
+/-- Exact positive two-block example used in Appendix B. -/
+def excursion (g : ℝ → ℝ) : Blocks 2 2 where
+  label := id
+  rate := fun i x => if i = 0 then 0 else -g x
+  J := fun _ => 0
+  B := fun _ => op (fun i j => if i = j then 0 else 1)
+
+/-! ## The three coupled modes, §4.4 -/
+namespace Triple
+/-- The zero after initial contraction. -/
+def b (d : ℝ) := (Real.sqrt (5-4*(max d 0)^2)-1)/2
+end Triple
 
 /-! ## Two real planes represented in complex coordinates -/
 

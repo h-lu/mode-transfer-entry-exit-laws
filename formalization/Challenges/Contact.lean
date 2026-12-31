@@ -34,6 +34,8 @@ section
 variable {n : ℕ}
 /-- Ordinary matrix in the orthonormal basis. -/
 def mat (A : Op n) : Matrix (Fin n) (Fin n) ℝ := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).symm A
+/-- Outer product of a column and a row. -/
+def outer (v : Vec n) (l : Row n) : Op n := l.smulRight v
 /-- Picard summands for ε U' = A U, integrated in chronological order. -/
 def picard (A : ℝ → Op n) (e s : ℝ) : ℕ → ℝ → Op n
   | 0, _ => 1
@@ -85,6 +87,79 @@ def First (y : ℝ → E) (δ a x : ℝ) : Prop :=
 def LocalHit (y : ℝ → E) (δ u x : ℝ) :=
   u < x ∧ ‖y x‖ = δ ∧ ∀ s ∈ Ico u x, ‖y s‖ < δ
 end
+
+/-! ## Physical system and the canonical reduced coordinates, §2.1 -/
+
+/-- Physical coefficients, entrance, sections, spectral choices, cuts and normalization.
+The last field may depend on ε without smoothness. The curves need only be valid locally. -/
+structure Passage (n d m : ℕ) where
+  g : ℝ → Vec d → Vec n → ℝ → ℝ
+  H : ℝ → Vec d → Vec n → ℝ → Vec d
+  Q : ℝ → Vec d → Vec n → ℝ → Vec n
+  a : ℝ
+  w₀ : Vec d
+  θ : Vec n
+  z₀ : ℝ → Vec d
+  u : ℝ
+  b : ℝ
+  v : ℝ
+  r : ℝ → Vec n
+  l : ℝ → Row n
+  ν : ℝ → ℝ
+  left : Fin m → ℝ
+  right : Fin m → ℝ
+  rate : ℝ → ℝ → ℝ
+
+namespace Passage
+variable {n d m q : ℕ} (P : Passage n d m)
+/-- Physical reduced velocity, using x as time. -/
+def reduced (x : ℝ) (z : Vec d) (e : ℝ) := (P.g x z 0 e)⁻¹ • P.H x z 0 e
+/-- The IVP defining a reduced chart, including the portion back to entry. -/
+def ChartPath (w : Vec d) (e x : ℝ) (z : ℝ → Vec d) : Prop :=
+  z P.a = w ∧ ∀ t ∈ uIcc P.a x, 0 < P.g t (z t) 0 e ∧ HasDerivAt z (P.reduced t (z t) e) t
+/-- The flow value Z, selected from the reduced IVP. Its validity is a conclusion. -/
+def Z (x : ℝ) (w : Vec d) (e : ℝ) :=
+  (Classical.epsilon (P.ChartPath w e x)) x
+/-- Inverse slow speed in straightened coordinates. -/
+def k (x : ℝ) (w : Vec d) (y : Vec n) (e : ℝ) := (P.g x (P.Z x w e) y e)⁻¹
+/-- The fast vector field per unit slow displacement. -/
+def F (x : ℝ) (w : Vec d) (y : Vec n) (e : ℝ) := P.k x w y e • P.Q x (P.Z x w e) y e
+/-- The nontrivial slow displacement after straightening the zero section. -/
+def G (x : ℝ) (w : Vec d) (y : Vec n) (e : ℝ) : Vec d :=
+  (fderiv ℝ (fun z => P.Z x z e) w).inverse
+    (P.k x w y e • P.H x (P.Z x w e) y e - P.reduced x (P.Z x w e) e)
+end Passage
+
+/-! ## Trajectories in x and in elapsed physical time -/
+
+/-- A trajectory in the straightened chart, with an elapsed clock fixed at entry. -/
+structure Track (n d : ℕ) where
+  w : ℝ → Vec d
+  y : ℝ → Vec n
+  T : ℝ → ℝ
+deriving Inhabited
+
+namespace Passage
+variable {n d m : ℕ} (P : Passage n d m)
+/-- Physical z along a straightened solution. -/
+def z (e : ℝ) (Y : Track n d) (x : ℝ) := P.Z x (Y.w x) e
+/-- Equations in (2.2) without the clock. Used also in the mixed problem. -/
+def Straight (e a b : ℝ) (w : ℝ → Vec d) (y : ℝ → Vec n) :=
+  ∀ x ∈ Icc a b, HasDerivAt w (P.G x (w x) (y x) e) x ∧
+    HasDerivAt y ((1/e) • P.F x (w x) (y x) e) x
+/-- Both descriptions of the motion. The inverse clock obeys the original (2.1). -/
+def Travels (δ e b : ℝ) (Y : Track n d) : Prop :=
+  Y.w P.a = P.w₀ ∧ Y.y P.a = δ • P.θ ∧ Y.T P.a = 0 ∧
+  P.Straight e P.a b Y.w Y.y ∧ StrictMonoOn Y.T (Icc P.a b) ∧
+  (∀ x ∈ Icc P.a b, 0 < P.k x (Y.w x) (Y.y x) e ∧
+    HasDerivAt Y.T (P.k x (Y.w x) (Y.y x) e / e) x) ∧
+  ∃ X : ℝ → ℝ, (∀ x ∈ Icc P.a b, X (Y.T x) = x) ∧
+    ∀ t ∈ Icc 0 (Y.T b), let x := X t
+      let zt := P.z e Y x
+      x ∈ Icc P.a b ∧ Y.T x = t ∧ HasDerivAt X (e * P.g x zt (Y.y x) e) t ∧
+      HasDerivAt (P.z e Y ∘ X) (e • P.H x zt (Y.y x) e) t ∧
+      HasDerivAt (Y.y ∘ X) (P.Q x zt (Y.y x) e) t
+end Passage
 
 /-- Uniform C^r norm on a closed interval with one-sided endpoint derivatives. -/
 def CBound {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]

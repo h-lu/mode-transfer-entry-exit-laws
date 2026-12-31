@@ -23,12 +23,19 @@ def logScale (e : ℝ) := Real.log (1/e)
 def sgn (a : ℝ) : ℝ := Real.sign a
 /-- Symmetric two-sided comparison with a shared positive constant. -/
 def Comparable (C x y : ℝ) := 0 < y ∧ y ≤ C*x ∧ x ≤ C*y
+/-- Regularity on an open neighborhood. Values outside it play no role. -/
+def SmoothNear {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (s : Set E) : Prop :=
+  ∃ U, IsOpen U ∧ s ⊆ U ∧ ContDiffOn ℝ ∞ f U
 /-- All subintervals of a closed real interval, including points. -/
 def OnPairs (a b : ℝ) (P : ℝ → ℝ → Prop) := ∀ s ∈ Icc a b, ∀ t ∈ Icc s b, P s t
 /-- A real Euclidean column. -/
 abbrev Vec (n : ℕ) := EuclideanSpace ℝ (Fin n)
 /-- A matrix with its Euclidean operator norm and composition product. -/
 abbrev Op (n : ℕ) := Vec n →L[ℝ] Vec n
+/-- Real linear row. -/
+abbrev Row (n : ℕ) := Vec n →L[ℝ] ℝ
+
 section
 variable {n : ℕ}
 /-- Standard basis vector. -/
@@ -37,6 +44,8 @@ def axis (i : Fin n) : Vec n := EuclideanSpace.single i 1
 def mat (A : Op n) : Matrix (Fin n) (Fin n) ℝ := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).symm A
 /-- Linear map associated with an array of entries. -/
 def op (f : Fin n → Fin n → ℝ) : Op n := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)) (Matrix.of f)
+/-- Outer product of a column and a row. -/
+def outer (v : Vec n) (l : Row n) : Op n := l.smulRight v
 /-- A matrix and a two-sided inverse. -/
 def InversePair (A B : Op n) := A * B = 1 ∧ B * A = 1
 /-- Picard summands for ε U' = A U, integrated in chronological order. -/
@@ -56,6 +65,25 @@ def normEvol (A : ℝ → Op n) (l : ℝ → ℝ) (e x s : ℝ) : Op n :=
   Real.exp (-(∫ t in s..x, l t)/e) • evol A e x s
 end
 
+/-! ## Spectral tests -/
+section
+variable {n : ℕ}
+/-- Complex characteristic polynomial, so multiplicities include nonreal modes. -/
+def cp (A : Op n) := ((mat A).map (algebraMap ℝ ℂ)).charpoly
+/-- Spectral abscissa. Used on nonzero spaces. -/
+def absc (A : Op n) : ℝ := sSup {s : ℝ | ∃ z : ℂ, (cp A).eval z = 0 ∧ z.re = s}
+/-- A simple real eigenvalue at the top, with a specified strict gap to the rest. -/
+def Leader (A : Op n) (l gap : ℝ) : Prop :=
+  (cp A).rootMultiplicity (l : ℂ) = 1 ∧
+  ∀ z : ℂ, (cp A).eval z = 0 → z ≠ (l : ℂ) → z.re < l - gap
+/-- Normalized right column and dual left row on the same real line. -/
+def EigenLine (A : Op n) (l : ℝ) (r : Vec n) (w : Row n) : Prop :=
+  A r = l • r ∧ w.comp A = l • w ∧ w r = 1
+/-- Unit right eigenvector, never a unit-norm condition on the dual. -/
+def UnitLine (A : Op n) (l : ℝ) (r : Vec n) (w : Row n) :=
+  EigenLine A l r w ∧ ‖r‖ = 1
+end
+
 /-! ## First-hit conventions -/
 section
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -70,6 +98,98 @@ def First (y : ℝ → E) (δ a x : ℝ) : Prop :=
 /-- A transverse outward hit. -/
 def Outward (y : ℝ → E) (x : ℝ) := 0 < deriv (fun t => ‖y t‖) x
 end
+
+/-! ## Physical system and the canonical reduced coordinates, §2.1 -/
+
+/-- Physical coefficients, entrance, sections, spectral choices, cuts and normalization.
+The last field may depend on ε without smoothness. The curves need only be valid locally. -/
+structure Passage (n d m : ℕ) where
+  g : ℝ → Vec d → Vec n → ℝ → ℝ
+  H : ℝ → Vec d → Vec n → ℝ → Vec d
+  Q : ℝ → Vec d → Vec n → ℝ → Vec n
+  a : ℝ
+  w₀ : Vec d
+  θ : Vec n
+  z₀ : ℝ → Vec d
+  u : ℝ
+  b : ℝ
+  v : ℝ
+  r : ℝ → Vec n
+  l : ℝ → Row n
+  ν : ℝ → ℝ
+  left : Fin m → ℝ
+  right : Fin m → ℝ
+  rate : ℝ → ℝ → ℝ
+
+namespace Passage
+variable {n d m q : ℕ} (P : Passage n d m)
+/-- Physical reduced velocity, using x as time. -/
+def reduced (x : ℝ) (z : Vec d) (e : ℝ) := (P.g x z 0 e)⁻¹ • P.H x z 0 e
+/-- The IVP defining a reduced chart, including the portion back to entry. -/
+def ChartPath (w : Vec d) (e x : ℝ) (z : ℝ → Vec d) : Prop :=
+  z P.a = w ∧ ∀ t ∈ uIcc P.a x, 0 < P.g t (z t) 0 e ∧ HasDerivAt z (P.reduced t (z t) e) t
+/-- The flow value Z, selected from the reduced IVP. Its validity is a conclusion. -/
+def Z (x : ℝ) (w : Vec d) (e : ℝ) :=
+  (Classical.epsilon (P.ChartPath w e x)) x
+/-- Inverse slow speed in straightened coordinates. -/
+def k (x : ℝ) (w : Vec d) (y : Vec n) (e : ℝ) := (P.g x (P.Z x w e) y e)⁻¹
+/-- The fast vector field per unit slow displacement. -/
+def F (x : ℝ) (w : Vec d) (y : Vec n) (e : ℝ) := P.k x w y e • P.Q x (P.Z x w e) y e
+/-- The nontrivial slow displacement after straightening the zero section. -/
+def G (x : ℝ) (w : Vec d) (y : Vec n) (e : ℝ) : Vec d :=
+  (fderiv ℝ (fun z => P.Z x z e) w).inverse
+    (P.k x w y e • P.H x (P.Z x w e) y e - P.reduced x (P.Z x w e) e)
+/-- Leading-order linearization computed directly on the supplied reduced orbit. -/
+def A₀ (x : ℝ) : Op n :=
+  fderiv ℝ (fun y => (P.g x (P.z₀ x) y 0)⁻¹ • P.Q x (P.z₀ x) y 0) 0
+/-- Unperturbed leading real part and its accumulated growth. -/
+def lam (x : ℝ) := absc (P.A₀ x)
+/-- Integral of the unperturbed rate. -/
+def S (x : ℝ) := ∫ t in P.a..x, P.lam t
+/-- Complement of the open cut interiors. Both endpoints must be regular. -/
+def regularSet := {x ∈ Icc P.a P.v | ∀ i, x ∉ Ioo (P.left i) (P.right i)}
+/-- Common initial and regular-piece assumptions. The upstream use stops at v = u. -/
+def EntrySide (γ : ℝ) : Prop :=
+  0 < n ∧ P.a < P.u ∧ P.u ≤ P.v ∧ ‖P.θ‖ = 1 ∧
+  P.z₀ P.a = P.w₀ ∧ (∀ x ∈ Icc P.a P.v, HasDerivAt P.z₀ (P.reduced x (P.z₀ x) 0) x) ∧
+  (∀ i, P.a < P.left i ∧ P.left i < P.right i ∧ P.right i < P.u) ∧
+  (∀ i j, i < j → P.right i < P.left j) ∧
+  SmoothNear P.r P.regularSet ∧ SmoothNear P.l P.regularSet ∧
+  (∀ x ∈ P.regularSet, Leader (P.A₀ x) (P.lam x) γ ∧ UnitLine (P.A₀ x) (P.lam x) (P.r x) (P.l x)) ∧
+  P.lam P.a < 0 ∧ (∀ x ∈ Ioc P.a P.u, P.S x < 0) ∧
+  ⟪P.θ, P.A₀ P.a P.θ⟫ < 0 ∧ (∀ s : ℝ, s > 0 → ‖NormedSpace.exp (s • P.A₀ P.a) P.θ‖ < 1)
+end Passage
+
+/-! ## Trajectories in x and in elapsed physical time -/
+
+/-- A trajectory in the straightened chart, with an elapsed clock fixed at entry. -/
+structure Track (n d : ℕ) where
+  w : ℝ → Vec d
+  y : ℝ → Vec n
+  T : ℝ → ℝ
+deriving Inhabited
+
+namespace Passage
+variable {n d m : ℕ} (P : Passage n d m)
+/-- Physical z along a straightened solution. -/
+def z (e : ℝ) (Y : Track n d) (x : ℝ) := P.Z x (Y.w x) e
+/-- Equations in (2.2) without the clock. Used also in the mixed problem. -/
+def Straight (e a b : ℝ) (w : ℝ → Vec d) (y : ℝ → Vec n) :=
+  ∀ x ∈ Icc a b, HasDerivAt w (P.G x (w x) (y x) e) x ∧
+    HasDerivAt y ((1/e) • P.F x (w x) (y x) e) x
+/-- Both descriptions of the motion. The inverse clock obeys the original (2.1). -/
+def Travels (δ e b : ℝ) (Y : Track n d) : Prop :=
+  Y.w P.a = P.w₀ ∧ Y.y P.a = δ • P.θ ∧ Y.T P.a = 0 ∧
+  P.Straight e P.a b Y.w Y.y ∧ StrictMonoOn Y.T (Icc P.a b) ∧
+  (∀ x ∈ Icc P.a b, 0 < P.k x (Y.w x) (Y.y x) e ∧
+    HasDerivAt Y.T (P.k x (Y.w x) (Y.y x) e / e) x) ∧
+  ∃ X : ℝ → ℝ, (∀ x ∈ Icc P.a b, X (Y.T x) = x) ∧
+    ∀ t ∈ Icc 0 (Y.T b), let x := X t
+      let zt := P.z e Y x
+      x ∈ Icc P.a b ∧ Y.T x = t ∧ HasDerivAt X (e * P.g x zt (Y.y x) e) t ∧
+      HasDerivAt (P.z e Y ∘ X) (e • P.H x zt (Y.y x) e) t ∧
+      HasDerivAt (Y.y ∘ X) (P.Q x zt (Y.y x) e) t
+end Passage
 
 /-! ## The bounded frames of (4.1) -/
 

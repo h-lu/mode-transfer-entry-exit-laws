@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.LateGraph",
+  "solution_module": "Solution.Late",
+  "theorem_names": [
+    "ReturnLaws.invariantGraph"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
