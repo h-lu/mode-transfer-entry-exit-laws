@@ -1,5 +1,9 @@
 # Mode transfer and entry–exit laws for coupled slow–fast systems with spectral crossings
 
+[![Lean formal verification](https://github.com/h-lu/mode-transfer-entry-exit-laws/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/mode-transfer-entry-exit-laws/actions/runs/52917340614)
+
+**Formalization scope:** 30 selected statements in 19 groups passed the official verification, including the exact scope enumerated in the [paper-to-statement map](formalization/STATEMENT-MAP.tsv).
+
 **Haibo Lu · Shanghai Institute of Technology**
 27 December 2026
 
@@ -179,6 +183,6 @@ The manuscript and its LaTeX source are distributed under [Creative Commons Attr
 
 [Lean source and reproducibility instructions](formalization/README.md) · [30-statement correspondence](formalization/STATEMENT-MAP.tsv) · [Official verification CI](https://github.com/h-lu/mode-transfer-entry-exit-laws/actions/workflows/lean.yml)
 
-All 30 selected statements passed exact local type comparison and proof-side LeanChecker replay; the original independent CI accepted 3 of 30 targets; 27 encountered a definition-comparison mismatch. This repair candidate preserves all proofs and restores original dependency context for 26 further targets, which pass local constant comparison. The exit-clock target still needs a compliant standalone Challenge. New independent CI is pending. This is not a registry acceptance. The original mathematical article is unchanged.
+All 30 selected statements passed exact local type comparison and proof-side LeanChecker replay. The [successful hosted independent verification](https://github.com/h-lu/mode-transfer-entry-exit-laws/actions/runs/52917340614) covers all 30 selected statements in 19 comparator groups at its exact verified commit; this supersedes the older definition-comparison failures. The [statement map](formalization/STATEMENT-MAP.tsv) identifies each selected result and its scope. This is not a registry acceptance. The original mathematical article is unchanged.
 
 Original Lean code: [Apache-2.0](LICENSE); paper and manuscript: [CC BY 4.0](PAPER-LICENSE.md).
